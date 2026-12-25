@@ -1,0 +1,90 @@
+---
+import ToolMarquee from "./ToolMarquee.astro";
+import dots from "../../assets/svg/backgroun dots pattern.svg?url";
+import bird from "../../assets/png/bird2.png";
+import bullet from "../../assets/png/bullet.png";
+
+const services = [
+  {
+    title: "پکیج‌های فول سرویس",
+    items: ["برندینگ و هویت بصری", "طراحی رابط و تجربه کاربری", "برنامه‌نویسی اپ و وبسایت", "تبلیغات آنلاین و محیطی"],
+  },
+  {
+    title: "برندینگ",
+    items: ["طراحی لوگو", "تدوین هویت بصری", "تدوین برندبوک", "ارائه متریال‌های هویت بصری"],
+  },
+  {
+    title: "طراحی اپلیکیشن و وبسایت",
+    items: ["طراحی رابط کاربری (UI Design)", "طراحی تجربه کاربری (UX Design)", "توسعه وبسایت‌های فروشگاهی و شرکتی", "برنامه‌نویسی اختصاصی اپ", "بهینه‌سازی سایت و افزایش سرعت"],
+  },
+];
+---
+<section id="services" aria-labelledby="services-title" style={`--dots:url("${dots}")`}>
+  <div class="services-panel">
+    <div class="introduction">
+      <h2 id="services-title" aria-label="خدمات ما">
+        <svg viewBox="0 0 258 82" direction="rtl" aria-hidden="true">
+          <text x="257" y="61" textLength="244" lengthAdjust="spacing">خدمــــات ما</text>
+        </svg>
+        <img src={bird.src} width="46" height="78" alt="" loading="lazy" />
+      </h2>
+      <p>هویت بصری برندتان را از لوگو تا رنگ و تایپوگرافی طراحی می‌کنیم. همین هویت را در وب‌سایت و اپلیکیشن شما به کار می‌گیریم تا مشتری در هر نگاه برندتان را بشناسد.</p>
+    </div>
+    <div class="service-groups">
+      {services.map(({ title, items }) => (
+        <div class="service-group">
+          <h3>{title}</h3>
+          <ul role="list">
+            {items.map(item => (
+              <li><img src={bullet.src} width="18" height="18" alt="" loading="lazy" /><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <ToolMarquee />
+  </div>
+</section>
+<style>
+  section {
+    background: var(--dots) center top repeat;
+    padding-block: clamp(56px, 9vw, 130px);
+    font: 700 clamp(16px, 1.45vw, 20px)/1.5 "Gramophone Clean", sans-serif;
+  }
+  .services-panel {
+    box-sizing: border-box;
+    background: var(--paper);
+    width: min(100%, max(83.3333%, var(--content-width) + 32px), 1600px);
+    padding: 56px 0 64px;
+    margin-inline: auto;
+  }
+  .services-panel > :global(*) { width: var(--content-width); margin-inline: auto; }
+  .introduction, .service-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+  h2, h3, p, ul { margin: 0; }
+  h2 { position: relative; width: min(258px, 100%); }
+  svg { display: block; width: 100%; }
+  text { fill: currentColor; font: 700 64px "Gramophone Stone", sans-serif; letter-spacing: -.02em; }
+  h2 img { position: absolute; top: -1%; right: 36%; width: 17.83%; height: auto; }
+  p { grid-column: span 2; max-width: 630px; opacity: .8; text-wrap: balance; }
+  .service-groups { align-items: start; margin-block: 64px 72px; }
+  h3 { font-size: clamp(19px, 1.75vw, 24px); margin-bottom: 22px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+  li { display: flex; gap: 8px; align-items: flex-start; }
+  li img { width: .9em; height: auto; margin-top: .3em; }
+  li span { opacity: .8; }
+  @media (max-width: 800px) {
+    .services-panel { width: calc(100% - 16px); padding: 32px 0 40px; }
+    .introduction, .service-groups { grid-template-columns: 1fr; }
+    h2 { width: clamp(144px, 42vw, 184px); margin-inline: auto; }
+    p { grid-column: auto; text-align: center; margin-inline: auto; line-height: 1.8; }
+    .service-groups { margin-block: 28px 32px; gap: 18px; }
+    .service-group + .service-group { border-top: 1px solid var(--divider); padding-top: 18px; }
+    h3 { margin-bottom: 8px; }
+    ul { gap: 4px; }
+  }
+</style>

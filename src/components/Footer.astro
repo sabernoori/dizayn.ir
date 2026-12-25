@@ -1,0 +1,100 @@
+---
+import FooterStory from "./FooterStory.astro";
+import SocialLinks from "./SocialLinks.astro";
+import { phone, displayPhone, footerSocials } from "../data/socials.js";
+import unionSource from "../../assets/svg/footer Union.svg?raw";
+const union = "data:image/svg+xml," + encodeURIComponent(unionSource.replace('stroke="#B4B4B4" stroke-opacity="0.23"', 'stroke="#dedede"'));
+import dots from "../../assets/svg/backgroun dots pattern.svg?url";
+import logo from "../../assets/svg/dizayn-logo.svg?url";
+import bullet from "../../assets/png/bullet.png";
+import call from "../../assets/svg/call-calling.svg?url";
+import emailIcon from "../../assets/svg/sms.svg?url";
+
+const email = "hello@dizayn.ir";
+const links = [
+  ["نمونه کارها", "#portfolio"], ["خدمات", "#services"],
+  ["مقالات", "#articles"], ["تماس با ما", "#contact"],
+];
+---
+<footer style={`--dots:url("${dots}");--union:url("${union}")`}>
+  <div class="footer-crown">
+    <a href="/"><img src={logo} width="173" height="128" alt="استودیو دیزاین" /></a>
+  </div>
+  <div class="footer-content">
+    <nav aria-label="پیوندهای پایین صفحه">
+      {links.map(([label, url]) => (
+        <a href={url}><img src={bullet.src} width="18" height="18" alt="" />{label}</a>
+      ))}
+    </nav>
+    <FooterStory />
+    <address>
+      <a href={"tel:+" + phone}><img src={call} width="20" height="20" alt="" /><bdi dir="ltr">{displayPhone}</bdi></a>
+      <a href={"mailto:" + email}><img src={emailIcon} width="20" height="20" alt="" /><bdi dir="ltr">{email}</bdi></a>
+      <div class="footer-socials"><SocialLinks links={footerSocials} /></div>
+    </address>
+  </div>
+</footer>
+<style>
+  footer {
+    --crown-height: 254px;
+    --overlap: 25px;
+    font: 700 18px/1.6 "Gramophone Clean", sans-serif;
+  }
+  .footer-crown {
+    height: var(--crown-height);
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    position: relative;
+    isolation: isolate;
+  }
+  .footer-crown::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 45px;
+    background: var(--dots) center top repeat;
+    border-bottom: 1px solid var(--frame-line);
+    z-index: -2;
+  }
+  .footer-crown::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--union) center top / auto calc(var(--crown-height) * 499 / 254) no-repeat;
+    z-index: -1;
+  }
+  .footer-crown a { margin-bottom: 6px; width: calc(var(--crown-height) * .68); }
+  .footer-crown img { width: 100%; height: auto; display: block; }
+  .footer-content {
+    width: var(--content-width);
+    margin: calc(-1 * var(--overlap)) auto 0;
+    display: grid;
+    grid-template-columns: 1fr 544px 1fr;
+    align-items: center;
+  }
+  nav, address { display: grid; align-content: start; min-height: 164px; padding-top: 2px; margin-top: 20px; }
+  nav { border-left: 1px solid #ebebeb; justify-items: start; }
+  address { font-style: normal; border-right: 1px solid #ebebeb; justify-items: end; padding-right: 12px; }
+  a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 34px; }
+  nav a, address a { opacity: .8; }
+  address a { flex-direction: row-reverse; font-size: 20px; }
+  a:is(:hover, :focus-visible) { color: var(--accent); opacity: 1; }
+  .footer-socials { margin-top: 18px; padding-inline: 4px; background: #f6f6f6; border-radius: 40px; }
+  @media (max-width: 1023px) {
+    .footer-content { grid-template-columns: 1fr 1fr; max-width: 544px; row-gap: 32px; padding-bottom: 32px; }
+    .footer-content > :global(.story) { grid-row: 1; grid-column: 1 / -1; }
+    address { border: 0; }
+    nav, address { margin-top: 0; }
+    nav a, address a { min-height: 40px; }
+  }
+  @media (max-width: 539px) {
+    footer { --crown-height: 165px; --overlap: 12px; font-size: 16px; }
+    .footer-content { grid-template-columns: 1fr; row-gap: 20px; }
+    nav { display: flex; justify-content: space-evenly; flex-wrap: wrap; border: 0; min-height: auto; gap: 0 8px; }
+    nav a { gap: 4px; font-size: 15px; }
+    nav img { width: 12px; height: auto; }
+    address { padding: 16px 0 0; border-top: 1px solid #ebebeb; justify-items: center; min-height: auto; }
+    .footer-socials { margin-top: 10px; }
+  }
+</style>

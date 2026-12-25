@@ -1,0 +1,108 @@
+---
+import HeroArtwork from "./HeroArtwork.astro";
+import HeroActions from "./HeroActions.astro";
+import frame from "../../assets/svg/hero-frame.svg?url";
+import bird from "../../assets/png/bird-hero.png";
+import garden from "../../assets/png/Watercolor Persian Garden Frame-4 1.png";
+import { Image } from "astro:assets";
+---
+<div class="hero-scene">
+<Image class="garden" src={garden} alt="" format="webp" loading="eager" fetchpriority="low" />
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-frame" src={frame} alt="" width="514" height="791" />
+  <HeroArtwork />
+  <div class="hero-copy">
+    <p class="disciplines">برندینگ / تجربه کاربری / وب / اپ / برنامه نویسی</p>
+    <h1 id="hero-title" aria-label="هویت آنلاین شما را دگرگون می‌کنیم">
+      <!-- Arabic joining can suppress CSS tracking. Fit the live text to Figma's tracked widths. -->
+      <svg viewBox="0 0 512 300" width="512" height="300" direction="rtl" aria-hidden="true">
+        <text x="476" y="86" textLength="446" lengthAdjust="spacing">هــــــــویت آنـــلاین شـــــما را</text>
+        <text class="headline" x="485" y="198" textLength="461" lengthAdjust="spacing">دِگرگون</text>
+        <text x="199" y="275" textLength="169" lengthAdjust="spacing">می‌کنیم</text>
+      </svg>
+      <span class="bird" aria-hidden="true">
+        <img class="bird-body" src={bird.src} width="51" height="46" alt="" />
+        <img class="bird-head" src={bird.src} width="51" height="46" alt="" />
+      </span>
+    </h1>
+    <p class="description">
+      <span>برندینگ، طراحی و توسعه سایتِ<br />
+      خود را به ما بسپارید. ما هویتی متمایز اما یکپارچه برای برند<br />
+      شما خواهیم ساخت تا شما را نزد مخاطبینتان جاودان کنیم.</span>
+    </p>
+  </div>
+  <HeroActions />
+</section>
+</div>
+<style>
+  .hero-scene { position: relative; margin-top: -34px; pointer-events: none; }
+  .garden {
+    position: absolute;
+    width: min(100%, 1920px);
+    left: 50%;
+    transform: translateX(-50%);
+    height: auto;
+    bottom: -83px;
+    filter: grayscale(1);
+    opacity: .9;
+  }
+  .hero {
+    container-type: inline-size;
+    position: relative;
+    width: min(512px, 100% - 24px);
+    margin-inline: auto;
+    pointer-events: auto;
+    font: 700 1rem/1.4 "Gramophone Stone", sans-serif;
+  }
+  @media (max-width: 1120px) { .hero-scene { margin-top: -36px; } }
+  @media (max-width: 640px) {
+    .garden { display: none; }
+    .hero-scene { margin-top: -44px; }
+    .hero { width: min(512px, 100% - 40px); }
+  }
+  .hero-frame { position: absolute; top: 4.297cqw; left: -.195cqw; width: 100.39%; height: auto; pointer-events: none; }
+  .hero-copy { position: relative; height: 82.422cqw; }
+  p, h1 { margin: 0; white-space: nowrap; }
+  .disciplines { text-align: center; font-size: 3.2014cqw; color: #000; opacity: .3; }
+  h1 svg, .bird { position: absolute; z-index: 1; }
+  h1 svg { inset: 0 0 auto; width: 100%; height: auto; fill: var(--ink); }
+  text { font-size: 56px; font-feature-settings: "ss01" 1; letter-spacing: -.02em; }
+  .headline { font-size: 134.601px; fill: var(--accent); }
+  .bird { width: 9.96cqw; aspect-ratio: 51 / 46; top: 22.26cqw; left: 11.5cqw; pointer-events: none; }
+  .bird img { position: absolute; inset: 0; width: 100%; height: auto; }
+  .bird-head { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bird-body { clip-path: polygon(29% 0,100% 0,100% 100%,0 100%,0 59%,22% 59%,22% 32%); }
+    .bird-head {
+      display: block;
+      clip-path: polygon(0 0,32% 0,31% 29%,28% 42%,21% 50%,20% 58%,0 58%);
+      transform-origin: 27% 30%;
+      animation: bird-peck 6.8s infinite ease-in-out;
+      animation-play-state: var(--scene-play, running);
+    }
+  }
+  @keyframes bird-peck {
+    0%, 100% { transform: none; }
+    11%, 30% { transform: translate(1%, -4%) rotate(53deg); }
+    33%, 39% { transform: translate(6%, 7%) rotate(-19deg); }
+    36% { transform: rotate(13deg); }
+    45%, 56% { transform: rotate(3deg); }
+    65%, 79% { transform: rotate(38deg); }
+    83% { transform: translate(6%, 7%) rotate(-19deg); }
+    88% { transform: rotate(5deg); }
+  }
+  .promise { left: 5.86cqw; top: 42.77cqw; }
+  .description {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    height: 35.9375cqw;
+    background: #ebebeb;
+    display: grid;
+    align-items: center;
+    padding-inline: 5cqw;
+    font: 700 4.74cqw/2 "Gramophone Clean", sans-serif;
+    clip-path: polygon(45.9% 0,100% 0,100% 100%,0 100%,0 39.13%,36.52% 39.13%,36.52% 26.09%,41.21% 26.09%,41.21% 13.04%,45.9% 13.04%);
+  }
+  .description span { opacity: .8; transform: translateY(.39cqw) scaleX(1.015); transform-origin: right; }
+</style>

@@ -1,157 +1,82 @@
----
-const title = "دیزاین | طراحی و توسعه وبسایت، اپلیکیشن و هویت بصری";
-const description =
-  "استودیو دیزاین. منتظر سایت جدید ما باشید. برای مشاوره طراحی و توسعه وبسایت و اپلیکیشن، برندینگ و هویت بصری، و دیدن نمونه‌کارها در واتساپ پیام بفرستید.";
-const canonical = "https://dizayn.ir/";
-const phone = "+989120295053";
-const whatsapp = "https://wa.me/989120295053";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://dizayn.ir/#organization",
-      name: "دیزاین",
-      alternateName: ["Dizayn", "dizayn.ir"],
-      url: canonical,
-      logo: "https://dizayn.ir/images/logo.svg",
-      telephone: phone,
-      areaServed: "IR",
-      knowsLanguage: ["fa", "en"],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: phone,
-        contactType: "customer support",
-        availableLanguage: ["Persian", "fa"],
-        url: whatsapp,
-      },
-      sameAs: [whatsapp],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://dizayn.ir/#website",
-      url: canonical,
-      name: "دیزاین",
-      inLanguage: "fa-IR",
-      publisher: { "@id": "https://dizayn.ir/#organization" },
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://dizayn.ir/#webpage",
-      url: canonical,
-      name: title,
-      description,
-      inLanguage: "fa-IR",
-      isPartOf: { "@id": "https://dizayn.ir/#website" },
-      about: { "@id": "https://dizayn.ir/#organization" },
-      primaryImageOfPage: "https://dizayn.ir/images/og.png",
-    },
-  ],
-};
----
-
 <!doctype html>
-<html lang="fa-IR" dir="rtl">
+<html lang="fa" dir="rtl">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="theme-color" content="#ebebeb" />
-    <meta name="color-scheme" content="light" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="preload" href="/fonts/AbarLow-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/AbarLow-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fa_IR" />
-    <meta property="og:site_name" content="دیزاین" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://dizayn.ir/images/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="لوگوی دیزاین روی پس‌زمینه روشن" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://dizayn.ir/images/og.png" />
-    <link rel="alternate" hreflang="fa-IR" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="author" href="/llms.txt" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/Gramophone-Clean.woff" as="font" type="font/woff" crossorigin />
+    <title>دیزاین</title>
+    <link rel="preload" href="/fonts/Gramophone-Stone.woff" as="font" type="font/woff" crossorigin />
   </head>
   <body>
     <slot />
+    <script>
+      const visibility = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.style.setProperty("--scene-play", entry.isIntersecting ? "running" : "paused");
+        }
+      });
+      document.querySelectorAll(".hero, [data-scene]").forEach(scene => visibility.observe(scene));
+    </script>
   </body>
 </html>
 
 <style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-layer="cypress"], .swaying-cypress {
+      transform-origin: 50% 100%;
+      animation: cypress-sway var(--sway-period, 10s) ease-in-out infinite;
+      animation-play-state: var(--scene-play, paused);
+    }
+    [data-layer="gold-cloud"], [data-layer="blue-cloud"], .drifting-cloud {
+      animation: cloud-drift var(--drift-period, 5s) ease-in-out infinite alternate;
+      animation-play-state: var(--scene-play, paused);
+    }
+    [data-layer="blue-cloud"], .drifting-cloud.reverse {
+      --drift-period: 6.5s;
+      animation-direction: alternate-reverse;
+    }
+  }
+  @keyframes cypress-sway {
+    0%, 100% { rotate: 0deg; }
+    19% { rotate: calc(-1.6deg * var(--sway, 1)); }
+    38% { rotate: calc(.8deg * var(--sway, 1)); }
+    53% { rotate: calc(-.55deg * var(--sway, 1)); }
+    77% { rotate: calc(2deg * var(--sway, 1)); }
+    91% { rotate: calc(-.35deg * var(--sway, 1)); }
+  }
+  @keyframes cloud-drift {
+    from { translate: calc(-1 * var(--drift, 18%)) 0; }
+    to { translate: var(--drift, 18%) 0; }
+  }
   @font-face {
-    font-family: "Abar Low";
-    src: url("/fonts/AbarLow-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
+    font-family: "Gramophone Stone";
+    src: url("/fonts/Gramophone-Stone.woff") format("woff");
+    font-weight: 700;
     font-display: swap;
   }
-
   @font-face {
-    font-family: "Abar Low";
-    src: url("/fonts/AbarLow-ExtraBold.woff2") format("woff2");
-    font-weight: 800;
-    font-style: normal;
+    font-family: "Gramophone Clean";
+    src: url("/fonts/Gramophone-Clean.woff") format("woff");
+    font-weight: 700;
     font-display: swap;
   }
-
-  @font-face {
-    font-family: "Abar Low";
-    src: url("/fonts/AbarLowFaNum-Bold.woff2") format("woff2");
-    font-weight: 800;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+06F0-06F9, U+0030-0039;
-  }
-
   :root {
-    --bg: #ebebeb;
-    --ink: #0e0e0e;
-    --accent: #f04a3f;
-    --line: rgb(0 0 0 / 0.1);
-    --font: "Abar Low", Tahoma, sans-serif;
+    --ink: #231f20;
+    --accent: #ed6623;
+    --paper: #fff;
+    --divider: #e4e4e4;
+    --frame-line: #dedede;
+    --project-gap: 16px;
+    --content-width: min(100cqw - 64px, clamp(1008px, 70cqw, 1344px) + 2 * var(--project-gap));
   }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
+  main, footer { container-type: inline-size; }
+  @media (max-width: 767px) {
+    :root { --content-width: calc(100cqw - 40px); }
   }
-
-  html,
   body {
     margin: 0;
-    min-height: 100%;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: var(--font);
-  }
-
-  body {
-    min-height: 100dvh;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  a {
-    color: inherit;
+    font-family: "Gramophone Clean", sans-serif;
   }
 </style>

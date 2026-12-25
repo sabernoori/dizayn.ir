@@ -1,0 +1,197 @@
+---
+import Ornament from "./Ornament.astro";
+import SocialLinks from "./SocialLinks.astro";
+import { phone, socials } from "../data/socials.js";
+import logo from "../../assets/svg/dizayn-logo.svg?raw";
+import call from "../../assets/svg/call-sharp.svg?url";
+
+const { items } = Astro.props;
+const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#231F20", "#FFFFFF"));
+---
+<button class="menu-trigger" aria-label="باز کردن منو" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M1 5h18M1 10h18M1 15h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</button>
+<dialog id="mobile-menu" aria-label="منوی اصلی">
+  <div class="menu-panel">
+    <div class="menu-crest">
+      <div class="menu-ornament"><Ornament dark /></div>
+      <img class="menu-logo" src={lightLogo} width="124" height="92" alt="استودیو دیزاین" />
+    </div>
+    <div class="menu-links">
+      {items.map(([label, href], index) => (
+        <a href={href} style={`--order:${index}`}>{label}</a>
+      ))}
+    </div>
+    <div class="menu-contact">
+      <span>مشاوره رایگان:</span>
+      <a href={"tel:+" + phone}>
+        <bdi dir="ltr">۰۹۱۲۰۲۹۵۰۵۳</bdi>
+        <img src={call} width="24" height="24" alt="" />
+      </a>
+      <div class="menu-socials"><SocialLinks links={socials} /></div>
+    </div>
+    <button class="menu-close" aria-label="بستن منو">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2.5 2.5l11 11m0-11-11 11" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+  </div>
+</dialog>
+<script>
+  const menu = document.querySelector("#mobile-menu");
+  const trigger = document.querySelector('[aria-controls="mobile-menu"]');
+  const desktop = matchMedia("(min-width: 1121px)");
+  trigger.addEventListener("click", () => {
+    menu.showModal();
+    menu.scrollTop = 0;
+    trigger.setAttribute("aria-expanded", "true");
+  });
+  async function dismiss() {
+    if (!menu.open || menu.classList.contains("closing")) return;
+    menu.classList.add("closing");
+    await Promise.allSettled(menu.getAnimations().map(animation => animation.finished));
+    menu.close();
+    menu.classList.remove("closing");
+    trigger.setAttribute("aria-expanded", "false");
+  }
+  menu.addEventListener("cancel", event => {
+    event.preventDefault();
+    dismiss();
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a, button") ||
+        !event.target.closest(".menu-contact, .menu-logo")) dismiss();
+  });
+  desktop.addEventListener("change", () => { if (desktop.matches) dismiss(); });
+</script>
+<style>
+  :global(html:has(#mobile-menu[open])) { overflow: hidden; }
+  button {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  @media (min-width: 1121px) { .menu-trigger { display: none; } }
+  dialog {
+    --menu-surface: rgb(41 45 50 / 88%);
+    --crest: #202326;
+    --ease: cubic-bezier(.22,.75,.22,1);
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: var(--menu-surface);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--paper);
+  }
+  dialog::backdrop { background: transparent; }
+  .menu-panel, .menu-links, .menu-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .menu-panel {
+    min-height: 100%;
+    box-sizing: border-box;
+    padding-bottom: max(6dvh, env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+  .menu-crest {
+    position: relative;
+    width: 100%;
+    height: clamp(150px, 31.25dvh, 280px);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+  .menu-ornament {
+    position: absolute;
+    bottom: 0;
+    width: clamp(268px, 55.8dvh, 500px);
+  }
+  .menu-ornament::before {
+    content: "";
+    position: absolute;
+    inset: -12% 1% 99.8%;
+    background: var(--crest);
+  }
+  .menu-logo { position: relative; top: 19%; width: auto; height: 33%; }
+  .menu-links { gap: clamp(0px, calc(10dvh - 65px), 24px); }
+  a { color: inherit; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+  .menu-links a:is(:hover, :focus-visible) { color: var(--accent); }
+  .menu-contact { color: var(--accent); }
+  .menu-contact a {
+    margin-top: 4px;
+    background: var(--accent);
+    color: var(--paper);
+    border-radius: 50px;
+    width: 194px;
+    height: 47px;
+    justify-content: center;
+    font-size: 22px;
+    gap: 8px;
+  }
+  bdi { border-left: 1px solid #ffffff80; padding-left: 8px; }
+  .menu-socials { margin-top: 12px; --social-filter: brightness(0) invert(1); --social-hover: var(--accent); }
+  .menu-close { width: 48px; height: 48px; border: 1px solid #ffffff20; border-radius: 50%; }
+  @media (max-height: 640px) {
+    .menu-panel { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+    .menu-crest { height: 24dvh; }
+    .menu-ornament { width: 43dvh; }
+    .menu-socials { margin-top: 2px; }
+  }
+  @media (orientation: landscape) {
+    .menu-panel { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+    .menu-links {
+      flex-direction: row;
+      gap: clamp(6px, 4vw, 40px);
+      font-size: clamp(14px, 3.4vw, 20px);
+      white-space: nowrap;
+    }
+    .menu-crest { height: min(31dvh, 220px); }
+    .menu-ornament { width: min(55.8dvh, 396px); }
+    .menu-logo { height: 55%; top: 10%; }
+    .menu-contact { line-height: 1.15; }
+    .menu-contact a { height: 44px; margin-top: 0; }
+    .menu-socials { margin-top: 0; }
+    .menu-close { width: 44px; height: 44px; }
+  }
+  @media (orientation: landscape) and (max-height: 350px) {
+    .menu-crest { height: max(45px, calc(100dvh - 220px)); }
+    .menu-ornament { width: max(81px, calc(180dvh - 396px)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: unveil .62s var(--ease); }
+    dialog[open].closing { animation: withdraw .36s ease-in forwards; }
+    .menu-logo { animation: settle .72s var(--ease) both; }
+    .menu-links a, .menu-contact, .menu-close {
+      animation: rise .48s var(--ease) calc(.18s + var(--order, 0) * 55ms) both;
+    }
+    .menu-contact { --order: 5; }
+    .menu-close { --order: 6; }
+  }
+  @keyframes unveil {
+    from { clip-path: ellipse(95% 0% at 50% 0); }
+    to { clip-path: ellipse(95% 125% at 50% 0); }
+  }
+  @keyframes withdraw {
+    from { clip-path: ellipse(95% 125% at 50% 0); }
+    to { clip-path: ellipse(95% 0% at 50% 0); }
+  }
+  @keyframes settle { from { transform: translateY(-28px) scale(.5); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+</style>

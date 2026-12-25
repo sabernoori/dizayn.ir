@@ -1,0 +1,34 @@
+---
+const { entry, active } = Astro.props;
+---
+<figure inert={!active} aria-hidden={!active}>
+  <blockquote>{entry.quote}</blockquote>
+  <figcaption>
+    {entry.portrait
+      ? <img src={entry.portrait} alt="" width="48" height="48" loading="lazy" />
+      : <span class="placeholder" aria-hidden="true">« »</span>}
+    <strong>{entry.name}</strong>
+    <span class="role">{entry.role}</span>
+  </figcaption>
+</figure>
+<style>
+  figure {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    margin: 0;
+    padding: 24px clamp(18px, 3vw, 40px) 78px;
+    row-gap: 24px;
+  }
+  figure[inert] { opacity: 0; pointer-events: none; }
+  blockquote { margin: auto; font-size: 24px; line-height: 1.6; opacity: .8; }
+  figcaption { display: grid; justify-items: center; gap: 4px; line-height: 1.3; }
+  img, .placeholder { border-radius: 50%; }
+  .placeholder { display: grid; place-items: center; width: 48px; height: 48px; background: #f6f6f6; color: var(--accent); }
+  strong { font-size: 18px; font-weight: 700; opacity: .8; }
+  .role { font-size: 16px; opacity: .55; }
+  @media (max-width: 767px) {
+    blockquote { font-size: clamp(18px, 5vw, 22px); line-height: 1.75; }
+    figure { padding-block: 36px 78px; }
+  }
+</style>

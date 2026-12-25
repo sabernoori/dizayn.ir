@@ -1,0 +1,29 @@
+---
+const { links } = Astro.props;
+---
+<ul aria-label="شبکه‌های اجتماعی">
+  {links.map(({ name, icon, url }) => (
+    <li><a href={url}><img src={icon} width="20" height="20" alt={name} /></a></li>
+  ))}
+</ul>
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: var(--social-gap, 0); list-style: none; margin: 0; padding: 0; }
+  a { display: grid; place-items: center; position: relative; padding: 12px 8px; }
+  a::before {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: var(--social-hover, var(--ink));
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .32s ease;
+  }
+  img { position: relative; filter: var(--social-filter, brightness(1) invert(0)); transition: filter .32s ease; }
+  a:is(:hover, :focus-visible, :active)::before { opacity: 1; }
+  a:is(:hover, :focus-visible, :active) img { filter: brightness(0) invert(1); }
+  @media (prefers-reduced-motion: reduce) {
+    a::before, img { transition: none; }
+  }
+  a:focus-visible { outline: 2px solid var(--accent); }
+</style>

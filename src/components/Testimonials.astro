@@ -1,0 +1,164 @@
+---
+import Testimonial from "./Testimonial.astro";
+import { testimonials } from "../data/testimonials.js";
+import frameSource from "../../assets/svg/testimonials substract.svg?raw";
+// Crop the original central ornament without scaling the path.
+const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
+  .replace('width="865" height="519" viewBox="0 0 865 519"', 'width="128" height="66" viewBox="368 453 128 66"')
+  .replace('stroke="#B4B4B4" stroke-opacity="0.23"', 'stroke="#dedede"'));
+---
+<section id="testimonials" aria-labelledby="testimonials-heading" aria-roledescription="اسلایدر" class="testimonials">
+  <h2 id="testimonials-heading">رضایت مشتریان</h2>
+  <p>کیفیت و عملکرد ما را از زبان مشتریان ما بشنوید.</p>
+  <div class="carousel">
+    <div class="testimonial-frame">
+      <div class="slides" aria-live="polite" aria-atomic="true">
+        {testimonials.map((entry, index) => <Testimonial entry={entry} active={index === 0} />)}
+      </div>
+      <div class="frame-base" aria-hidden="true">
+        <img src={frame} alt="" width="128" height="66" />
+      </div>
+    </div>
+    {testimonials.length > 1 && [-1, 1].map(step => (
+      <button class="arrow" data-step={step} aria-label={step === 1 ? "نظر بعدی" : "نظر قبلی"}>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M17 10H3m6-6-6 6 6 6"/>
+        </svg>
+      </button>
+    ))}
+  </div>
+  {testimonials.length > 1 && (
+    <div class="indicators" role="group" aria-label="انتخاب نظر">
+      {testimonials.map((entry, index) => (
+        <button aria-label={entry.name} aria-current={index === 0 ? "true" : "false"}></button>
+      ))}
+    </div>
+  )}
+</section>
+<script>
+  document.querySelectorAll(".testimonials").forEach(section => {
+    const track = section.querySelector(".slides");
+    const slides = [...track.children];
+    const dots = section.querySelectorAll(".indicators button");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0;
+    function show(target) {
+      const next = (target + slides.length) % slides.length;
+      if (next === current) return;
+      const direction = Math.sign(target - current);
+      slides.forEach((slide, i) => {
+        slide.getAnimations().forEach(animation => animation.cancel());
+        slide.inert = i !== next;
+        slide.setAttribute("aria-hidden", String(i !== next));
+        dots[i].setAttribute("aria-current", String(i === next));
+        if (reduced.matches || (i !== next && i !== current)) return;
+        const entering = i === next;
+        slide.animate([
+          { opacity: entering ? 0 : 1, transform: `translateX(${entering ? -direction * 36 : 0}px)` },
+          { opacity: entering ? 1 : 0, transform: `translateX(${entering ? 0 : direction * 36}px)` },
+        ], { duration: entering ? 440 : 180, easing: "cubic-bezier(.22,.75,.22,1)" });
+      });
+      current = next;
+    }
+    section.querySelectorAll("[data-step]").forEach(button =>
+      button.addEventListener("click", () => show(current + Number(button.dataset.step))));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    section.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowLeft" ? 1 : -1));
+      if (event.target.closest(".indicators")) dots[current].focus();
+    });
+    let start;
+    track.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.pointerType === "mouse") return;
+      start = event;
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener("pointercancel", () => { start = null; });
+    track.addEventListener("pointerup", event => {
+      if (start?.pointerId !== event.pointerId) return;
+      const dx = event.clientX - start.clientX;
+      const dy = event.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) show(current + Math.sign(dx));
+    });
+  });
+</script>
+<style>
+  section { padding: 76px 20px 64px; font-weight: 700; text-align: center; }
+  h2 { margin: 0; font: 700 clamp(38px, 8vw, 64px)/1.4 "Gramophone Stone", sans-serif; }
+  p { margin: 6px 0 26px; font-size: clamp(17px, 4vw, 24px); line-height: 1.6; opacity: .8; }
+  .carousel { width: min(100%, var(--content-width) + 176px); position: relative; margin: auto; }
+  .testimonial-frame {
+    position: relative;
+    margin-inline: auto;
+    width: min(var(--content-width), 100% - 120px);
+    box-sizing: border-box;
+    border: 1px solid var(--frame-line, #dedede);
+    border-bottom: none;
+  }
+  .slides {
+    display: grid;
+    min-height: 518px;
+    touch-action: pan-y pinch-zoom;
+    overflow: hidden;
+  }
+  .frame-base {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  .frame-base img { flex: 0 0 128px; width: 128px; height: 66px; object-fit: contain; }
+  .frame-base::before, .frame-base::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--frame-line, #dedede);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 50%;
+  }
+  button:focus-visible { outline: 2px solid var(--accent); }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: #f6f6f6;
+  }
+  .arrow[data-step="1"] { left: 0; }
+  .arrow[data-step="-1"] { right: 0; }
+  .arrow[data-step="-1"] svg { transform: rotate(180deg); }
+  .arrow:hover { color: var(--paper); background: var(--accent); }
+  .indicators { display: flex; justify-content: center; margin-top: 12px; }
+  .indicators button { width: 24px; height: 44px; }
+  .indicators button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    background: #d9d9d9;
+  }
+  .indicators [aria-current="true"]::before { width: 20px; background: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .indicators button::before { transition: width .32s ease, background .32s ease; }
+    .arrow { transition: color .25s, background .25s; }
+  }
+  @media (max-width: 767px) {
+    section { padding-block: 48px; }
+    .arrow { display: none; }
+    .testimonial-frame { width: 100%; }
+    .slides { min-height: 479px; }
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+import PortfolioTitle from "./PortfolioTitle.astro";
+import crest from "../../assets/svg/work-Exclude-bg.svg?url";
+import dots from "../../assets/svg/backgroun dots pattern.svg?url";
+const categories = ["فول سرویس", "برندینگ", "وبسایت", "اپلیکیشن"];
+// Temporary layout slots until project records are available.
+const slots = [0, 1, 2, 3, 0, 2];
+---
+<section id="portfolio" aria-labelledby="portfolio-title" style={`--dots:url("${dots}")`}>
+  <img class="crest" src={crest} alt="" width="1440" height="78" />
+  <PortfolioTitle />
+  <div class="portfolio-body">
+    <div class="filters" role="group" aria-label="دسته‌بندی نمونه کارها">
+      {categories.map((name, index) => (
+        <button data-category={index} aria-pressed={index === 0}>{name}</button>
+      ))}
+    </div>
+    <div class="projects" tabindex="0" role="region" aria-label="نمونه کارها">
+      {slots.map(category => <div class="project-card" data-group={category} aria-hidden="true"></div>)}
+    </div>
+    <button class="all-projects">همه پروژه ها</button>
+  </div>
+</section>
+<script>
+  const portfolio = document.querySelector("#portfolio");
+  const filters = portfolio.querySelectorAll("[data-category]");
+  const projects = portfolio.querySelector(".projects");
+  function filterProjects(category) {
+    filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
+    for (const card of projects.children) {
+      card.hidden = category !== undefined && category !== "0" && card.dataset.group !== category;
+    }
+    projects.scrollLeft = 0;
+  }
+  filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
+  portfolio.querySelector(".all-projects").addEventListener("click", () => {
+    filterProjects();
+    projects.focus({ preventScroll: true });
+    projects.scrollIntoView({ block: "nearest" });
+  });
+</script>
+<style>
+  section {
+    --surface: #292d32;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: 140px;
+    padding: 57px 0 88px;
+    background: var(--surface);
+    color: var(--paper);
+  }
+  section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--dots) center 6px repeat;
+    opacity: .05;
+  }
+  .crest { position: absolute; top: 0; left: 50%; transform: translateX(-50%); max-width: none; z-index: -1; }
+  section::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 78px;
+    background: linear-gradient(to right, white calc(50% - 60px), transparent calc(50% - 60px) calc(50% + 60px), white calc(50% + 60px));
+    z-index: -1;
+  }
+  .portfolio-body {
+    max-width: 1200px;
+    margin: -3px auto 0;
+    padding: 51px 0 48px;
+    background: var(--surface);
+    text-align: center;
+  }
+  button {
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: 700 20px/1.4 "Gramophone Clean", sans-serif;
+  }
+  .filters {
+    width: min(409px, 100% - 40px);
+    display: flex;
+    justify-content: space-evenly;
+    background: #202326;
+    border-radius: 30px;
+    margin: auto;
+  }
+  .filters button { background: transparent; height: 48px; padding-inline: 5px; font-size: 20px; }
+  .filters button:is(:hover, [aria-pressed=true]) { color: var(--accent); }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, calc((100% - 2 * var(--project-gap)) / 3));
+    justify-content: center;
+    gap: var(--project-gap);
+    margin: 48px auto;
+    width: var(--content-width);
+  }
+  .project-card { aspect-ratio: 4 / 5; background: #d9d9d9; }
+  @media (min-width: 768px) and (max-width: 1039px) {
+    .projects { grid-template-columns: repeat(auto-fit, calc((100% - var(--project-gap)) / 2)); }
+  }
+  @media (min-width: 1440px) {
+    .portfolio-body {
+      width: calc(100% * 5 / 6);
+      max-width: 1600px;
+    }
+  }
+  .all-projects { background: var(--accent); width: 145px; height: 48px; border-radius: 30px; }
+  @media (max-width: 767px) {
+    section { margin-top: 56px; padding: 51px 0 84px; }
+    .portfolio-body { margin-top: -1px; padding: 32px 0 36px; }
+    .filters button { font-size: clamp(14px, 4.58vw, 18px); }
+    .projects {
+      width: auto;
+      display: flex;
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      scrollbar-width: none;
+      margin: 32px 0;
+      padding-inline: 20px;
+    }
+    .project-card { flex: 0 0 262px; aspect-ratio: auto; height: 292px; scroll-snap-align: start; }
+  }
+</style>

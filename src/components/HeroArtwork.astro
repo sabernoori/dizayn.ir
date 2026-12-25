@@ -1,0 +1,157 @@
+---
+import { getImage } from "astro:assets";
+const sources = import.meta.glob("../../assets/png/hero-images/*.png", { eager: true, import: "default" });
+const layers = [
+  ["1_vector_7", "right-leaves", 394, 290],
+  ["2_vector_19", "left-blossoms", 102, 286],
+  ["3_vector_15", "wildflowers", 79, 317],
+  ["4_rectangle_670", "meadow", 39, 302],
+  ["5_vector_13", "garden-left", 159, 230],
+  ["6_vector_14", "garden-right", 355, 269],
+  ["7_vector_17", "flowers-left", 115, 311],
+  ["8_vector_18", "flowers-right", 410, 314],
+  ["9_vector_9", "gold-cloud", 115, 150],
+  ["10_vector_12", "foliage", 220, 149],
+  ["11_rectangle_681", "sun", 169, 129],
+  ["12_rectangle_677", "mountains", 8, 193],
+  ["13_rectangle_671", "pavilion", 135, 117],
+  ["14_rectangle_669", "cypress", 205, 0],
+  ["15_vector_6", "foreground-leaves", 308, 269],
+  ["16_rectangle_668", "artist", 121, 176],
+  ["17_rectangle_672", "rocks-left", 4, 322],
+  ["18_rectangle_673", "grass", 20, 339],
+  ["19_rectangle_684", "rocks-right", 424, 318],
+  ["20_vector_23", "blue-cloud", 230, 51],
+];
+---
+<div class="hero-artwork" aria-hidden="true">
+  <script is:inline>
+    // Avoid a flash before GSAP starts. Always reveal the art if loading stalls.
+    if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const art = document.currentScript.parentElement;
+      art.dataset.entering = "";
+      setTimeout(() => delete art.dataset.entering, 1400);
+    }
+  </script>
+  {layers.map(async ([file, name, x, y]) => {
+    const src = sources[`../../assets/png/hero-images/${file}.png`];
+    const width = Math.round(src.width * 2/3);
+    const image = await getImage({ src, width, format: "webp", quality: 88 });
+    const position = `left:${x/5.12}%;top:${y/3.9}%;width:${src.width/15.36}%`;
+    if (name === "artist") return (
+      <div data-layer={name} style={`${position};--art:url("${image.src}")`}>
+        <img src={image.src} alt="" width={width} height="406" fetchpriority="high" />
+        <span class="portrait"></span>
+        <span class="sleeve"></span>
+        <span class="cloak"></span>
+      </div>
+    );
+    return <img src={image.src} data-layer={name} alt="" width={width}
+      height={Math.round(src.height * width / src.width)} style={position} />;
+  })}
+</div>
+<script>
+  import { gsap } from "gsap";
+
+  async function enterScene(art) {
+    const images = [...art.querySelectorAll("img")];
+    const layers = Object.fromEntries([...art.querySelectorAll("[data-layer]")].map(el => [el.dataset.layer, el]));
+    await Promise.allSettled(images.map(image => image.decode()));
+    if (!art.hasAttribute("data-entering")) return;
+    delete art.dataset.entering;
+    if (art.getBoundingClientRect().bottom <= 0) return;
+
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      const timeline = gsap.timeline({
+        defaults: { ease: "power2.out", duration: .85, clearProps: "transform,opacity,transformOrigin" },
+      });
+      function reveal(names, at, motion) {
+        timeline.from(names.map(name => layers[name]), { opacity: 0, ...motion }, at);
+      }
+
+      reveal(["artist"], 0, { yPercent: 2, duration: .48 });
+      reveal(["mountains"], 0, { yPercent: 6, duration: 1.1 });
+      reveal(["sun"], 0, { yPercent: 35, duration: 1.15 });
+      reveal(["meadow"], .1, { yPercent: 9 });
+      reveal(["pavilion"], .16, { yPercent: 6 });
+      reveal(["cypress"], .22, { scale: .92, transformOrigin: "50% 100%", duration: 1.15 });
+      reveal(["gold-cloud"], .24, { xPercent: -26, duration: 1.35 });
+      reveal(["blue-cloud"], .32, { xPercent: 23, duration: 1.45 });
+      reveal(["foliage", "garden-left", "garden-right", "left-blossoms", "right-leaves"],
+        .32, { yPercent: 20, stagger: .045 });
+      reveal(["rocks-left", "rocks-right", "grass"], .48, { yPercent: 12, stagger: .05 });
+      reveal(["flowers-right", "flowers-left", "foreground-leaves", "wildflowers"],
+        .58, { scale: .78, transformOrigin: "50% 100%", stagger: .055 });
+    });
+  }
+  document.querySelectorAll(".hero-artwork[data-entering]").forEach(enterScene);
+</script>
+<style>
+  .hero-artwork[data-entering] { visibility: hidden; }
+  .hero-artwork { position: relative; height: 76.171875cqw; pointer-events: none; }
+  [data-layer] { position: absolute; height: auto; }
+  [data-layer="artist"] img { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Separate motion properties leave the GSAP entrance transform intact. */
+    [data-layer$="leaves"], [data-layer^="flowers-"], [data-layer^="garden-"],
+    [data-layer="left-blossoms"], [data-layer="wildflowers"], [data-layer="foliage"], [data-layer="grass"] {
+      transform-origin: 50% 96%;
+      animation: breeze var(--period, 6.3s) ease-in-out var(--phase, 0s) infinite;
+    }
+    [data-layer="right-leaves"] { --phase: -2.1s; --period: 7.3s; }
+    [data-layer="left-blossoms"] { --phase: -4.1s; --period: 5.9s; }
+    [data-layer="wildflowers"] { --phase: -1s; --period: 4.9s; }
+    [data-layer="garden-left"] { --phase: -3.2s; --period: 6.8s; }
+    [data-layer="garden-right"] { --phase: -1.7s; --period: 6.1s; }
+    [data-layer="flowers-left"] { --phase: -4.4s; --period: 5.6s; }
+    [data-layer="flowers-right"] { --phase: -.6s; --period: 5.2s; }
+    [data-layer="foreground-leaves"] { --phase: -2.8s; --period: 6.6s; }
+    [data-layer="grass"] { --phase: -1.3s; --period: 4.7s; --tilt: .45deg; }
+    /* All three masks sample the same WebP as the base illustration. */
+    [data-layer="artist"] span {
+      position: absolute;
+      inset: 0;
+      background: var(--art) center / 100% 100% no-repeat;
+    }
+    [data-layer="artist"] img {
+      clip-path: polygon(0 0,34% 0,34% 29%,42% 34%,47% 38%,51% 36%,58% 36%,58% 0,100% 0,100% 100%,0 100%);
+    }
+    .portrait {
+      clip-path: polygon(34% 0,58% 0,58% 36%,52% 37%,47% 39%,40% 35%,34% 30%);
+      transform-origin: 45% 36%;
+      animation: concentrate 8.6s ease-in-out infinite;
+    }
+    .sleeve {
+      clip-path: polygon(31% 57%,38% 53%,44% 54%,49% 49%,52% 52%,51% 58%,45% 60%,41% 65%,37% 71%,32% 67%);
+      transform-origin: 34% 61%;
+      animation: typing 3.8s ease-in-out infinite;
+    }
+    .cloak {
+      clip-path: polygon(29% 56%,33% 76%,36% 82%,25% 91%,12% 90%,7% 88%,22% 78%,28% 72%);
+      transform-origin: 30% 63%;
+      animation: fabric 5.7s ease-in-out infinite alternate;
+    }
+    .hero-artwork [data-layer], .hero-artwork [data-layer="artist"] span {
+      animation-play-state: var(--scene-play, running);
+    }
+  }
+  @keyframes breeze {
+    0%, 100% { rotate: 0deg; }
+    24% { rotate: var(--tilt, 2.2deg); }
+    43% { rotate: calc(var(--tilt, 2.2deg) * -.5); }
+    62% { rotate: calc(var(--tilt, 2.2deg) * .32); }
+    83% { rotate: calc(var(--tilt, 2.2deg) * -.8); }
+  }
+  @keyframes concentrate {
+    0%, 100% { transform: rotate(0); }
+    24%, 35% { transform: rotate(1.4deg); }
+    57% { transform: rotate(-1deg); }
+    81% { transform: rotate(.6deg); }
+  }
+  @keyframes typing {
+    0%, 9%, 17%, 27%, 40%, 54%, 62%, 73%, 81%, 100% { transform: none; }
+    5%, 22%, 58%, 77% { transform: rotate(-1.6deg); }
+    13%, 32%, 67% { transform: rotate(-1deg) translateX(.25%); }
+  }
+  @keyframes fabric { to { transform: skewX(-1deg); } }
+</style>

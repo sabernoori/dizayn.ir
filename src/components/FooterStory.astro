@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import cypress from "../../assets/png/persian-cypress.png";
+// Half-gap follows the silhouette of the cypress at each baseline.
+const rows = [
+  ["در اســتودیو دیزاین، تمــام تلاش ما", "بر این اســت که حضــور دیجیتــال", 17],
+  ["شــما را متحــول کنیم. با طراحـی و", "توســعهٔ وب‌ســایت و اپلیکیشــن", 22],
+  ["متناسـب با هـویت برندتـان، شما", "را از رقـبایـتــان متمــایز می‌کنیــم.", 27],
+  ["بررسـی عملکـرد سـایت و تجربـهٔ", "کاربری بخش مهمی از کار ماست،", 31],
+  ["چـون روی جـذب مشـتری", "و فـــروش شـــما تـأثیـــر", 34],
+  ["مستقیم", "می‌گذارد.", 33],
+];
+const story = rows.flatMap(([right, left]) => [right, left]).join(" ").replaceAll("ـ", "");
+const mobileRows = [
+  ["در اســتـودیو دیــزاین، تمــام", "تلاش ما بر این است که حضور", 17],
+  ["دیجیتــال شــما را متحــول", "کنیــم. با طراحــی و توســعهٔ", 22],
+  ["وب‌ســایت و اپلیــکیشــن", "متناسب با هویت برندتان،", 26],
+  ["شــما را از رقـبایـتـان متمایز", "می‌کنیــم. بررســی عملکـرد", 30],
+  ["سـایت و تجربـهٔ کاربـری", "بخـش مهمـی از کـار ماسـت،", 33],
+  ["چــون روی جــذب مشـتری", "و فــروش شــما تــأثیر", 34],
+  ["مستقیم", "می‌گذارد.", 33],
+];
+if (mobileRows.flatMap(row => row.slice(0, 2)).join(" ").replaceAll("ـ", "") !== story) {
+  throw new Error("Footer copy differs between layouts");
+}
+---
+<div class="story" id="about" data-scene>
+  <Image class="swaying-cypress" src={cypress} width={108} densities={[1, 2, 3]} quality={92} format="webp" alt="" loading="lazy" />
+  <svg width="480" height="271" viewBox="0 0 480 271" direction="rtl" aria-hidden="true">
+    {rows.map(([right, left, gap], i) => (
+      <g transform={`translate(0 ${76 + i * 30})`} data-width={i < 4 ? 240 - gap : i === 4 ? 158 : 0}>
+        <text x={240 + gap} text-anchor="end">{right}</text>
+        <text x={240 - gap}>{left}</text>
+      </g>
+    ))}
+  </svg>
+  <svg class="compact" viewBox="0 0 350 270" direction="rtl" aria-hidden="true">
+    {mobileRows.map(([right, left, gap], i) => (
+      <g transform={`translate(0 ${60 + i * 28})`} data-width={i < 6 ? 175 - gap : 0}>
+        <text x={175 + gap} text-anchor="end">{right}</text>
+        <text x={175 - gap}>{left}</text>
+      </g>
+    ))}
+  </svg>
+  <p>{story}</p>
+</div>
+<script>
+  // Keep the glyphs intact. Only distribute the remaining space between words.
+  function justifyStory() {
+    const lines = [...document.querySelectorAll("#about g[data-width] text")]
+      .filter(line => line.ownerSVGElement.clientWidth && Number(line.parentElement.dataset.width));
+    lines.forEach(line => line.style.wordSpacing = "0px");
+    const spacing = lines.map(line => {
+      const width = Number(line.parentElement.dataset.width);
+      const spaces = line.textContent.split(" ").length - 1;
+      return spaces ? (width - line.getComputedTextLength()) / spaces : 0;
+    });
+    lines.forEach((line, i) => line.style.wordSpacing = spacing[i] + "px");
+  }
+  document.fonts.load('700 18px "Gramophone Clean"', 'دیزاین').then(justifyStory);
+  matchMedia("(max-width: 449px)").addEventListener("change", justifyStory);
+</script>
+<style>
+  .story { position: relative; width: min(480px, 100%); margin: auto; }
+  img { --sway: .16; --sway-period: 14s; position: absolute; inset: auto 0 0; margin: auto; width: 18.75%; height: auto; }
+  svg { display: block; width: 100%; height: auto; }
+  text { font: 700 19.5px "Gramophone Clean", sans-serif; fill: currentColor; }
+  p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .compact { display: none; }
+  @media (max-width: 449px) {
+    svg { display: none; }
+    .compact { display: block; }
+    .compact text { font-size: 17px; }
+    img { width: 25.7143%; }
+  }
+</style>

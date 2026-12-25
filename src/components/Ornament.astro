@@ -1,0 +1,12 @@
+---
+import source from "../../assets/svg/header-logo-bg.svg?raw";
+const { dark = false } = Astro.props;
+const shape = source.replace('opacity="0.23"', '');
+const ornament = "data:image/svg+xml," + encodeURIComponent(dark
+  ? shape.replace('fill="white" stroke="#B4B4B4"', 'fill="#202326"')
+  : shape.replace('fill="white" stroke="#B4B4B4"', 'fill="none" stroke="#dedede"'));
+---
+<img src={ornament} width="394" height="201" alt="" />
+<style>
+  img { display: block; width: 100%; height: auto; pointer-events: none; }
+</style>

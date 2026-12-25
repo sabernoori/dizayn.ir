@@ -1,0 +1,85 @@
+---
+import { phone, displayPhone as number, socials } from "../data/socials.js";
+import call from "../../assets/svg/call-sharp.svg?url";
+import chat from "../../assets/svg/social.svg?url";
+const whatsapp = socials.find(link => link.url.startsWith("https://wa.me/"));
+---
+<div class="hero-actions">
+  <a class="call" href={"tel:+" + phone} aria-label={`مشاوره رایگان: ${number}`}>
+    <span>مشاوره رایگان:</span>
+    <bdi dir="ltr">{number}</bdi>
+    <img src={call} width="24" height="24" alt="" />
+  </a>
+  {whatsapp && <a class="chat" href={whatsapp.url}><img src={chat} width="24" height="24" alt="واتساپ" /></a>}
+  <a class="portfolio" href="#portfolio">
+    <span>نمونه کارها</span>
+  </a>
+</div>
+<style>
+  .hero-actions {
+    display: flex;
+    background: var(--accent);
+    color: var(--paper);
+    font: 700 4.74cqw/1.6 "Gramophone Clean", sans-serif;
+    min-height: max(44px, 12.89cqw);
+  }
+  a {
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+  a:active { filter: brightness(.86); }
+  .call { flex: 1; gap: 1.56cqw; }
+  .chat { position: relative; width: max(44px, 12.1cqw); }
+  .chat::before { z-index: 1; content: ""; position: absolute; right: 0; height: 5.47cqw; border-right: 1px solid #fff6; }
+  .portfolio { background: #0e0e0e; width: 28.32%; }
+  img { width: 4.69cqw; height: auto; }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    transform: translateY(101%);
+  }
+  .portfolio::after { background: var(--accent); }
+
+  .portfolio::after { box-shadow: inset -1px 0 #ffffff66; }
+  a:focus-visible::after, a:active::after { transform: translateY(0); }
+  @media (hover: hover) {
+    a:hover::after { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a::after { transition: transform .42s var(--ease); }
+    a > * { transition: transform .42s var(--ease); }
+    a:focus-visible > * { transform: translateY(-2px); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover > * { transform: translateY(-2px); }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    a::after { transition-duration: .16s; }
+  }
+  @media (max-width: 640px) {
+    .hero-actions {
+      margin-top: 16px;
+      flex-wrap: wrap;
+      row-gap: 8px;
+      background: transparent;
+      font-size: clamp(17px, 6.8cqw, 24px);
+    }
+    a { height: 48px; background: var(--accent); }
+    .call { gap: 8px; }
+    .chat { width: 16%; }
+    .chat::before { height: 28px; }
+    .portfolio { width: 100%; }
+    img { width: min(24px, 7cqw); }
+  }
+</style>
