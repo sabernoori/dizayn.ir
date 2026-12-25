@@ -6,15 +6,9 @@ import consultation from "../../assets/svg/free-consultation.svg?url";
 import SocialLinks from "./SocialLinks.astro";
 import { phone, socials } from "../data/socials.js";
 
-const items = [
-  ["نمونه کارها", "#portfolio"],
-  ["خدمات", "#services"],
-  ["مقالات", "#articles"],
-  ["درباره ما", "#about"],
-  ["تماس با ما", "#contact"],
-];
+import { navigation as items } from "../data/navigation.js";
 ---
-<header>
+<header transition:persist="main-header">
   <a class="brand" href="/">
     <span class="brand-ornament"><Ornament /></span>
     <img src={logo} alt="استودیو دیزاین" width="103" height="76" />

@@ -46,8 +46,20 @@ const layers = [
         <span class="cloak"></span>
       </div>
     );
+    const height = Math.round(src.height * width / src.width);
+    // Keep GSAP's entrance transforms off the continuously animated image.
+    if (["cypress", "gold-cloud", "blue-cloud"].includes(name)) return (
+      <div data-layer={name} style={position}>
+        <img src={image.src} alt="" width={width} height={height}
+          class:list={{
+            "swaying-cypress": name === "cypress",
+            "drifting-cloud": name !== "cypress",
+            reverse: name === "blue-cloud",
+          }} />
+      </div>
+    );
     return <img src={image.src} data-layer={name} alt="" width={width}
-      height={Math.round(src.height * width / src.width)} style={position} />;
+      height={height} style={position} />;
   })}
 </div>
 <script>
@@ -57,11 +69,13 @@ const layers = [
     const images = [...art.querySelectorAll("img")];
     const layers = Object.fromEntries([...art.querySelectorAll("[data-layer]")].map(el => [el.dataset.layer, el]));
     await Promise.allSettled(images.map(image => image.decode()));
-    if (!art.hasAttribute("data-entering")) return;
+    if (!art.isConnected || !art.hasAttribute("data-entering")) return;
     delete art.dataset.entering;
     if (art.getBoundingClientRect().bottom <= 0) return;
 
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const media = gsap.matchMedia();
+    document.addEventListener("astro:before-swap", () => media.revert(), { once: true });
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       const timeline = gsap.timeline({
         defaults: { ease: "power2.out", duration: .85, clearProps: "transform,opacity,transformOrigin" },
       });
@@ -84,13 +98,15 @@ const layers = [
         .58, { scale: .78, transformOrigin: "50% 100%", stagger: .055 });
     });
   }
-  document.querySelectorAll(".hero-artwork[data-entering]").forEach(enterScene);
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".hero-artwork[data-entering]").forEach(enterScene);
+  });
 </script>
 <style>
   .hero-artwork[data-entering] { visibility: hidden; }
   .hero-artwork { position: relative; height: 76.171875cqw; pointer-events: none; }
   [data-layer] { position: absolute; height: auto; }
-  [data-layer="artist"] img { display: block; width: 100%; height: auto; }
+  [data-layer] > img { display: block; width: 100%; height: auto; }
   @media (prefers-reduced-motion: no-preference) {
     /* Separate motion properties leave the GSAP entrance transform intact. */
     [data-layer$="leaves"], [data-layer^="flowers-"], [data-layer^="garden-"],

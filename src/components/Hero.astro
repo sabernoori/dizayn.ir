@@ -38,10 +38,12 @@ import { Image } from "astro:assets";
   .hero-scene { position: relative; margin-top: -34px; pointer-events: none; }
   .garden {
     position: absolute;
-    width: min(100%, 1920px);
-    left: 50%;
-    transform: translateX(-50%);
+    width: 100%;
+    left: 0;
     height: auto;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
     bottom: -83px;
     filter: grayscale(1);
     opacity: .9;
@@ -56,7 +58,7 @@ import { Image } from "astro:assets";
   }
   @media (max-width: 1120px) { .hero-scene { margin-top: -36px; } }
   @media (max-width: 640px) {
-    .garden { display: none; }
+    .garden { bottom: 0; }
     .hero-scene { margin-top: -44px; }
     .hero { width: min(512px, 100% - 40px); }
   }

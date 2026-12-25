@@ -1,0 +1,46 @@
+---
+const { image, variant } = Astro.props;
+---
+<span class:list={["perched-bird", variant]} data-scene aria-hidden="true">
+  <img class="body" src={image.src} width={image.width} height={image.height} alt="" loading="lazy" />
+  <img class="head" src={image.src} width={image.width} height={image.height} alt="" loading="lazy" />
+  {variant === "consultation" && <img class="wing" src={image.src} width={image.width} height={image.height} alt="" loading="lazy" />}
+</span>
+<style>
+  .perched-bird { position: absolute; pointer-events: none; }
+  img { display: block; width: 100%; height: auto; }
+  .head, .wing { display: none; position: absolute; inset: 0; }
+  .services { top: -1%; right: 36%; width: 17.83%; --neck: 29%; --pivot: 62% 25%; }
+  .consultation { top: 3%; right: 20%; width: 14.1%; --neck: 31%; --pivot: 32% 30%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .body { mask-image: linear-gradient(transparent calc(var(--neck) - 6%), black var(--neck)); }
+    .head {
+      display: block;
+      mask-image: radial-gradient(ellipse 32% 21% at var(--pivot), black 53%, transparent 86%),
+        linear-gradient(black calc(var(--neck) - 2%), transparent calc(var(--neck) + 3%));
+      transform-origin: var(--pivot);
+      animation: glance 6.8s ease-in-out infinite;
+      animation-play-state: var(--scene-play, paused);
+    }
+    .consultation .head { --dip: -21deg; --lift: 8deg; animation-duration: 8s; animation-delay: -1s; }
+    .wing {
+      display: block;
+      mask-image: radial-gradient(ellipse 34% 12% at 51% 45%, black 55%, transparent 98%);
+      transform-origin: 36% 37%;
+      animation: flutter 8s ease-in-out infinite;
+      animation-play-state: var(--scene-play, paused);
+    }
+  }
+  @keyframes glance {
+    0%, 8%, 84%, 100% { transform: none; }
+    21%, 28% { transform: rotateY(33deg) rotate(var(--lift, -8deg)); }
+    44%, 55% { transform: translateY(2%) rotateY(12deg) rotate(var(--dip, 32deg)); }
+    70% { transform: rotateY(25deg) rotate(var(--lift, -8deg)); }
+  }
+  @keyframes flutter {
+    0%, 50%, 62%, 100% { transform: none; }
+    54% { transform: translateY(-2%) rotate(-12deg); }
+    57% { transform: rotate(-2deg); }
+    59% { transform: rotate(-7deg); }
+  }
+</style>

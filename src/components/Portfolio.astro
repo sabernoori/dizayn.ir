@@ -22,21 +22,24 @@ const slots = [0, 1, 2, 3, 0, 2];
   </div>
 </section>
 <script>
-  const portfolio = document.querySelector("#portfolio");
-  const filters = portfolio.querySelectorAll("[data-category]");
-  const projects = portfolio.querySelector(".projects");
-  function filterProjects(category) {
-    filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-    for (const card of projects.children) {
-      card.hidden = category !== undefined && category !== "0" && card.dataset.group !== category;
+  document.addEventListener("astro:page-load", () => {
+    const portfolio = document.querySelector("#portfolio");
+    if (!portfolio) return;
+    const filters = portfolio.querySelectorAll("[data-category]");
+    const projects = portfolio.querySelector(".projects");
+    function filterProjects(category) {
+      filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
+      for (const card of projects.children) {
+        card.hidden = category !== undefined && category !== "0" && card.dataset.group !== category;
+      }
+      projects.scrollLeft = 0;
     }
-    projects.scrollLeft = 0;
-  }
-  filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
-  portfolio.querySelector(".all-projects").addEventListener("click", () => {
-    filterProjects();
-    projects.focus({ preventScroll: true });
-    projects.scrollIntoView({ block: "nearest" });
+    filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
+    portfolio.querySelector(".all-projects").addEventListener("click", () => {
+      filterProjects();
+      projects.focus({ preventScroll: true });
+      projects.scrollIntoView({ block: "nearest" });
+    });
   });
 </script>
 <style>

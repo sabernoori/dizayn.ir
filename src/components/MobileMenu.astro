@@ -64,6 +64,11 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
     if (event.target.closest("a, button") ||
         !event.target.closest(".menu-contact, .menu-logo")) dismiss();
   });
+  document.addEventListener("astro:before-swap", () => {
+    menu.close();
+    menu.classList.remove("closing");
+    trigger.setAttribute("aria-expanded", "false");
+  });
   desktop.addEventListener("change", () => { if (desktop.matches) dismiss(); });
 </script>
 <style>

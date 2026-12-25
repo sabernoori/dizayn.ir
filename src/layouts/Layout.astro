@@ -1,10 +1,15 @@
+---
+import { ClientRouter } from "astro:transitions";
+const { title = "دیزاین" } = Astro.props;
+---
 <!doctype html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/fonts/Gramophone-Clean.woff" as="font" type="font/woff" crossorigin />
-    <title>دیزاین</title>
+    <title>{title}</title>
+    <ClientRouter fallback="swap" />
     <link rel="preload" href="/fonts/Gramophone-Stone.woff" as="font" type="font/woff" crossorigin />
   </head>
   <body>
@@ -15,23 +20,27 @@
           entry.target.style.setProperty("--scene-play", entry.isIntersecting ? "running" : "paused");
         }
       });
-      document.querySelectorAll(".hero, [data-scene]").forEach(scene => visibility.observe(scene));
+      document.addEventListener("astro:page-load", () => {
+        visibility.disconnect();
+        document.querySelectorAll(".hero, [data-scene]").forEach(scene => visibility.observe(scene));
+      });
     </script>
   </body>
 </html>
 
 <style is:global>
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   @media (prefers-reduced-motion: no-preference) {
-    [data-layer="cypress"], .swaying-cypress {
+    .swaying-cypress {
       transform-origin: 50% 100%;
       animation: cypress-sway var(--sway-period, 10s) ease-in-out infinite;
       animation-play-state: var(--scene-play, paused);
     }
-    [data-layer="gold-cloud"], [data-layer="blue-cloud"], .drifting-cloud {
+    .drifting-cloud {
       animation: cloud-drift var(--drift-period, 5s) ease-in-out infinite alternate;
       animation-play-state: var(--scene-play, paused);
     }
-    [data-layer="blue-cloud"], .drifting-cloud.reverse {
+    .drifting-cloud.reverse {
       --drift-period: 6.5s;
       animation-direction: alternate-reverse;
     }

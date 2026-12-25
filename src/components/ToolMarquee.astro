@@ -26,59 +26,61 @@ const tools = [
   </div>
 </div>
 <script>
-  document.querySelectorAll(".tool-marquee .viewport").forEach(viewport => {
-    const track = viewport.querySelector(".track");
-    let drag;
-    let momentum;
-    function move(distance) {
-      const { animation, period, width } = drag;
-      const time = animation.currentTime + distance * period / width;
-      animation.currentTime = ((time % period) + period) % period;
-    }
-    function release() {
-      cancelAnimationFrame(momentum);
-      drag = null;
-      track.style.removeProperty("animation-play-state");
-    }
-    viewport.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      const [animation] = track.getAnimations();
-      if (!animation) return;
-      cancelAnimationFrame(momentum);
-      track.style.animationPlayState = "paused";
-      viewport.setPointerCapture(event.pointerId);
-      drag = {
-        animation, period: animation.effect.getTiming().duration,
-        width: track.firstElementChild.getBoundingClientRect().width,
-        id: event.pointerId, x: event.clientX, time: event.timeStamp, velocity: 0,
-      };
-    });
-    viewport.addEventListener("pointermove", event => {
-      if (drag?.id !== event.pointerId) return;
-      const dx = event.clientX - drag.x;
-      move(dx);
-      drag.velocity = dx / Math.max(8, event.timeStamp - drag.time);
-      drag.time = event.timeStamp;
-      drag.x = event.clientX;
-    });
-    viewport.addEventListener("pointerup", event => {
-      if (drag?.id !== event.pointerId) return;
-      if (event.timeStamp - drag.time > 90) return release();
-      drag.id = null;
-      let speed = Math.max(-3, Math.min(3, drag.velocity));
-      let last = performance.now();
-      function coast(now) {
-        const elapsed = Math.min(40, now - last);
-        last = now;
-        speed *= Math.exp(-elapsed / 175);
-        if (Math.abs(speed) < .035) return release();
-        move(speed * elapsed);
-        momentum = requestAnimationFrame(coast);
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".tool-marquee .viewport").forEach(viewport => {
+      const track = viewport.querySelector(".track");
+      let drag;
+      let momentum;
+      function move(distance) {
+        const { animation, period, width } = drag;
+        const time = animation.currentTime + distance * period / width;
+        animation.currentTime = ((time % period) + period) % period;
       }
-      momentum = requestAnimationFrame(coast);
-    });
-    viewport.addEventListener("lostpointercapture", event => {
-      if (event.pointerId === drag?.id) release();
+      function release() {
+        cancelAnimationFrame(momentum);
+        drag = null;
+        track.style.removeProperty("animation-play-state");
+      }
+      viewport.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        const [animation] = track.getAnimations();
+        if (!animation) return;
+        cancelAnimationFrame(momentum);
+        track.style.animationPlayState = "paused";
+        viewport.setPointerCapture(event.pointerId);
+        drag = {
+          animation, period: animation.effect.getTiming().duration,
+          width: track.firstElementChild.getBoundingClientRect().width,
+          id: event.pointerId, x: event.clientX, time: event.timeStamp, velocity: 0,
+        };
+      });
+      viewport.addEventListener("pointermove", event => {
+        if (drag?.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x;
+        move(dx);
+        drag.velocity = dx / Math.max(8, event.timeStamp - drag.time);
+        drag.time = event.timeStamp;
+        drag.x = event.clientX;
+      });
+      viewport.addEventListener("pointerup", event => {
+        if (drag?.id !== event.pointerId) return;
+        if (event.timeStamp - drag.time > 90) return release();
+        drag.id = null;
+        let speed = Math.max(-3, Math.min(3, drag.velocity));
+        let last = performance.now();
+        function coast(now) {
+          const elapsed = Math.min(40, now - last);
+          last = now;
+          speed *= Math.exp(-elapsed / 175);
+          if (Math.abs(speed) < .035) return release();
+          move(speed * elapsed);
+          momentum = requestAnimationFrame(coast);
+        }
+        momentum = requestAnimationFrame(coast);
+      });
+      viewport.addEventListener("lostpointercapture", event => {
+        if (event.pointerId === drag?.id) release();
+      });
     });
   });
 </script>

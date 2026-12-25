@@ -1,5 +1,6 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
+import PerchedBird from "./PerchedBird.astro";
 import SocialLinks from "./SocialLinks.astro";
 import { phone, displayPhone, socials } from "../data/socials.js";
 import consultant from "../../assets/png/consultant.png";
@@ -7,6 +8,7 @@ import bird from "../../assets/png/bird3.png";
 import blueCloud from "../../assets/png/hero-images/20_vector_23.png";
 import goldCloud from "../../assets/png/hero-images/9_vector_9.png";
 import call from "../../assets/svg/call-sharp.svg?url";
+const illustration = await getImage({ src: consultant, quality: 90, format: "webp" });
 ---
 <section id="contact" aria-labelledby="consultation-title">
   <div class="consultation-copy">
@@ -14,7 +16,7 @@ import call from "../../assets/svg/call-sharp.svg?url";
       <svg viewBox="0 0 362 82" direction="rtl" aria-hidden="true">
         <text x="361" y="61" textLength="362" lengthAdjust="spacing">مشــــــاوره رایگان</text>
       </svg>
-      <img src={bird.src} width="51" height="73" loading="lazy" alt="" />
+      <PerchedBird image={bird} variant="consultation" />
     </h2>
     <p>اگر قصد دارید هویت یکپارچه‌ای از برند خود در ذهن مخاطبانتان بسازید، با ما تماس بگیرید. در یک گفت‌وگوی رایگان با هم بررسی می‌کنیم از کجا شروع کنید.</p>
     <div class="contact-options">
@@ -29,10 +31,18 @@ import call from "../../assets/svg/call-sharp.svg?url";
       <SocialLinks links={socials} />
     </div>
   </div>
-  <div class="consultation-art" aria-hidden="true">
-    <Image class="gold-cloud" src={goldCloud} width={148} quality={88} format="webp" loading="lazy" alt="" />
-    <Image class="blue-cloud" src={blueCloud} width={266} quality={88} format="webp" loading="lazy" alt="" />
-    <Image class="consultant" src={consultant} quality={90} format="webp" loading="lazy" alt="" />
+  <div class="consultation-art" aria-hidden="true" data-scene>
+    <Image class="gold-cloud drifting-cloud" src={goldCloud} width={148} quality={88} format="webp" loading="lazy" alt="" />
+    <Image class="blue-cloud drifting-cloud reverse" src={blueCloud} width={266} quality={88} format="webp" loading="lazy" alt="" />
+    <div class="consultant">
+      {["desk", "speaker", "phone-hand"].map(layer => (
+        <img class={layer} src={illustration.src} width={consultant.width} height={consultant.height} loading="lazy" alt="" />
+      ))}
+      <svg class="steam" viewBox="0 0 34 68" fill="none">
+        <path d="M17 66C6 52 11 48 19 41S27 28 17 22 9 10 16 2" />
+        <path d="M16 66C5 51 9 47 17 40S26 28 15 21 9 8 20 1" />
+      </svg>
+    </div>
   </div>
 </section>
 <style>
@@ -51,7 +61,6 @@ import call from "../../assets/svg/call-sharp.svg?url";
   h2 { position: relative; width: min(100%, 362px); margin: 0; }
   h2 svg { width: 100%; display: block; }
   h2 text { font: 700 64px "Gramophone Stone", sans-serif; font-feature-settings: "ss01"; letter-spacing: -.02em; fill: currentColor; }
-  h2 img { position: absolute; width: 14.1%; height: auto; right: 20%; top: 3%; }
   p { margin: 14px 0 28px; line-height: 1.75; opacity: .8; text-wrap: pretty; }
   .contact-options { --social-gap: 12px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   a {
@@ -75,7 +84,63 @@ import call from "../../assets/svg/call-sharp.svg?url";
   @media (prefers-reduced-motion: no-preference) { a { transition: background .32s ease; } }
   .consultation-art { position: relative; align-self: end; aspect-ratio: 575 / 442; overflow: hidden; }
   .consultation-art img { position: absolute; height: auto; }
-  .consultant { bottom: 0; right: 0; width: 101.57%; }
+  .consultant { position: absolute; bottom: 0; right: 0; width: 101.57%; aspect-ratio: 584 / 414; }
+  .consultant img { inset: 0; width: 100%; }
+  .consultant img:not(.desk) { display: none; }
+  .consultation-art { --drift: 11%; }
+  .steam { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .consultant .desk {
+      clip-path: polygon(0 0,21% 0,21% 21%,26% 27%,28% 35%,37% 42%,51% 38%,51% 0,100% 0,100% 100%,0 100%);
+    }
+    .consultant img:not(.desk) { display: block; animation-play-state: var(--scene-play, paused); }
+    .speaker {
+      clip-path: polygon(21% 0,51% 0,51% 39%,37% 44%,27% 37%,25% 28%,21% 22%);
+      transform-origin: 32% 38%;
+      animation: speaking 7.8s ease-in-out infinite;
+    }
+    .phone-hand {
+      clip-path: polygon(26% 24%,31% 20%,37% 34%,34% 39%,33% 48%,28% 45%,29% 35%);
+      transform-origin: 31% 46%;
+      animation: adjust-phone 7.8s ease-in-out infinite;
+    }
+    .steam {
+      display: block;
+      position: absolute;
+      left: 23.12%;
+      top: 53.38%;
+      width: 5.82%;
+      stroke: #fffaf0;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+    .steam path {
+      stroke-width: 3;
+      stroke-dasharray: 26 90;
+      animation: steam-rise 3.6s linear infinite;
+      animation-play-state: var(--scene-play, paused);
+    }
+    .steam path + path { stroke-width: 1.5; animation-delay: -1.8s; }
+  }
+  @keyframes speaking {
+    0%, 32%, 76%, 100% { rotate: 0deg; }
+    13%, 22% { rotate: 1.25deg; }
+    17% { rotate: .45deg; }
+    49%, 57% { rotate: -1.3deg; }
+    67% { rotate: .9deg; }
+  }
+  @keyframes adjust-phone {
+    0%, 32%, 76%, 100% { rotate: 0deg; }
+    13%, 22% { rotate: 1deg; translate: 0 -.22%; }
+    48%, 57% { rotate: -1.2deg; translate: 0 .25%; }
+    66% { rotate: .65deg; }
+  }
+  @keyframes steam-rise {
+    0% { stroke-dashoffset: 26; opacity: 0; }
+    32% { opacity: .55; }
+    65% { opacity: .35; }
+    100% { stroke-dashoffset: -85; opacity: 0; }
+  }
   .gold-cloud { width: 20.52%; left: -1%; top: 23%; }
   .blue-cloud { width: 23.13%; left: 40%; top: 2%; }
   @media (max-width: 899px) {

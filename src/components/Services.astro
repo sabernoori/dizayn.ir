@@ -1,5 +1,6 @@
 ---
 import ToolMarquee from "./ToolMarquee.astro";
+import PerchedBird from "./PerchedBird.astro";
 import dots from "../../assets/svg/backgroun dots pattern.svg?url";
 import bird from "../../assets/png/bird2.png";
 import bullet from "../../assets/png/bullet.png";
@@ -26,7 +27,7 @@ const services = [
         <svg viewBox="0 0 258 82" direction="rtl" aria-hidden="true">
           <text x="257" y="61" textLength="244" lengthAdjust="spacing">خدمــــات ما</text>
         </svg>
-        <img src={bird.src} width="46" height="78" alt="" loading="lazy" />
+        <PerchedBird image={bird} variant="services" />
       </h2>
       <p>هویت بصری برندتان را از لوگو تا رنگ و تایپوگرافی طراحی می‌کنیم. همین هویت را در وب‌سایت و اپلیکیشن شما به کار می‌گیریم تا مشتری در هر نگاه برندتان را بشناسد.</p>
     </div>
@@ -69,7 +70,6 @@ const services = [
   h2 { position: relative; width: min(258px, 100%); }
   svg { display: block; width: 100%; }
   text { fill: currentColor; font: 700 64px "Gramophone Stone", sans-serif; letter-spacing: -.02em; }
-  h2 img { position: absolute; top: -1%; right: 36%; width: 17.83%; height: auto; }
   p { grid-column: span 2; max-width: 630px; opacity: .8; text-wrap: balance; }
   .service-groups { align-items: start; margin-block: 64px 72px; }
   h3 { font-size: clamp(19px, 1.75vw, 24px); margin-bottom: 22px; }

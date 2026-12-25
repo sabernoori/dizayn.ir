@@ -11,12 +11,10 @@ import call from "../../assets/svg/call-calling.svg?url";
 import emailIcon from "../../assets/svg/sms.svg?url";
 
 const email = "hello@dizayn.ir";
-const links = [
-  ["نمونه کارها", "#portfolio"], ["خدمات", "#services"],
-  ["مقالات", "#articles"], ["تماس با ما", "#contact"],
-];
+import { navigation } from "../data/navigation.js";
+const links = navigation.filter(([label]) => label !== "درباره ما");
 ---
-<footer style={`--dots:url("${dots}");--union:url("${union}")`}>
+<footer transition:persist="main-footer" style={`--dots:url("${dots}");--union:url("${union}")`}>
   <div class="footer-crown">
     <a href="/"><img src={logo} width="173" height="128" alt="استودیو دیزاین" /></a>
   </div>

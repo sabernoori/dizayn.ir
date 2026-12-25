@@ -36,52 +36,54 @@ const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
   )}
 </section>
 <script>
-  document.querySelectorAll(".testimonials").forEach(section => {
-    const track = section.querySelector(".slides");
-    const slides = [...track.children];
-    const dots = section.querySelectorAll(".indicators button");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let current = 0;
-    function show(target) {
-      const next = (target + slides.length) % slides.length;
-      if (next === current) return;
-      const direction = Math.sign(target - current);
-      slides.forEach((slide, i) => {
-        slide.getAnimations().forEach(animation => animation.cancel());
-        slide.inert = i !== next;
-        slide.setAttribute("aria-hidden", String(i !== next));
-        dots[i].setAttribute("aria-current", String(i === next));
-        if (reduced.matches || (i !== next && i !== current)) return;
-        const entering = i === next;
-        slide.animate([
-          { opacity: entering ? 0 : 1, transform: `translateX(${entering ? -direction * 36 : 0}px)` },
-          { opacity: entering ? 1 : 0, transform: `translateX(${entering ? 0 : direction * 36}px)` },
-        ], { duration: entering ? 440 : 180, easing: "cubic-bezier(.22,.75,.22,1)" });
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".testimonials").forEach(section => {
+      const track = section.querySelector(".slides");
+      const slides = [...track.children];
+      const dots = section.querySelectorAll(".indicators button");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 0;
+      function show(target) {
+        const next = (target + slides.length) % slides.length;
+        if (next === current) return;
+        const direction = Math.sign(target - current);
+        slides.forEach((slide, i) => {
+          slide.getAnimations().forEach(animation => animation.cancel());
+          slide.inert = i !== next;
+          slide.setAttribute("aria-hidden", String(i !== next));
+          dots[i].setAttribute("aria-current", String(i === next));
+          if (reduced.matches || (i !== next && i !== current)) return;
+          const entering = i === next;
+          slide.animate([
+            { opacity: entering ? 0 : 1, transform: `translateX(${entering ? -direction * 36 : 0}px)` },
+            { opacity: entering ? 1 : 0, transform: `translateX(${entering ? 0 : direction * 36}px)` },
+          ], { duration: entering ? 440 : 180, easing: "cubic-bezier(.22,.75,.22,1)" });
+        });
+        current = next;
+      }
+      section.querySelectorAll("[data-step]").forEach(button =>
+        button.addEventListener("click", () => show(current + Number(button.dataset.step))));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+      section.addEventListener("keydown", event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        show(current + (event.key === "ArrowLeft" ? 1 : -1));
+        if (event.target.closest(".indicators")) dots[current].focus();
       });
-      current = next;
-    }
-    section.querySelectorAll("[data-step]").forEach(button =>
-      button.addEventListener("click", () => show(current + Number(button.dataset.step))));
-    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
-    section.addEventListener("keydown", event => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      show(current + (event.key === "ArrowLeft" ? 1 : -1));
-      if (event.target.closest(".indicators")) dots[current].focus();
-    });
-    let start;
-    track.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.pointerType === "mouse") return;
-      start = event;
-      track.setPointerCapture(event.pointerId);
-    });
-    track.addEventListener("pointercancel", () => { start = null; });
-    track.addEventListener("pointerup", event => {
-      if (start?.pointerId !== event.pointerId) return;
-      const dx = event.clientX - start.clientX;
-      const dy = event.clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) show(current + Math.sign(dx));
+      let start;
+      track.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.pointerType === "mouse") return;
+        start = event;
+        track.setPointerCapture(event.pointerId);
+      });
+      track.addEventListener("pointercancel", () => { start = null; });
+      track.addEventListener("pointerup", event => {
+        if (start?.pointerId !== event.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) show(current + Math.sign(dx));
+      });
     });
   });
 </script>

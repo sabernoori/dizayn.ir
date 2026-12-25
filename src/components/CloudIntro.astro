@@ -1,0 +1,134 @@
+---
+import { getImage } from "astro:assets";
+import gold from "../../assets/png/hero-images/9_vector_9.png";
+import blue from "../../assets/png/hero-images/20_vector_23.png";
+// Match HeroArtwork so the browser reuses both WebPs.
+const clouds = await Promise.all([gold, blue].map(src =>
+  getImage({ src, width: Math.round(src.width * 2 / 3), format: "webp", quality: 88 })
+));
+---
+<template id="cloud-intro">
+  <div class="intro" aria-hidden="true">
+    <img class="signature" alt="" />
+    <img class="gold" src={clouds[0].src} alt="" />
+    <img class="blue" src={clouds[1].src} alt="" />
+  </div>
+</template>
+<script is:inline data-preview={import.meta.env.DEV ? "true" : undefined}>
+  (() => {
+    const preview = document.currentScript.dataset.preview === "true";
+    if (window.dizaynIntroReady) return;
+    window.dizaynIntroReady = true;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    document.addEventListener("astro:after-swap", () => play(true));
+
+    const navigation = performance.getEntriesByType("navigation")[0]?.type;
+    if (navigation === "back_forward" || (location.hash && !(preview && navigation === "reload"))) return;
+    if (!preview) {
+      try {
+        if (sessionStorage.getItem("dizayn-intro")) return;
+        sessionStorage.setItem("dizayn-intro", "1");
+      } catch { return; }
+    }
+    play(false);
+
+    function play(crossing) {
+      const brand = document.querySelector("header .brand > img");
+      if (!brand || document.hidden || !motion.matches) return;
+      const intro = document.getElementById("cloud-intro").content.firstElementChild.cloneNode(true);
+      const events = new AbortController();
+      if (crossing) {
+        intro.classList.add("crossing");
+      } else {
+        intro.querySelector(".signature").src = brand.src;
+        // Scroll restoration may happen after the first paint.
+        function positionLogo() {
+          const box = brand.getBoundingClientRect();
+          intro.classList.toggle("centered", scrollY > 1 || box.top < 0);
+          intro.style.setProperty("--target", (box.top + box.height / 2) + "px");
+          intro.style.setProperty("--scale", box.width / 128);
+        }
+        positionLogo();
+        for (const type of ["scroll", "resize", "pageshow"]) {
+          window.addEventListener(type, positionLogo, { passive: true, signal: events.signal });
+        }
+      }
+      function finish() {
+        events.abort();
+        intro.remove();
+      }
+      for (const type of ["pointerdown", "keydown", "wheel", "pagehide"]) {
+        window.addEventListener(type, finish, { passive: true, signal: events.signal });
+      }
+      intro.addEventListener("animationend", e => {
+        if (e.target === intro) finish();
+      });
+      document.addEventListener("astro:before-swap", finish, { signal: events.signal });
+      const duration = crossing ? 1600 : 3200;
+      intro.style.setProperty("--duration", duration + "ms");
+      setTimeout(finish, duration + 500);
+      document.body.append(intro);
+    }
+  })();
+</script>
+<style>
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    animation: depart var(--duration) both;
+  }
+  .intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    animation: clear-sky var(--duration) both;
+  }
+  img {
+    grid-area: 1 / 1;
+    position: relative;
+    width: 128px;
+  }
+  .signature {
+    --fade-end: 1;
+    animation: ascend var(--duration) cubic-bezier(.4,0,.48,1) both,
+               clear-sky var(--duration) both;
+  }
+  .gold, .blue {
+    width: clamp(130px, 30vw, 200px);
+    animation: part calc(var(--duration) * .86) cubic-bezier(.35,0,.55,1) both;
+  }
+  .gold { --x: -1; --y: 1; }
+  .blue { --x: 1; --y: -1; animation-duration: calc(var(--duration) * .95); }
+
+  .crossing .signature { display: none; }
+  .centered .signature {
+    --fade-end: 0;
+    animation-name: reveal-center, clear-sky;
+  }
+  @keyframes reveal-center {
+    from { clip-path: inset(0 0 0 100%); }
+    35%, 100% { clip-path: inset(0); }
+  }
+  @keyframes part {
+    from { transform: translate(calc(12% * var(--x)), calc(18% * var(--y))); }
+    55% { opacity: 1; }
+    to { transform: translate(calc(155% * var(--x)), calc(145% * var(--y))); opacity: 0; }
+  }
+  @keyframes ascend {
+    from { clip-path: inset(0 0 0 100%); }
+    35%, 50% { clip-path: inset(0); transform: translateY(0) scale(1); }
+    to { clip-path: inset(0); transform: translateY(calc(var(--target) - 50dvh)) scale(var(--scale)); }
+  }
+  @keyframes clear-sky { 0%, 40% { opacity: 1; } 95%, 100% { opacity: var(--fade-end, 0); } }
+  @keyframes depart { from, to { opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(body:has(> .intro:not(.crossing, .centered)) header .brand > img) { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+</style>
