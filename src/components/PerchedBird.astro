@@ -12,6 +12,9 @@ const { image, variant } = Astro.props;
   .head, .wing { display: none; position: absolute; inset: 0; }
   .services { top: -1%; right: 36%; width: 17.83%; --neck: 29%; --pivot: 62% 25%; }
   .consultation { top: 3%; right: 20%; width: 14.1%; --neck: 31%; --pivot: 32% 30%; }
+  @media (max-width: 899px) {
+    .consultation { top: 8%; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .body { mask-image: linear-gradient(transparent calc(var(--neck) - 6%), black var(--neck)); }
     .head {

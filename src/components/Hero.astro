@@ -16,12 +16,14 @@ import { Image } from "astro:assets";
     <p class="disciplines">برندینگ / تجربه کاربری / وب / اپ / برنامه نویسی</p>
     <h1 id="hero-title" aria-label="هویت آنلاین شما را دگرگون می‌کنیم">
       <span class="eyebrow" dir="rtl"><PersianTitleText text="هــــــــویت آنـــلاین شـــــما را" /></span>
-      <span class="headline" dir="rtl"><PersianTitleText text="دِگرگون" /></span>
-      <span class="promise" dir="rtl"><PersianTitleText text="می‌کنیم" /></span>
-      <span class="bird" aria-hidden="true">
-        <img class="bird-body" src={bird.src} width="51" height="46" alt="" />
-        <img class="bird-head" src={bird.src} width="51" height="46" alt="" />
+      <span class="headline" dir="rtl">
+        <PersianTitleText text="دِگرگون" />
+        <span class="bird" aria-hidden="true">
+          <img class="bird-body" src={bird.src} width="51" height="46" alt="" />
+          <img class="bird-head" src={bird.src} width="51" height="46" alt="" />
+        </span>
       </span>
+      <span class="promise" dir="rtl"><PersianTitleText text="می‌کنیم" /></span>
     </h1>
     <p class="description">
       <span>برندینگ، طراحی و توسعه سایتِ<br />
@@ -69,7 +71,16 @@ import { Image } from "astro:assets";
   .eyebrow { right: 7.03cqw; top: 8.7cqw; font-size: 10.15cqw; }
   .headline { right: 5.27cqw; top: 18.4cqw; font-size: 25.39cqw; color: var(--accent); }
   .promise { left: 5.86cqw; top: 45.25cqw; font-size: 10.55cqw; }
-  .bird { width: min(9.96cqw, 8.15vw); aspect-ratio: 51 / 46; top: 22.26cqw; left: 11.5cqw; pointer-events: none; }
+  /* Anchor the feet to the final noon in the headline. */
+  .bird {
+    position: absolute;
+    width: min(9.96cqw, 8.15vw);
+    aspect-ratio: 51 / 46;
+    left: .415em;
+    top: .4em;
+    transform: translate(-40%, -68%);
+    pointer-events: none;
+  }
   .bird img { position: absolute; inset: 0; width: 100%; height: auto; }
   .bird-head { display: none; }
   @media (prefers-reduced-motion: no-preference) {
