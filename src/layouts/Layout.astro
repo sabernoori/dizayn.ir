@@ -1,19 +1,32 @@
 ---
 import { ClientRouter } from "astro:transitions";
-const { title = "دیزاین" } = Astro.props;
+import Header from "../components/Header.astro";
+import CloudIntro from "../components/CloudIntro.astro";
+import Footer from "../components/Footer.astro";
+import logo from "../../assets/svg/dizayn-logo.svg?url";
+const {
+  title = "استودیو دیزاین | برندینگ، طراحی سایت و اپلیکیشن",
+  description = "استودیو دیزاین در طراحی هویت بصری، رابط و تجربه کاربری و توسعه وب‌سایت و اپلیکیشن همراه شماست. نمونه‌کارها را ببینید و مشاوره رایگان بگیرید.",
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href="/fonts/Gramophone-Clean.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/Gramophone-Clean.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={logo} />
     <ClientRouter fallback="swap" />
-    <link rel="preload" href="/fonts/Gramophone-Stone.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/Gramophone-Stone.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
+    <Header />
+    <CloudIntro />
     <slot />
+    <Footer />
     <script>
       const visibility = new IntersectionObserver(entries => {
         for (const entry of entries) {
@@ -59,17 +72,19 @@ const { title = "دیزاین" } = Astro.props;
   }
   @font-face {
     font-family: "Gramophone Stone";
-    src: url("/fonts/Gramophone-Stone.woff") format("woff");
+    src: url("/fonts/Gramophone-Stone.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
   }
   @font-face {
     font-family: "Gramophone Clean";
-    src: url("/fonts/Gramophone-Clean.woff") format("woff");
+    src: url("/fonts/Gramophone-Clean.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
   }
   :root {
+    --header-height: 129px;
+    --brand-width: 103;
     --ink: #231f20;
     --accent: #ed6623;
     --paper: #fff;
@@ -77,6 +92,22 @@ const { title = "دیزاین" } = Astro.props;
     --frame-line: #dedede;
     --project-gap: 16px;
     --content-width: min(100cqw - 64px, clamp(1008px, 70cqw, 1344px) + 2 * var(--project-gap));
+  }
+  @media (max-width: 1120px) {
+    :root { --header-height: 140px; --brand-width: 60; }
+  }
+  #testimonials, #services, #contact, footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--estimated-height);
+  }
+  #testimonials { --estimated-height: 690px; }
+  #services { --estimated-height: 600px; }
+  #contact { --estimated-height: 440px; }
+  footer { --estimated-height: 480px; }
+  @media (max-width: 800px) {
+    #services { --estimated-height: 950px; }
+    #contact { --estimated-height: 590px; }
+    footer { --estimated-height: 680px; }
   }
   main, footer { container-type: inline-size; }
   @media (max-width: 767px) {
@@ -86,6 +117,6 @@ const { title = "دیزاین" } = Astro.props;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Gramophone Clean", sans-serif;
+    font-family: "Gramophone Clean", Tahoma, sans-serif;
   }
 </style>

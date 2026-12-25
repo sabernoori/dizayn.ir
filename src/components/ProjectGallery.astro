@@ -1,0 +1,84 @@
+---
+const { categories, slots } = Astro.props;
+---
+<div data-project-gallery>
+  <div class="filters" role="group" aria-label="دسته‌بندی نمونه کارها">
+    {categories.map((name, index) => (
+      <button data-category={index} aria-pressed={index === 0}>{name}</button>
+    ))}
+  </div>
+  <div class="projects" tabindex="0" role="region" aria-label="نمونه کارها">
+    {slots.map(category => <div class="project-card" data-group={category} aria-hidden="true"></div>)}
+  </div>
+  <button class="all-projects">همه پروژه ها</button>
+</div>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll("[data-project-gallery]").forEach(setupGallery);
+  });
+
+  function setupGallery(portfolio) {
+    const filters = portfolio.querySelectorAll("[data-category]");
+    const projects = portfolio.querySelector(".projects");
+    function filterProjects(category) {
+      filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
+      for (const card of projects.children) {
+        card.hidden = category !== undefined && category !== "0" && card.dataset.group !== category;
+      }
+      projects.scrollLeft = 0;
+    }
+    filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
+    portfolio.querySelector(".all-projects").addEventListener("click", () => {
+      filterProjects();
+      projects.focus({ preventScroll: true });
+      projects.scrollIntoView({ block: "nearest" });
+    });
+  }
+</script>
+<style>
+  button {
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: 700 20px/1.4 "Gramophone Clean", sans-serif;
+  }
+  .filters {
+    width: min(409px, 100% - 40px);
+    display: flex;
+    justify-content: space-evenly;
+    background: #202326;
+    border-radius: 30px;
+    margin: auto;
+  }
+  .filters button { background: transparent; height: 48px; padding-inline: 5px; font-size: 20px; }
+  .filters button:is(:hover, [aria-pressed=true]) { color: var(--accent); }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, calc((100% - 2 * var(--project-gap)) / 3));
+    justify-content: center;
+    gap: var(--project-gap);
+    margin: 48px auto;
+    width: var(--content-width);
+  }
+  .project-card { aspect-ratio: 4 / 5; background: #d9d9d9; }
+  @media (min-width: 768px) and (max-width: 1039px) {
+    .projects { grid-template-columns: repeat(auto-fit, calc((100% - var(--project-gap)) / 2)); }
+  }
+  .all-projects { background: var(--accent); width: 145px; height: 48px; border-radius: 30px; }
+  @media (max-width: 767px) {
+    .filters button { font-size: clamp(14px, 4.58vw, 18px); }
+    .projects {
+      width: auto;
+      display: flex;
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      scrollbar-width: none;
+      margin: 32px 0;
+      padding-inline: 20px;
+    }
+    .project-card { flex: 0 0 262px; aspect-ratio: auto; height: 292px; scroll-snap-align: start; }
+  }
+</style>

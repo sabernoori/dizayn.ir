@@ -1,17 +1,12 @@
 ---
-import { getImage } from "astro:assets";
-import gold from "../../assets/png/hero-images/9_vector_9.png";
-import blue from "../../assets/png/hero-images/20_vector_23.png";
-// Match HeroArtwork so the browser reuses both WebPs.
-const clouds = await Promise.all([gold, blue].map(src =>
-  getImage({ src, width: Math.round(src.width * 2 / 3), format: "webp", quality: 88 })
-));
+import { cloudImage } from "../data/clouds.js";
+const [gold, blue] = await Promise.all([cloudImage("gold"), cloudImage("blue")]);
 ---
 <template id="cloud-intro">
   <div class="intro" aria-hidden="true">
-    <img class="signature" alt="" />
-    <img class="gold" src={clouds[0].src} alt="" />
-    <img class="blue" src={clouds[1].src} alt="" />
+    <img class="signature" width="103" height="76" alt="" />
+    <img class="gold" src={gold.src} width={gold.attributes.width} height={gold.attributes.height} alt="" />
+    <img class="blue" src={blue.src} width={blue.attributes.width} height={blue.attributes.height} alt="" />
   </div>
 </template>
 <script is:inline data-preview={import.meta.env.DEV ? "true" : undefined}>
@@ -43,15 +38,10 @@ const clouds = await Promise.all([gold, blue].map(src =>
         intro.querySelector(".signature").src = brand.src;
         // Scroll restoration may happen after the first paint.
         function positionLogo() {
-          const box = brand.getBoundingClientRect();
-          intro.classList.toggle("centered", scrollY > 1 || box.top < 0);
-          intro.style.setProperty("--target", (box.top + box.height / 2) + "px");
-          intro.style.setProperty("--scale", box.width / 128);
+          intro.classList.toggle("centered", scrollY > 1);
         }
-        positionLogo();
-        for (const type of ["scroll", "resize", "pageshow"]) {
-          window.addEventListener(type, positionLogo, { passive: true, signal: events.signal });
-        }
+
+        window.addEventListener("scroll", positionLogo, { passive: true, signal: events.signal });
       }
       function finish() {
         events.abort();
@@ -65,6 +55,14 @@ const clouds = await Promise.all([gold, blue].map(src =>
       });
       document.addEventListener("astro:before-swap", finish, { signal: events.signal });
       const duration = crossing ? 1600 : 3200;
+      // Start the underlying scene just before the opaque part of the intro ends.
+      intro.sceneReady = new Promise(resolve => {
+        const timer = setTimeout(resolve, duration * .34);
+        events.signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          resolve();
+        }, { once: true });
+      });
       intro.style.setProperty("--duration", duration + "ms");
       setTimeout(finish, duration + 500);
       document.body.append(intro);
@@ -93,6 +91,7 @@ const clouds = await Promise.all([gold, blue].map(src =>
     grid-area: 1 / 1;
     position: relative;
     width: 128px;
+    height: auto;
   }
   .signature {
     --fade-end: 1;
@@ -123,7 +122,7 @@ const clouds = await Promise.all([gold, blue].map(src =>
   @keyframes ascend {
     from { clip-path: inset(0 0 0 100%); }
     35%, 50% { clip-path: inset(0); transform: translateY(0) scale(1); }
-    to { clip-path: inset(0); transform: translateY(calc(var(--target) - 50dvh)) scale(var(--scale)); }
+    to { clip-path: inset(0); transform: translateY(calc(var(--header-height) / 2 - 50dvh)) scale(calc(var(--brand-width) / 128)); }
   }
   @keyframes clear-sky { 0%, 40% { opacity: 1; } 95%, 100% { opacity: var(--fade-end, 0); } }
   @keyframes depart { from, to { opacity: 1; } }

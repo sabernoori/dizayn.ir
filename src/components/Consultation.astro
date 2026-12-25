@@ -1,26 +1,22 @@
 ---
-import { Image, getImage } from "astro:assets";
-import PerchedBird from "./PerchedBird.astro";
+import { getImage } from "astro:assets";
+import IllustratedHeading from "./IllustratedHeading.astro";
 import SocialLinks from "./SocialLinks.astro";
 import { phone, displayPhone, socials } from "../data/socials.js";
 import consultant from "../../assets/png/consultant.png";
 import bird from "../../assets/png/bird3.png";
-import blueCloud from "../../assets/png/hero-images/20_vector_23.png";
-import goldCloud from "../../assets/png/hero-images/9_vector_9.png";
+import { cloudImage } from "../data/clouds.js";
 import call from "../../assets/svg/call-sharp.svg?url";
+const [goldCloud, blueCloud] = await Promise.all([cloudImage("gold"), cloudImage("blue")]);
 const illustration = await getImage({ src: consultant, quality: 90, format: "webp" });
 ---
 <section id="contact" aria-labelledby="consultation-title">
   <div class="consultation-copy">
-    <h2 id="consultation-title" aria-label="مشاوره رایگان">
-      <svg viewBox="0 0 362 82" direction="rtl" aria-hidden="true">
-        <text x="361" y="61" textLength="362" lengthAdjust="spacing">مشــــــاوره رایگان</text>
-      </svg>
-      <PerchedBird image={bird} variant="consultation" />
-    </h2>
+    <IllustratedHeading variant="consultation" label="مشاوره رایگان" lettering="مشــــــاوره رایگان" image={bird} width={362} />
     <p>اگر قصد دارید هویت یکپارچه‌ای از برند خود در ذهن مخاطبانتان بسازید، با ما تماس بگیرید. در یک گفت‌وگوی رایگان با هم بررسی می‌کنیم از کجا شروع کنید.</p>
     <div class="contact-options">
-      <a href={"tel:+" + phone} aria-label={`تماس مستقیم با ${displayPhone}`}>
+      <a href={"tel:+" + phone}>
+        <span class="sr-only">تماس مستقیم با </span>
         <svg class="call-label" width="36" height="28" viewBox="0 0 36 28" direction="rtl" aria-hidden="true">
           <text x="36" y="11" textLength="36" lengthAdjust="spacingAndGlyphs">تمـــــــاس</text>
           <text x="36" y="24" textLength="36" lengthAdjust="spacingAndGlyphs">مستقیم</text>
@@ -32,8 +28,8 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     </div>
   </div>
   <div class="consultation-art" aria-hidden="true" data-scene>
-    <Image class="gold-cloud drifting-cloud" src={goldCloud} width={148} quality={88} format="webp" loading="lazy" alt="" />
-    <Image class="blue-cloud drifting-cloud reverse" src={blueCloud} width={266} quality={88} format="webp" loading="lazy" alt="" />
+    <img class="gold-cloud drifting-cloud" src={goldCloud.src} {...goldCloud.attributes} alt="" />
+    <img class="blue-cloud drifting-cloud reverse" src={blueCloud.src} {...blueCloud.attributes} alt="" />
     <div class="consultant">
       {["desk", "speaker", "phone-hand"].map(layer => (
         <img class={layer} src={illustration.src} width={consultant.width} height={consultant.height} loading="lazy" alt="" />
@@ -58,9 +54,6 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     padding: 38px clamp(20px, 2.3vw, 33px) 32px 16px;
     font: 700 clamp(17px, 1.8vw, 20px)/1.5 "Gramophone Clean", sans-serif;
   }
-  h2 { position: relative; width: min(100%, 362px); margin: 0; }
-  h2 svg { width: 100%; display: block; }
-  h2 text { font: 700 64px "Gramophone Stone", sans-serif; font-feature-settings: "ss01"; letter-spacing: -.02em; fill: currentColor; }
   p { margin: 14px 0 28px; line-height: 1.75; opacity: .8; text-wrap: pretty; }
   .contact-options { --social-gap: 12px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   a {
@@ -77,6 +70,7 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     color: var(--paper);
     background: var(--accent);
   }
+  .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .call-label { flex: 0 0 36px; }
   .call-label text { font: 700 12px "Gramophone Clean", sans-serif; fill: #fff; }
   bdi { padding-right: 8px; border-right: 1px solid #fff6; line-height: 28px; }
@@ -146,7 +140,6 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
   @media (max-width: 899px) {
     section { grid-template-columns: 1fr; }
     .consultation-copy { padding: 32px 18px 0; text-align: center; font-size: 16px; }
-    h2 { margin-inline: auto; width: min(100%, 245px); }
     p { max-width: 386px; margin: 12px auto 18px; }
     .contact-options { justify-content: center; gap: 8px 12px; }
     .consultation-art { width: min(100%, 575px); margin: 12px auto 0; }

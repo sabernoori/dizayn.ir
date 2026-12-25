@@ -1,5 +1,6 @@
 ---
 import { getImage } from "astro:assets";
+import { cloudImage } from "../data/clouds.js";
 const sources = import.meta.glob("../../assets/png/hero-images/*.png", { eager: true, import: "default" });
 const layers = [
   ["1_vector_7", "right-leaves", 394, 290],
@@ -35,18 +36,19 @@ const layers = [
   </script>
   {layers.map(async ([file, name, x, y]) => {
     const src = sources[`../../assets/png/hero-images/${file}.png`];
-    const width = Math.round(src.width * 2/3);
-    const image = await getImage({ src, width, format: "webp", quality: 88 });
+    const image = name.endsWith("-cloud")
+      ? await cloudImage(name.split("-")[0])
+      : await getImage({ src, width: Math.round(src.width * (name === "artist" ? .5 : .45)), format: "avif", quality: name === "artist" ? 70 : 60 });
+    const { width, height } = image.attributes;
     const position = `left:${x/5.12}%;top:${y/3.9}%;width:${src.width/15.36}%`;
     if (name === "artist") return (
       <div data-layer={name} style={`${position};--art:url("${image.src}")`}>
-        <img src={image.src} alt="" width={width} height="406" fetchpriority="high" />
+        <img src={image.src} alt="" width={width} height={height} fetchpriority="high" />
         <span class="portrait"></span>
         <span class="sleeve"></span>
         <span class="cloak"></span>
       </div>
     );
-    const height = Math.round(src.height * width / src.width);
     // Keep GSAP's entrance transforms off the continuously animated image.
     if (["cypress", "gold-cloud", "blue-cloud"].includes(name)) return (
       <div data-layer={name} style={position}>
@@ -68,6 +70,8 @@ const layers = [
   async function enterScene(art) {
     const images = [...art.querySelectorAll("img")];
     const layers = Object.fromEntries([...art.querySelectorAll("[data-layer]")].map(el => [el.dataset.layer, el]));
+    await document.querySelector("body > .intro")?.sceneReady;
+    if (!art.isConnected || !art.hasAttribute("data-entering")) return;
     await Promise.allSettled(images.map(image => image.decode()));
     if (!art.isConnected || !art.hasAttribute("data-entering")) return;
     delete art.dataset.entering;
@@ -123,7 +127,7 @@ const layers = [
     [data-layer="flowers-right"] { --phase: -.6s; --period: 5.2s; }
     [data-layer="foreground-leaves"] { --phase: -2.8s; --period: 6.6s; }
     [data-layer="grass"] { --phase: -1.3s; --period: 4.7s; --tilt: .45deg; }
-    /* All three masks sample the same WebP as the base illustration. */
+    /* All three masks sample the same image as the base illustration. */
     [data-layer="artist"] span {
       position: absolute;
       inset: 0;

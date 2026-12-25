@@ -1,7 +1,7 @@
 ---
 import Ornament from "./Ornament.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, socials } from "../data/socials.js";
+import { phone, displayPhone, socials } from "../data/socials.js";
 import logo from "../../assets/svg/dizayn-logo.svg?raw";
 import call from "../../assets/svg/call-sharp.svg?url";
 
@@ -27,7 +27,7 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
     <div class="menu-contact">
       <span>مشاوره رایگان:</span>
       <a href={"tel:+" + phone}>
-        <bdi dir="ltr">۰۹۱۲۰۲۹۵۰۵۳</bdi>
+        <bdi dir="ltr">{displayPhone}</bdi>
         <img src={call} width="24" height="24" alt="" />
       </a>
       <div class="menu-socials"><SocialLinks links={socials} /></div>

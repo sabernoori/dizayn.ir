@@ -25,7 +25,7 @@ if (mobileRows.flatMap(row => row.slice(0, 2)).join(" ").replaceAll("ـ", "") !=
 }
 ---
 <div class="story" id="about" data-scene>
-  <Image class="swaying-cypress" src={cypress} width={108} densities={[1, 2, 3]} quality={92} format="webp" alt="" loading="lazy" />
+  <Image class="swaying-cypress" src={cypress} width={108} densities={[1, 2, 3]} quality={83} format="webp" alt="" loading="lazy" />
   <svg width="480" height="271" viewBox="0 0 480 271" direction="rtl" aria-hidden="true">
     {rows.map(([right, left, gap], i) => (
       <g transform={`translate(0 ${76 + i * 30})`} data-width={i < 4 ? 240 - gap : i === 4 ? 158 : 0}>
@@ -57,7 +57,13 @@ if (mobileRows.flatMap(row => row.slice(0, 2)).join(" ").replaceAll("ـ", "") !=
     });
     lines.forEach((line, i) => line.style.wordSpacing = spacing[i] + "px");
   }
-  document.fonts.load('700 18px "Gramophone Clean"', 'دیزاین').then(justifyStory);
+  const story = document.querySelector("#about");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    document.fonts.load('700 18px "Gramophone Clean"', 'دیزاین').then(justifyStory);
+  }, { rootMargin: "400px" });
+  observer.observe(story);
   matchMedia("(max-width: 449px)").addEventListener("change", justifyStory);
 </script>
 <style>

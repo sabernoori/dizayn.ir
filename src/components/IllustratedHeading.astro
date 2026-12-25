@@ -1,0 +1,22 @@
+---
+import PerchedBird from "./PerchedBird.astro";
+const { variant, label, lettering, image, width, textWidth = width } = Astro.props;
+---
+<h2 id={variant + "-title"} class={variant} aria-label={label} style={`--heading-width:${width}px`}>
+  <svg viewBox={`0 0 ${width} 82`} direction="rtl" aria-hidden="true">
+    <text x={width - 1} y="61" textLength={textWidth} lengthAdjust="spacing">{lettering}</text>
+  </svg>
+  <PerchedBird image={image} variant={variant} />
+</h2>
+<style>
+  h2 { position: relative; width: min(100%, var(--heading-width)); margin: 0; }
+  svg { display: block; width: 100%; }
+  text { fill: currentColor; font: 700 64px "Gramophone Stone", sans-serif; letter-spacing: -.02em; }
+  .consultation text { font-feature-settings: "ss01"; }
+  @media (max-width: 899px) {
+    .consultation { margin-inline: auto; width: min(100%, 245px); }
+  }
+  @media (max-width: 800px) {
+    .services { margin-inline: auto; width: clamp(144px, 42vw, 184px); }
+  }
+</style>

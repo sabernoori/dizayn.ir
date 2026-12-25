@@ -1,15 +1,15 @@
 ---
 import HeroArtwork from "./HeroArtwork.astro";
 import HeroActions from "./HeroActions.astro";
-import frame from "../../assets/svg/hero-frame.svg?url";
+import frame from "../../assets/svg/hero-frame.svg?url&no-inline";
 import bird from "../../assets/png/bird-hero.png";
 import garden from "../../assets/png/Watercolor Persian Garden Frame-4 1.png";
 import { Image } from "astro:assets";
 ---
 <div class="hero-scene">
-<Image class="garden" src={garden} alt="" format="webp" loading="eager" fetchpriority="low" />
+<Image class="garden" src={garden} alt="" widths={[480, 800, 1200, 1440]} sizes="100vw" quality={72} format="webp" loading="eager" fetchpriority="high" />
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-frame" src={frame} alt="" width="514" height="791" />
+  <img class="hero-frame" src={frame} alt="" width="514" height="791" fetchpriority="high" />
   <HeroArtwork />
   <div class="hero-copy">
     <p class="disciplines">برندینگ / تجربه کاربری / وب / اپ / برنامه نویسی</p>
@@ -65,12 +65,12 @@ import { Image } from "astro:assets";
   .hero-frame { position: absolute; top: 4.297cqw; left: -.195cqw; width: 100.39%; height: auto; pointer-events: none; }
   .hero-copy { position: relative; height: 82.422cqw; }
   p, h1 { margin: 0; white-space: nowrap; }
-  .disciplines { text-align: center; font-size: 3.2014cqw; color: #000; opacity: .3; }
+  .disciplines { text-align: center; font-size: 3.2014cqw; color: #666; }
   h1 svg, .bird { position: absolute; z-index: 1; }
   h1 svg { inset: 0 0 auto; width: 100%; height: auto; fill: var(--ink); }
   text { font-size: 56px; font-feature-settings: "ss01" 1; letter-spacing: -.02em; }
   .headline { font-size: 134.601px; fill: var(--accent); }
-  .bird { width: 9.96cqw; aspect-ratio: 51 / 46; top: 22.26cqw; left: 11.5cqw; pointer-events: none; }
+  .bird { width: min(9.96cqw, 8.15vw); aspect-ratio: 51 / 46; top: 22.26cqw; left: 11.5cqw; pointer-events: none; }
   .bird img { position: absolute; inset: 0; width: 100%; height: auto; }
   .bird-head { display: none; }
   @media (prefers-reduced-motion: no-preference) {

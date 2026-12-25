@@ -1,6 +1,6 @@
 ---
 // Local SVGs from https://svgl.app/
-const icons = import.meta.glob("../../assets/svg/tools/*.svg", { eager: true, query: "?url", import: "default" });
+const icons = import.meta.glob("../../assets/svg/tools/*.svg", { eager: true, query: "?url&no-inline", import: "default" });
 const tools = [
   ["Figma", "figma"], ["WordPress", "wordpress"], ["Webflow", "webflow"],
   ["Shopify", "shopify"], ["Claude", "claude-ai-icon"], ["ChatGPT", "openai"],
@@ -9,7 +9,7 @@ const tools = [
   ["Vercel", "vercel"], ["Laravel", "laravel"], ["JavaScript", "javascript"],
 ];
 ---
-<div class="tool-marquee">
+<div class="tool-marquee" data-scene>
   <h3>ابزارهایی که استفاده می‌کنیم</h3>
   <div class="viewport" dir="ltr">
     <div class="track">
@@ -27,7 +27,17 @@ const tools = [
 </div>
 <script>
   document.addEventListener("astro:page-load", () => {
+    // Load the full strip before a swipe can expose off-screen icons.
+    const preload = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        preload.unobserve(target);
+        target.querySelectorAll("img").forEach(image => image.loading = "eager");
+      }
+    }, { rootMargin: "400px" });
+    document.addEventListener("astro:before-swap", () => preload.disconnect(), { once: true });
     document.querySelectorAll(".tool-marquee .viewport").forEach(viewport => {
+      preload.observe(viewport);
       const track = viewport.querySelector(".track");
       let drag;
       let momentum;
@@ -91,7 +101,7 @@ const tools = [
   .viewport:active { cursor: grabbing; }
   img { pointer-events: none; }
   .viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
-  .track { display: flex; width: max-content; animation: drift 62s linear infinite; }
+  .track { display: flex; width: max-content; animation: drift 62s linear infinite; animation-play-state: var(--scene-play, paused); }
   ul { list-style: none; display: flex; margin: 0; padding: 0; }
   li { display: grid; place-items: center; width: clamp(82px, 8vw, 120px); height: 72px; }
   img { object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .35s, opacity .35s, transform .35s; }

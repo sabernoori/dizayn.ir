@@ -4,7 +4,7 @@ import Ornament from "./Ornament.astro";
 import logo from "../../assets/svg/dizayn-logo.svg?url";
 import consultation from "../../assets/svg/free-consultation.svg?url";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, socials } from "../data/socials.js";
+import { phone, displayPhone, socials } from "../data/socials.js";
 
 import { navigation as items } from "../data/navigation.js";
 ---
@@ -23,7 +23,7 @@ import { navigation as items } from "../data/navigation.js";
     </div>
   </nav>
   <a class="consultation-link" href={"tel:+" + phone}>
-    <bdi dir="ltr">{Array.from("۰۹۱۲۰۲۹۵۰۵۳", (digit, i) =>
+    <bdi dir="ltr">{Array.from(displayPhone, (digit, i) =>
       <span style={`--delay:${i * 26}ms`}>{digit}</span>
     )}</bdi>
     <img src={consultation} alt="مشاوره رایگان" width="31" height="23" />
@@ -38,7 +38,7 @@ import { navigation as items } from "../data/navigation.js";
     max-width: 1920px;
     margin-inline: auto;
     padding-inline: var(--header-gutter);
-    height: 129px;
+    height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -49,7 +49,7 @@ import { navigation as items } from "../data/navigation.js";
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .brand, .brand-ornament { position: absolute; left: 50%; transform: translateX(-50%); }
   .brand-ornament { top: -26.5px; width: 394px; pointer-events: none; }
-  .brand img { position: relative; }
+  .brand img { position: relative; width: calc(var(--brand-width) * 1px); height: auto; }
   #header-links { gap: clamp(16px, calc(10vw - 96px), 40px); }
   #header-links > a, bdi { opacity: .8; }
   #header-links > a {
@@ -112,9 +112,8 @@ import { navigation as items } from "../data/navigation.js";
   }
   @media (max-width: 1120px) {
     nav, .consultation-link { position: relative; z-index: 1; }
-    header { height: 140px; --header-gutter: 12px; overflow-x: clip; }
+    header { --header-gutter: 12px; overflow-x: clip; }
     #header-links, .consultation-link::before { display: none; }
-    .brand img { width: 60px; height: auto; }
     .brand-ornament { top: -24px; width: 500px; }
     .consultation-link { margin: 8px 0 0 10px; font-size: 14px; gap: 7px; }
   }

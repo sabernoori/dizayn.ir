@@ -1,0 +1,25 @@
+---
+import bullet from "../../assets/png/bullet.png";
+const { title, items } = Astro.props;
+---
+<div class="service-group">
+  <h3>{title}</h3>
+  <ul role="list">
+    {items.map(item => (
+      <li><img src={bullet.src} width="18" height="18" alt="" loading="lazy" /><span>{item}</span></li>
+    ))}
+  </ul>
+</div>
+<style>
+  h3, ul { margin: 0; }
+  h3 { font-size: clamp(19px, 1.75vw, 24px); margin-bottom: 22px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+  li { display: flex; gap: 8px; align-items: flex-start; }
+  li img { width: .9em; height: auto; margin-top: .3em; }
+  li span { opacity: .8; }
+  @media (max-width: 800px) {
+    .service-group + .service-group { border-top: 1px solid var(--divider); padding-top: 18px; }
+    h3 { margin-bottom: 8px; }
+    ul { gap: 4px; }
+  }
+</style>
