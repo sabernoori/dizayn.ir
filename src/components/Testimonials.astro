@@ -1,4 +1,5 @@
 ---
+import PersianTitleText from "./PersianTitleText.astro";
 import Testimonial from "./Testimonial.astro";
 import { testimonials } from "../data/testimonials.js";
 import frameSource from "../../assets/svg/testimonials substract.svg?raw";
@@ -8,7 +9,7 @@ const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
   .replace('stroke="#B4B4B4" stroke-opacity="0.23"', 'stroke="#dedede"'));
 ---
 <section id="testimonials" aria-labelledby="testimonials-heading" aria-roledescription="اسلایدر" class="testimonials">
-  <h2 id="testimonials-heading">رضایت مشتریان</h2>
+  <h2 id="testimonials-heading"><PersianTitleText text="رضایت مشتریان" /></h2>
   <p>کیفیت و عملکرد ما را از زبان مشتریان ما بشنوید.</p>
   <div class="carousel">
     <div class="testimonial-frame">

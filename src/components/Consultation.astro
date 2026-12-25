@@ -17,10 +17,7 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     <div class="contact-options">
       <a href={"tel:+" + phone}>
         <span class="sr-only">تماس مستقیم با </span>
-        <svg class="call-label" width="36" height="28" viewBox="0 0 36 28" direction="rtl" aria-hidden="true">
-          <text x="36" y="11" textLength="36" lengthAdjust="spacingAndGlyphs">تمـــــــاس</text>
-          <text x="36" y="24" textLength="36" lengthAdjust="spacingAndGlyphs">مستقیم</text>
-        </svg>
+        <span class="call-label" dir="rtl" aria-hidden="true">تمـــــــاس<br />مستقیم</span>
         <bdi dir="ltr">{displayPhone}</bdi>
         <img src={call} width="24" height="24" alt="" />
       </a>
@@ -71,8 +68,7 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     background: var(--accent);
   }
   .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .call-label { flex: 0 0 36px; }
-  .call-label text { font: 700 12px "Gramophone Clean", sans-serif; fill: #fff; }
+  .call-label { flex: 0 0 36px; text-align: center; white-space: nowrap; font: 700 12px/13px "Gramophone Clean", sans-serif; color: #fff; }
   bdi { padding-right: 8px; border-right: 1px solid #fff6; line-height: 28px; }
   a:is(:hover, :focus-visible) { background: var(--ink); }
   @media (prefers-reduced-motion: no-preference) { a { transition: background .32s ease; } }

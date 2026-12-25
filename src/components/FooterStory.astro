@@ -26,57 +26,43 @@ if (mobileRows.flatMap(row => row.slice(0, 2)).join(" ").replaceAll("ـ", "") !=
 ---
 <div class="story" id="about" data-scene>
   <Image class="swaying-cypress" src={cypress} width={108} densities={[1, 2, 3]} quality={83} format="webp" alt="" loading="lazy" />
-  <svg width="480" height="271" viewBox="0 0 480 271" direction="rtl" aria-hidden="true">
-    {rows.map(([right, left, gap], i) => (
-      <g transform={`translate(0 ${76 + i * 30})`} data-width={i < 4 ? 240 - gap : i === 4 ? 158 : 0}>
-        <text x={240 + gap} text-anchor="end">{right}</text>
-        <text x={240 - gap}>{left}</text>
-      </g>
-    ))}
-  </svg>
-  <svg class="compact" viewBox="0 0 350 270" direction="rtl" aria-hidden="true">
-    {mobileRows.map(([right, left, gap], i) => (
-      <g transform={`translate(0 ${60 + i * 28})`} data-width={i < 6 ? 175 - gap : 0}>
-        <text x={175 + gap} text-anchor="end">{right}</text>
-        <text x={175 - gap}>{left}</text>
-      </g>
-    ))}
-  </svg>
+  {[rows, mobileRows].map((lines, index) => {
+    const half = index ? 175 : 240;
+    return (
+      <div class:list={["lines", { compact: index === 1 }]} aria-hidden="true" dir="rtl">
+        {lines.map(([right, left, gap], i) => (
+          <div class="row" style={`--gap:${100 * gap / half}%`}>
+            {[right, left].map(part => (
+              <span class:list={["half", { last: i === lines.length - 1, short: !index && i === 4 }]} dir="rtl">
+                {part.split(" ").map(word => <span>{word}</span>)}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  })}
   <p>{story}</p>
 </div>
-<script>
-  // Keep the glyphs intact. Only distribute the remaining space between words.
-  function justifyStory() {
-    const lines = [...document.querySelectorAll("#about g[data-width] text")]
-      .filter(line => line.ownerSVGElement.clientWidth && Number(line.parentElement.dataset.width));
-    lines.forEach(line => line.style.wordSpacing = "0px");
-    const spacing = lines.map(line => {
-      const width = Number(line.parentElement.dataset.width);
-      const spaces = line.textContent.split(" ").length - 1;
-      return spaces ? (width - line.getComputedTextLength()) / spaces : 0;
-    });
-    lines.forEach((line, i) => line.style.wordSpacing = spacing[i] + "px");
-  }
-  const story = document.querySelector("#about");
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    document.fonts.load('700 18px "Gramophone Clean"', 'دیزاین').then(justifyStory);
-  }, { rootMargin: "400px" });
-  observer.observe(story);
-  matchMedia("(max-width: 449px)").addEventListener("change", justifyStory);
-</script>
 <style>
-  .story { position: relative; width: min(480px, 100%); margin: auto; }
+  .story { position: relative; width: min(480px, 100%); margin: auto; container-type: inline-size; }
   img { --sway: .16; --sway-period: 14s; position: absolute; inset: auto 0 0; margin: auto; width: 18.75%; height: auto; }
-  svg { display: block; width: 100%; height: auto; }
-  text { font: 700 19.5px "Gramophone Clean", sans-serif; fill: currentColor; }
+  .lines {
+    box-sizing: border-box;
+    aspect-ratio: 480 / 271;
+    padding-top: 10.5cqw;
+    font: 700 4.06cqw/6.25cqw "Gramophone Clean", sans-serif;
+  }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .half { display: flex; justify-content: space-between; white-space: nowrap; }
+  .short { width: 32.92cqw; }
+  .half:first-child:is(.short, .last) { justify-self: end; }
+  .last { width: max-content; }
   p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
   .compact { display: none; }
   @media (max-width: 449px) {
-    svg { display: none; }
-    .compact { display: block; }
-    .compact text { font-size: 17px; }
+    .lines { display: none; }
+    .compact { display: block; aspect-ratio: 350 / 270; padding-top: 11.7cqw; font-size: 4.85cqw; line-height: 8cqw; }
     img { width: 25.7143%; }
   }
 </style>

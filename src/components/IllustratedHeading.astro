@@ -1,18 +1,22 @@
 ---
+import PersianTitleText from "./PersianTitleText.astro";
 import PerchedBird from "./PerchedBird.astro";
-const { variant, label, lettering, image, width, textWidth = width } = Astro.props;
+const { variant, label, lettering, image, width } = Astro.props;
 ---
-<h2 id={variant + "-title"} class={variant} aria-label={label} style={`--heading-width:${width}px`}>
-  <svg viewBox={`0 0 ${width} 82`} direction="rtl" aria-hidden="true">
-    <text x={width - 1} y="61" textLength={textWidth} lengthAdjust="spacing">{lettering}</text>
-  </svg>
+<h2 id={variant + "-title"} class={variant} aria-label={label} style={`--heading-width:${width}px;--heading-ratio:${width} / 82`}>
+  <span dir="rtl"><PersianTitleText text={lettering} /></span>
   <PerchedBird image={image} variant={variant} />
 </h2>
 <style>
-  h2 { position: relative; width: min(100%, var(--heading-width)); margin: 0; }
-  svg { display: block; width: 100%; }
-  text { fill: currentColor; font: 700 64px "Gramophone Stone", sans-serif; letter-spacing: -.02em; }
-  .consultation text { font-feature-settings: "ss01"; }
+  h2 {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, var(--heading-width));
+    aspect-ratio: var(--heading-ratio);
+    margin: 0;
+  }
+  span { display: block; white-space: nowrap; text-align: right; font: 700 24.4cqw/1 "Gramophone Stone", sans-serif; padding-top: 4cqw; }
+  .consultation span { font-feature-settings: "ss01"; font-size: 16.65cqw; padding-top: 3.4cqw; }
   @media (max-width: 899px) {
     .consultation { margin-inline: auto; width: min(100%, 245px); }
   }

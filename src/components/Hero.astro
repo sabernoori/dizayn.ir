@@ -1,4 +1,5 @@
 ---
+import PersianTitleText from "./PersianTitleText.astro";
 import HeroArtwork from "./HeroArtwork.astro";
 import HeroActions from "./HeroActions.astro";
 import frame from "../../assets/svg/hero-frame.svg?url&no-inline";
@@ -14,12 +15,9 @@ import { Image } from "astro:assets";
   <div class="hero-copy">
     <p class="disciplines">برندینگ / تجربه کاربری / وب / اپ / برنامه نویسی</p>
     <h1 id="hero-title" aria-label="هویت آنلاین شما را دگرگون می‌کنیم">
-      <!-- Arabic joining can suppress CSS tracking. Fit the live text to Figma's tracked widths. -->
-      <svg viewBox="0 0 512 300" width="512" height="300" direction="rtl" aria-hidden="true">
-        <text x="476" y="86" textLength="446" lengthAdjust="spacing">هــــــــویت آنـــلاین شـــــما را</text>
-        <text class="headline" x="485" y="198" textLength="461" lengthAdjust="spacing">دِگرگون</text>
-        <text x="199" y="275" textLength="169" lengthAdjust="spacing">می‌کنیم</text>
-      </svg>
+      <span class="eyebrow" dir="rtl"><PersianTitleText text="هــــــــویت آنـــلاین شـــــما را" /></span>
+      <span class="headline" dir="rtl"><PersianTitleText text="دِگرگون" /></span>
+      <span class="promise" dir="rtl"><PersianTitleText text="می‌کنیم" /></span>
       <span class="bird" aria-hidden="true">
         <img class="bird-body" src={bird.src} width="51" height="46" alt="" />
         <img class="bird-head" src={bird.src} width="51" height="46" alt="" />
@@ -66,10 +64,11 @@ import { Image } from "astro:assets";
   .hero-copy { position: relative; height: 82.422cqw; }
   p, h1 { margin: 0; white-space: nowrap; }
   .disciplines { text-align: center; font-size: 3.2014cqw; color: #666; }
-  h1 svg, .bird { position: absolute; z-index: 1; }
-  h1 svg { inset: 0 0 auto; width: 100%; height: auto; fill: var(--ink); }
-  text { font-size: 56px; font-feature-settings: "ss01" 1; letter-spacing: -.02em; }
-  .headline { font-size: 134.601px; fill: var(--accent); }
+  h1 > span { position: absolute; z-index: 1; }
+  h1 { font-weight: 700; font-feature-settings: "ss01"; line-height: 1; }
+  .eyebrow { right: 7.03cqw; top: 8.7cqw; font-size: 10.15cqw; }
+  .headline { right: 5.27cqw; top: 18.4cqw; font-size: 25.39cqw; color: var(--accent); }
+  .promise { left: 5.86cqw; top: 45.25cqw; font-size: 10.55cqw; }
   .bird { width: min(9.96cqw, 8.15vw); aspect-ratio: 51 / 46; top: 22.26cqw; left: 11.5cqw; pointer-events: none; }
   .bird img { position: absolute; inset: 0; width: 100%; height: auto; }
   .bird-head { display: none; }
@@ -93,7 +92,6 @@ import { Image } from "astro:assets";
     83% { transform: translate(6%, 7%) rotate(-19deg); }
     88% { transform: rotate(5deg); }
   }
-  .promise { left: 5.86cqw; top: 42.77cqw; }
   .description {
     position: absolute;
     bottom: 0;

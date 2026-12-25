@@ -121,8 +121,12 @@ const [gold, blue] = await Promise.all([cloudImage("gold"), cloudImage("blue")])
   }
   @keyframes ascend {
     from { clip-path: inset(0 0 0 100%); }
-    35%, 50% { clip-path: inset(0); transform: translateY(0) scale(1); }
-    to { clip-path: inset(0); transform: translateY(calc(var(--header-height) / 2 - 50dvh)) scale(calc(var(--brand-width) / 128)); }
+    35%, 50% {
+      clip-path: inset(0);
+      transform: translateY(0) scale(1);
+      animation-timing-function: cubic-bezier(.33,0,.33,1);
+    }
+    93%, 100% { clip-path: inset(0); transform: translateY(calc(var(--header-height) / 2 - 50dvh)) scale(calc(var(--brand-width) / 128)); }
   }
   @keyframes clear-sky { 0%, 40% { opacity: 1; } 95%, 100% { opacity: var(--fade-end, 0); } }
   @keyframes depart { from, to { opacity: 1; } }

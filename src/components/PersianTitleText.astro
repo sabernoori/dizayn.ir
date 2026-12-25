@@ -1,0 +1,10 @@
+---
+const { text } = Astro.props;
+// Tighten only natural breaks. Keep joining letters and vowel marks together.
+const runs = text.split(/(?<=[اآدذرزژو‌])(?=\p{Letter})/u);
+---
+{runs.map(run => <span class="run">{run}</span>)}
+<style>
+  .run { word-spacing: -.06em; }
+  .run + .run { margin-inline-start: -.045em; }
+</style>

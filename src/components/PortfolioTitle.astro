@@ -1,25 +1,30 @@
 ---
+import PersianTitleText from "./PersianTitleText.astro";
 import { Image } from "astro:assets";
 import cypress from "../../assets/png/persian-cypress.png";
 import cloud from "../../assets/png/cloud.png";
 ---
 <h2 id="portfolio-title" aria-label="نمونه کارها" data-scene>
-  <svg viewBox="0 0 180 216" width="180" height="216" direction="rtl" aria-hidden="true">
-    <text x="179" y="99" textLength="178">نمـــــــونه</text>
-  </svg>
+  <span dir="rtl"><PersianTitleText text="نمـــــــونه" /></span>
   <Image class="cypress swaying-cypress" src={cypress} width={72} densities={[1, 2, 3]} quality={83} format="webp" alt="" />
   <img class="cloud drifting-cloud" src={cloud.src} width="45" height="22" alt="" />
-  <svg class="front" viewBox="0 0 180 216" width="180" height="216" direction="rtl" aria-hidden="true">
-    <text x="179" y="165" textLength="178">کــــــارها</text>
-  </svg>
+  <span class="front" dir="rtl"><PersianTitleText text="کــــــارها" /></span>
 </h2>
 <style>
   h2 { position: relative; isolation: isolate; margin: 0 auto; width: 180px; height: 216px; }
-  svg, img { position: absolute; inset: 0; margin: auto; }
-  text { font: 700 64px "Gramophone Stone", sans-serif; font-feature-settings: "ss01"; fill: var(--paper); }
+  img { position: absolute; inset: 0; margin: auto; }
+  span {
+    position: absolute;
+    inset-inline: 0;
+    top: 50px;
+    text-align: center;
+    font: 700 62px/1 "Gramophone Stone", sans-serif;
+    font-feature-settings: "ss01";
+    color: var(--paper);
+  }
   .cypress { z-index: 1; top: 10px; }
   .cloud { z-index: 2; right: 41px; bottom: 127px; }
-  .front { z-index: 3; }
+  .front { top: 117px; font-size: 60px; z-index: 3; }
   @media (max-width: 767px) {
     h2 { zoom: .69; }
   }
