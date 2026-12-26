@@ -4,7 +4,7 @@ import Ornament from "./Ornament.astro";
 import logo from "../../assets/svg/dizayn-logo.svg?url";
 import consultation from "../../assets/svg/free-consultation.svg?url";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, displayPhone, socials } from "../data/socials.js";
+import { showPhone, linksFor, phone, displayPhone, socials } from "../data/socials.js";
 
 import { navigation as items } from "../data/navigation.js";
 ---
@@ -18,19 +18,30 @@ import { navigation as items } from "../data/navigation.js";
     <div id="header-links">
       {items.map(([label, href]) => <a href={href}>{label}</a>)}
       <div class="header-socials">
-        <SocialLinks links={socials} />
+        <SocialLinks links={linksFor("header")} />
       </div>
     </div>
   </nav>
-  <a class="consultation-link" href={"tel:+" + phone}>
-    <bdi dir="ltr">{Array.from(displayPhone, (digit, i) =>
-      <span style={`--delay:${i * 26}ms`}>{digit}</span>
-    )}</bdi>
+  {showPhone("header") && <a class="consultation-link" href={"tel:+" + phone}>
+    <bdi dir="ltr">{displayPhone}</bdi>
     <img src={consultation} alt="مشاوره رایگان" width="31" height="23" />
-  </a>
+  </a>}
 </header>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const path = location.pathname.replace(/\/$/, "") || "/";
+    for (const link of document.querySelectorAll("#header-links > a, #mobile-menu .menu-links > a")) {
+      const target = new URL(link.href);
+      const active = !target.hash && (path === target.pathname || path.startsWith(target.pathname + "/"));
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  });
+</script>
 
 <style>
+  #header-links > a[aria-current="page"] { opacity:1; }
+  #header-links > a[aria-current="page"]::after { transform:rotate(45deg); border-radius:0; }
   header {
     position: relative;
     --header-gutter: clamp(16px, 3.88889vw, 75px);
@@ -95,27 +106,23 @@ import { navigation as items } from "../data/navigation.js";
     line-height: 1;
   }
   .consultation-link::before { content: ""; height: 28px; border-right: 1px solid var(--divider); }
-  .consultation-link img { transition: transform .4s cubic-bezier(.2,.85,.25,1.5); }
-  .consultation-link:is(:hover, :focus-visible) img { transform: rotate(-7deg) scale(1.13); }
-  bdi span { display: inline-block; }
+  .consultation-link:is(:hover, :focus-visible) bdi { color: var(--accent); opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {
-    .consultation-link:is(:hover, :focus-visible) span {
-      animation: digit-wave .42s ease-in-out var(--delay);
+
+    .consultation-link :is(img, bdi) {
+      transition: transform .45s cubic-bezier(.22,.7,.25,1), color .4s ease, opacity .4s ease;
     }
-  }
-  @keyframes digit-wave {
-    45% { color: var(--accent); transform: translateY(-5px); }
+    .consultation-link:is(:hover, :focus-visible) :is(img, bdi) { transform: translateY(-1px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    #header-links > a, #header-links > a::before, #header-links > a::after,
-    .consultation-link img { transition: none; }
+    #header-links > a, #header-links > a::before, #header-links > a::after { transition: none; }
   }
   @media (max-width: 1120px) {
     nav, .consultation-link { position: relative; z-index: 1; }
     header { --header-gutter: 12px; overflow-x: clip; }
     #header-links, .consultation-link::before { display: none; }
     .brand-ornament { top: -24px; width: 500px; }
-    .consultation-link { margin: 8px 0 0 10px; font-size: 14px; gap: 7px; }
+    .consultation-link { margin-left: 10px; font-size: 14px; gap: 7px; }
   }
   @media (max-width: 355px) {
     .consultation-link { margin-left: 0; gap: 3px; font-size: 12px; }

@@ -1,0 +1,47 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import PersianTitleText from "./PersianTitleText.astro";
+import { articles } from "../data/articles.js";
+const { archive = false } = Astro.props;
+const Heading = archive ? "h1" : "h2";
+const entries = archive ? articles : articles.slice(0, 3);
+---
+<section class:list={{archive}} id="articles" aria-labelledby="magazine-title">
+  <header>
+    <span aria-hidden="true" class="motif"></span>
+    <Heading class="heading" id="magazine-title" aria-label={archive ? "آرشیو مقالات" : "مجله دیزاین"}><PersianTitleText text={archive ? "آرشیو مقالات" : "مجلــه دیزاین"} /></Heading>
+    <span aria-hidden="true" class="motif"></span>
+  </header>
+  {archive && <p>یادداشت‌های استودیو دیزاین دربارهٔ برندینگ، تجربهٔ کاربری و طراحی وب</p>}
+  <slot />
+  <div class="cards">
+    {entries.map((article,index) => <ArticleCard priority={archive && index === 0} article={article} archive={archive} />)}
+  </div>
+  {!archive && <a class="all" href="/articles">مشاهدهٔ همهٔ مقالات
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+  </a>}
+</section>
+<style>
+  section { padding-top:clamp(54px,7vw,100px); font-weight:700; }
+  .motif { flex:none; width:5px; height:5px; margin:7px; transform:rotate(45deg); box-shadow:6px 6px var(--accent),-6px -6px var(--accent),6px -6px var(--accent),-6px 6px var(--accent); }
+  .archive { padding-top:var(--journal-gap); }
+  header,.cards { width:var(--content-width); margin-inline:auto; display:flex; align-items:center; gap:var(--project-gap); }
+  header::before,header::after { content:""; flex:1; height:1px; background:var(--frame-line); }
+  p { text-wrap:balance; text-align:center; font-size:clamp(17px,2vw,21px); margin:12px auto; width:var(--content-width); line-height:1.9; color:#514b4c; }
+  .heading { margin:0; font:700 clamp(37px,7vw,64px)/1.4 "Gramophone Stone",sans-serif; }
+  .cards { margin-top:clamp(26px,3vw,48px); align-items:stretch; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .all { display:flex; align-items:center; gap:16px; width:fit-content; padding:0 24px; min-height:48px; margin:36px auto 0; border-radius:32px; background:var(--ink); color:white; font-size:19px; text-decoration:none; }
+  .all svg { color:var(--accent); }
+  .all:is(:hover,:focus-visible) svg { transform:translateX(-4px); }
+  @media(prefers-reduced-motion:no-preference) { .all svg { transition:transform .35s ease; } }
+  @media(max-width:850px) {
+    header { gap:8px; }
+    .archive .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    section:not(.archive) .cards { display:flex; overflow-x:auto; padding-block:4px 16px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
+    section:not(.archive) .cards > :global(article) { flex:0 0 min(82vw,345px); scroll-snap-align:start; }
+  }
+  @media(max-width:600px) {
+    .archive .cards { grid-template-columns:1fr; gap:32px; }
+    .all { margin-top:24px; }
+  }
+</style>

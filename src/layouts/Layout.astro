@@ -5,6 +5,7 @@ import CloudIntro from "../components/CloudIntro.astro";
 import Footer from "../components/Footer.astro";
 import logo from "../../assets/svg/dizayn-logo.svg?url";
 const {
+  socialImage, schema,
   title = "استودیو دیزاین | برندینگ، طراحی سایت و اپلیکیشن",
   description = "استودیو دیزاین در طراحی هویت بصری، رابط و تجربه کاربری و توسعه وب‌سایت و اپلیکیشن همراه شماست. نمونه‌کارها را ببینید و مشاوره رایگان بگیرید.",
 } = Astro.props;
@@ -19,6 +20,19 @@ const {
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={logo} />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="استودیو دیزاین" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:type" content={schema?.["@type"] === "BlogPosting" ? "article" : "website"} />
+    {socialImage && <>
+      <meta property="og:image" content={new URL(socialImage.src, Astro.site).href} />
+      <meta property="og:image:alt" content={socialImage.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="robots" content="max-image-preview:large" />
+    </>}
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />}
     <ClientRouter fallback="swap" />
     <link rel="preload" href="/fonts/Gramophone-Stone-Joined.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -42,6 +56,10 @@ const {
 </html>
 
 <style is:global>
+  @media (prefers-reduced-motion:no-preference) {
+    .filter-motion button { transition:color .25s, background-color .25s, border-color .25s, transform .25s ease; }
+    .filter-motion button:is(:hover,:focus-visible) { transform:translateY(-2px); }
+  }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   @media (prefers-reduced-motion: no-preference) {
     .swaying-cypress {
@@ -84,6 +102,7 @@ const {
   }
   :root {
     --header-height: 129px;
+    --journal-gap: 96px;
     --brand-width: 103;
     --ink: #231f20;
     --accent: #ed6623;
@@ -94,7 +113,7 @@ const {
     --content-width: min(100cqw - 64px, clamp(1008px, 70cqw, 1344px) + 2 * var(--project-gap));
   }
   @media (max-width: 1120px) {
-    :root { --header-height: 140px; --brand-width: 60; }
+    :root { --header-height: 96px; --journal-gap: 172px; --brand-width: 60; }
   }
   #testimonials, #services, #contact, footer {
     content-visibility: auto;

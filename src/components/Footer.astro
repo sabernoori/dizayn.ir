@@ -1,7 +1,7 @@
 ---
 import FooterStory from "./FooterStory.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, displayPhone, footerSocials } from "../data/socials.js";
+import { showPhone, linksFor, phone, displayPhone, footerSocials } from "../data/socials.js";
 import unionSource from "../../assets/svg/footer Union.svg?raw";
 const union = "data:image/svg+xml," + encodeURIComponent(unionSource.replace('stroke="#B4B4B4" stroke-opacity="0.23"', 'stroke="#dedede"'));
 import dots from "../../assets/svg/backgroun dots pattern.svg?url";
@@ -10,7 +10,7 @@ import bullet from "../../assets/png/bullet.png";
 import call from "../../assets/svg/call-calling.svg?url";
 import emailIcon from "../../assets/svg/sms.svg?url";
 
-const email = "hello@dizayn.ir";
+import {email,showEmail} from "../data/socials.js";
 import { navigation } from "../data/navigation.js";
 const links = navigation.filter(([label]) => label !== "درباره ما");
 ---
@@ -26,8 +26,8 @@ const links = navigation.filter(([label]) => label !== "درباره ما");
     </nav>
     <FooterStory />
     <address>
-      <a href={"tel:+" + phone}><img src={call} width="20" height="20" alt="" /><bdi dir="ltr">{displayPhone}</bdi></a>
-      <a href={"mailto:" + email}><img src={emailIcon} width="20" height="20" alt="" /><bdi dir="ltr">{email}</bdi></a>
+      {showPhone("footer") && <a href={"tel:+" + phone}><img src={call} width="20" height="20" alt="" /><bdi dir="ltr">{displayPhone}</bdi></a>}
+      {showEmail && <a href={"mailto:" + email}><img src={emailIcon} width="20" height="20" alt="" /><bdi dir="ltr">{email}</bdi></a>}
       <div class="footer-socials"><SocialLinks links={footerSocials} /></div>
     </address>
   </div>

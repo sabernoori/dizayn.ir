@@ -1,0 +1,31 @@
+---
+import { readingTime } from "../data/articles.js";
+import ArticleCover from "./ArticleCover.astro";
+const { article, priority = false, archive = false } = Astro.props;
+const Heading = archive ? "h2" : "h3";
+---
+<article data-category={article.category}>
+  <a href={`/articles/${article.slug}`}>
+    <ArticleCover cover={article.cover} priority={priority} />
+    <div class="copy">
+      <span class="category">{article.category} · {readingTime(article)}</span>
+      <Heading class="title">{article.title}</Heading>
+      <span class="read">خواندن مقاله
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 19 5 5M19 5H5v14"/></svg>
+      </span>
+    </div>
+  </a>
+</article>
+<style>
+  article:not([hidden]) { display:grid; }
+  a:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
+  a { display:flex; flex-direction:column; color:inherit; text-decoration:none; }
+  .copy { flex:1; display:flex; flex-direction:column; align-items:start; background:white; padding:22px clamp(16px,1.8vw,28px); border:1px solid var(--frame-line); border-top:none; }
+  .category { display:flex; align-items:center; gap:9px; font-size:16px; color:#615959; }
+  .category::before { content:""; width:7px; height:7px; background:var(--accent); transform:rotate(45deg); }
+  .title { margin:9px 0 24px; font:700 clamp(21px,1.85vw,29px)/1.55 "Gramophone Clean", sans-serif; text-wrap:balance; }
+  .read { margin-top:auto; display:flex; justify-content:space-between; width:100%; align-items:center; padding-top:14px; border-top:1px solid var(--divider); font-size:17px; }
+  svg { background:var(--ink); color:white; padding:8px; border-radius:50%; }
+  a:is(:hover,:focus-visible) svg { background:var(--accent); }
+  @media (prefers-reduced-motion:no-preference) { svg { transition:background .35s ease; } }
+</style>

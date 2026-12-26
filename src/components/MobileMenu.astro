@@ -1,7 +1,7 @@
 ---
 import Ornament from "./Ornament.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, displayPhone, socials } from "../data/socials.js";
+import { showPhone, linksFor, phone, displayPhone, socials } from "../data/socials.js";
 import logo from "../../assets/svg/dizayn-logo.svg?raw";
 import call from "../../assets/svg/call-sharp.svg?url";
 
@@ -17,7 +17,7 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
   <div class="menu-panel">
     <div class="menu-crest">
       <div class="menu-ornament"><Ornament dark /></div>
-      <img class="menu-logo" src={lightLogo} width="124" height="92" alt="استودیو دیزاین" />
+      <a class="menu-logo" href="/"><img src={lightLogo} width="124" height="92" alt="خانهٔ استودیو دیزاین" /></a>
     </div>
     <div class="menu-links">
       {items.map(([label, href], index) => (
@@ -26,11 +26,11 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
     </div>
     <div class="menu-contact">
       <span>مشاوره رایگان:</span>
-      <a href={"tel:+" + phone}>
+      {showPhone("header") && <a href={"tel:+" + phone}>
         <bdi dir="ltr">{displayPhone}</bdi>
         <img src={call} width="24" height="24" alt="" />
-      </a>
-      <div class="menu-socials"><SocialLinks links={socials} /></div>
+      </a>}
+      <div class="menu-socials"><SocialLinks links={linksFor("header")} /></div>
     </div>
     <button class="menu-close" aria-label="بستن منو">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -72,6 +72,7 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
   desktop.addEventListener("change", () => { if (desktop.matches) dismiss(); });
 </script>
 <style>
+  .menu-links a[aria-current="page"]::before { content:""; inline-size:6px; block-size:6px; background:var(--accent); transform:rotate(45deg); margin-inline-end:9px; flex:none; }
   :global(html:has(#mobile-menu[open])) { overflow: hidden; }
   button {
     background: transparent;
@@ -134,8 +135,9 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
     inset: -12% 1% 99.8%;
     background: var(--crest);
   }
-  .menu-logo { position: relative; top: 19%; width: auto; height: 33%; }
+  .menu-logo { position: relative; top: 19%; width: fit-content; height: 33%; min-height: 0; margin-inline:auto; }
   .menu-links { gap: clamp(0px, calc(10dvh - 65px), 24px); }
+  .menu-logo img { display:block; height:100%; width:auto; }
   a { color: inherit; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
   .menu-links a:is(:hover, :focus-visible) { color: var(--accent); }
   .menu-contact { color: var(--accent); }
@@ -182,7 +184,7 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
   @media (prefers-reduced-motion: no-preference) {
     dialog[open] { animation: unveil .62s var(--ease); }
     dialog[open].closing { animation: withdraw .36s ease-in forwards; }
-    .menu-logo { animation: settle .72s var(--ease) both; }
+    dialog[open] .menu-logo { animation: settle .52s var(--ease) .12s both; }
     .menu-links a, .menu-contact, .menu-close {
       animation: rise .48s var(--ease) calc(.18s + var(--order, 0) * 55ms) both;
     }
@@ -197,6 +199,6 @@ const lightLogo = "data:image/svg+xml," + encodeURIComponent(logo.replaceAll("#2
     from { clip-path: ellipse(95% 125% at 50% 0); }
     to { clip-path: ellipse(95% 0% at 50% 0); }
   }
-  @keyframes settle { from { transform: translateY(-28px) scale(.5); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(-6px); } }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 </style>

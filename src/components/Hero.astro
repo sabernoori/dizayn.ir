@@ -56,10 +56,12 @@ import { Image } from "astro:assets";
     pointer-events: auto;
     font: 700 1rem/1.4 "Gramophone Stone", sans-serif;
   }
-  @media (max-width: 1120px) { .hero-scene { margin-top: -36px; } }
+  @media (max-width: 1120px) {
+    .hero-scene { margin-top: calc(34px - var(--header-height) / 2); }
+  }
   @media (max-width: 640px) {
     .garden { bottom: 0; }
-    .hero-scene { margin-top: -44px; }
+    .hero-scene { margin-top: calc(26px - var(--header-height) / 2); }
     .hero { width: min(512px, 100% - 40px); }
   }
   .hero-frame { position: absolute; top: 4.297cqw; left: -.195cqw; width: 100.39%; height: auto; pointer-events: none; }
@@ -80,6 +82,9 @@ import { Image } from "astro:assets";
     top: .4em;
     transform: translate(-40%, -68%);
     pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    .bird { top: calc(.4em + 6px); }
   }
   .bird img { position: absolute; inset: 0; width: 100%; height: auto; }
   .bird-head { display: none; }

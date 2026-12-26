@@ -17,6 +17,7 @@ const [gold, blue] = await Promise.all([cloudImage("gold"), cloudImage("blue")])
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     document.addEventListener("astro:after-swap", () => play(true));
 
+    if (location.pathname === "/articles" || location.pathname.startsWith("/articles/")) return;
     const navigation = performance.getEntriesByType("navigation")[0]?.type;
     if (navigation === "back_forward" || (location.hash && !(preview && navigation === "reload"))) return;
     if (!preview) {

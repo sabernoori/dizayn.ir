@@ -1,21 +1,14 @@
-import x from "../../assets/svg/social-x.svg?url";
-import whatsapp from "../../assets/svg/social-whatsapp.svg?url";
-import instagram from "../../assets/svg/social-instagram.svg?url";
-import bale from "../../assets/svg/bale.svg?url";
-import rubika from "../../assets/svg/rubika.svg?url";
-import telegram from "../../assets/svg/telegram.svg?url";
-
-export const phone = "989120295053";
-export const displayPhone = ("0" + phone.slice(2)).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
-export const socials = [
-  { name: "ایکس", icon: x, url: "https://dizayn.ir" },
-  { name: "واتساپ", icon: whatsapp, url: "https://wa.me/" + phone },
-  { name: "اینستاگرام", icon: instagram, url: "https://dizayn.ir" },
-];
-
-export const footerSocials = [
-  { name: "بله", icon: bale, url: "https://dizayn.ir" },
-  { name: "روبیکا", icon: rubika, url: "https://dizayn.ir" },
-  ...socials.filter(link => link.icon === instagram || link.icon === whatsapp),
-  { name: "تلگرام", icon: telegram, url: "https://dizayn.ir" },
-];
+import site from "./site.json";
+const info=site.find(r=>r.group===6);
+export const [phone,email]=info.values;
+export const displayPhone=(phone.startsWith("98")?"0"+phone.slice(2):"+"+phone).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+export const showPhone=place=>info.places.includes(place);
+export function linksFor(place){
+  const links=site.filter(r=>r.group===5&&r.places.includes(place)).sort((a,b)=>a.order-b.order)
+    .map(r=>({name:[r.values[0],r.values[2]].filter(Boolean).join(" "),icon:r.image,url:r.values[1]}));
+  if(place!=="footer"&&info.emails.includes(place)) links.push({name:email,url:"mailto:"+email,icon:"/images/mail.svg"});
+  return links;
+}
+export const showEmail=info.emails.includes("footer");
+export const socials=linksFor("header");
+export const footerSocials=linksFor("footer");

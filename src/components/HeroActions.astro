@@ -1,16 +1,16 @@
 ---
-import { phone, displayPhone as number, socials } from "../data/socials.js";
+import { showPhone, linksFor, phone, displayPhone as number, socials } from "../data/socials.js";
 import call from "../../assets/svg/call-sharp.svg?url";
 import chat from "../../assets/svg/social.svg?url";
-const whatsapp = socials.find(link => link.url.startsWith("https://wa.me/"));
+const channels=linksFor("hero");
 ---
 <div class="hero-actions">
-  <a class="call" href={"tel:+" + phone} aria-label={`مشاوره رایگان: ${number}`}>
+  {showPhone("hero") && <a class="call" href={"tel:+" + phone} aria-label={`مشاوره رایگان: ${number}`}>
     <span>مشاوره رایگان:</span>
     <bdi dir="ltr">{number}</bdi>
     <img src={call} width="24" height="24" alt="" />
-  </a>
-  {whatsapp && <a class="chat" href={whatsapp.url}><img src={chat} width="24" height="24" alt="واتساپ" /></a>}
+  </a>}
+  {channels.map(link=><a class="chat" href={link.url}><img src={link.icon} width="24" height="24" alt={link.name}/></a>)}
   <a class="portfolio" href="#portfolio">
     <span>نمونه کارها</span>
   </a>

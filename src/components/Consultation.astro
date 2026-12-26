@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets";
 import IllustratedHeading from "./IllustratedHeading.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { phone, displayPhone, socials } from "../data/socials.js";
+import { showPhone, linksFor, phone, displayPhone, socials } from "../data/socials.js";
 import consultant from "../../assets/png/consultant.png";
 import bird from "../../assets/png/bird3.png";
 import { cloudImage } from "../data/clouds.js";
@@ -15,13 +15,12 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     <IllustratedHeading variant="consultation" label="مشاوره رایگان" lettering="مشــــــاوره رایگان" image={bird} width={362} />
     <p>اگر قصد دارید هویت یکپارچه‌ای از برند خود در ذهن مخاطبانتان بسازید، با ما تماس بگیرید. در یک گفت‌وگوی رایگان با هم بررسی می‌کنیم از کجا شروع کنید.</p>
     <div class="contact-options">
-      <a href={"tel:+" + phone}>
+      {showPhone("contact") && <a href={"tel:+" + phone}>
         <span class="sr-only">تماس مستقیم با </span>
-        <span class="call-label" dir="rtl" aria-hidden="true">تمـــــــاس<br />مستقیم</span>
         <bdi dir="ltr">{displayPhone}</bdi>
         <img src={call} width="24" height="24" alt="" />
-      </a>
-      <SocialLinks links={socials} />
+      </a>}
+      <SocialLinks links={linksFor("contact")} />
     </div>
   </div>
   <div class="consultation-art" aria-hidden="true" data-scene>
@@ -59,7 +58,7 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 203px;
+    padding-inline: 20px;
     height: 47px;
     border-radius: 30px;
     text-decoration: none;
@@ -68,8 +67,11 @@ const illustration = await getImage({ src: consultant, quality: 90, format: "web
     background: var(--accent);
   }
   .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .call-label { flex: 0 0 36px; text-align: center; white-space: nowrap; font: 700 12px/13px "Gramophone Clean", sans-serif; color: #fff; }
-  bdi { padding-right: 8px; border-right: 1px solid #fff6; line-height: 28px; }
+  .contact-options bdi {
+    border: 0;
+    padding-inline: 0;
+    line-height: 28px;
+  }
   a:is(:hover, :focus-visible) { background: var(--ink); }
   @media (prefers-reduced-motion: no-preference) { a { transition: background .32s ease; } }
   .consultation-art { position: relative; align-self: end; aspect-ratio: 575 / 442; overflow: hidden; }

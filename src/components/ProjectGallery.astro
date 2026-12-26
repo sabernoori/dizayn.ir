@@ -1,18 +1,26 @@
 ---
+import ProjectPreview from "./ProjectPreview.astro";
+const colors = ["#c98968", "#8ba59b", "#9aaec4", "#d9b677", "#afa0b3", "#a9b48c"];
 const { categories, slots } = Astro.props;
 ---
 <div data-project-gallery>
-  <div class="filters" role="group" aria-label="دسته‌بندی نمونه کارها">
+  <div class="filters filter-motion" role="group" aria-label="دسته‌بندی نمونه کارها">
     {categories.map((name, index) => (
       <button data-category={index} aria-pressed={index === 0}>{name}</button>
     ))}
   </div>
   <div class="projects" tabindex="0" role="region" aria-label="نمونه کارها">
-    {slots.map(category => <div class="project-card" data-group={category} aria-hidden="true"></div>)}
+    {slots.map((category, index) => (
+      <div class="project-card" data-group={category} style={{backgroundColor: colors[index % colors.length]}}>
+        {import.meta.env.DEV && index < 3 && <ProjectPreview color={colors[index]} />}
+      </div>
+    ))}
   </div>
   <button class="all-projects">همه پروژه ها</button>
 </div>
 <script>
+  import { createCardFilter } from "../scripts/cardFilter.js";
+
   document.addEventListener("astro:page-load", () => {
     document.querySelectorAll("[data-project-gallery]").forEach(setupGallery);
   });
@@ -20,12 +28,10 @@ const { categories, slots } = Astro.props;
   function setupGallery(portfolio) {
     const filters = portfolio.querySelectorAll("[data-category]");
     const projects = portfolio.querySelector(".projects");
-    function filterProjects(category) {
+    const filter = createCardFilter(projects);
+    function filterProjects(category = "0") {
       filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-      for (const card of projects.children) {
-        card.hidden = category !== undefined && category !== "0" && card.dataset.group !== category;
-      }
-      projects.scrollLeft = 0;
+      filter(card => category === "0" || card.dataset.group === category);
     }
     filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
     portfolio.querySelector(".all-projects").addEventListener("click", () => {
@@ -61,7 +67,8 @@ const { categories, slots } = Astro.props;
     margin: 48px auto;
     width: var(--content-width);
   }
-  .project-card { aspect-ratio: 4 / 5; background: #d9d9d9; }
+  .project-card { aspect-ratio: 4 / 5; align-self: start; }
+  .project-card:has([data-preview-card]) { aspect-ratio:auto; container-type:inline-size; }
   @media (min-width: 768px) and (max-width: 1039px) {
     .projects { grid-template-columns: repeat(auto-fit, calc((100% - var(--project-gap)) / 2)); }
   }
@@ -79,6 +86,6 @@ const { categories, slots } = Astro.props;
       margin: 32px 0;
       padding-inline: 20px;
     }
-    .project-card { flex: 0 0 262px; aspect-ratio: auto; height: 292px; scroll-snap-align: start; }
+    .project-card { flex: 0 0 min(262px, 100%); scroll-snap-align: start; }
   }
 </style>

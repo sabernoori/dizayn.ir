@@ -7,5 +7,5 @@ export const sections = [
 ];
 
 export const navigation = sections.map(([title, slug]) => [
-  title, import.meta.env.DEV ? "/preview/" + slug : "#" + slug,
+  title, slug === "articles" ? "/articles" : import.meta.env.DEV ? "/preview/" + slug : "/#" + slug,
 ]);

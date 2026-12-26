@@ -1,0 +1,57 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Magazine from "../../components/Magazine.astro";
+import { articles } from "../../data/articles.js";
+const categories = [...new Set(articles.map(article => article.category))];
+const schema = {
+  "@context":"https://schema.org", "@type":"CollectionPage", name:"آرشیو مقالات دیزاین", inLanguage:"fa",
+  url:new URL("/articles", Astro.site).href,
+  mainEntity:{"@type":"ItemList",itemListElement:articles.map((item,index)=>({
+    "@type":"ListItem",position:index+1,name:item.title,url:new URL("/articles/"+item.slug, Astro.site).href
+  }))}
+};
+---
+<Layout schema={schema} socialImage={articles.length ? {src:articles[0].cover.src,alt:articles[0].alt}:undefined} title="آرشیو مقالات | مجله دیزاین" description="مقالات استودیو دیزاین دربارهٔ برندینگ، طراحی وب و تجربهٔ کاربری را به تفکیک موضوع بخوانید.">
+  <main>
+    <Magazine archive>
+      <div class="topics filter-motion" role="group" aria-label="موضوع مقاله" data-topics>
+        <button type="button" aria-pressed="true" data-topic="">همه</button>
+        {categories.map(topic => <button type="button" data-topic={topic} aria-pressed="false">{topic}</button>)}
+      </div>
+    </Magazine>
+  </main>
+</Layout>
+<script>
+  import { createCardFilter } from "../../scripts/cardFilter.js";
+
+  document.addEventListener("astro:page-load", () => {
+    const topics = document.querySelector("[data-topics]");
+    if (!topics) return;
+    const buttons = [...topics.querySelectorAll("button")];
+    const saved = new URL(location.href).searchParams.get("topic");
+    const filter = createCardFilter(document.querySelector("#articles .cards"));
+    function select(current, animate = true) {
+      const topic = current.dataset.topic;
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(current === button)));
+      filter(card => !topic || card.dataset.category === topic, animate);
+    }
+    select(buttons.find(button => button.dataset.topic === saved) || buttons[0], false);
+    topics.addEventListener("click", event => {
+      const current = event.target.closest("button");
+      if (!current || current.getAttribute("aria-pressed") === "true") return;
+      select(current);
+      const url = new URL(location.href);
+      if (current.dataset.topic) url.searchParams.set("topic",current.dataset.topic);
+      else url.searchParams.delete("topic");
+      history.replaceState(history.state,"",url);
+    });
+  });
+</script>
+<style>
+  @media (scripting:none) { .topics { display:none !important; } }
+  .topics { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 16px 0; }
+  button { border:1px solid var(--divider); background:white; color:var(--ink); padding:0 clamp(10px,2vw,22px); min-height:44px; border-radius:32px; font:700 clamp(15px,2vw,19px) "Gramophone Clean",sans-serif; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed=true] { color:white; background:var(--ink); border-color:var(--ink); }
+  main { padding-bottom:72px; }
+</style>
