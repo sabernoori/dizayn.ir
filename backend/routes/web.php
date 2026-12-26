@@ -23,6 +23,7 @@ Route::prefix('cms')->group(function () {
         });
         Route::get('content', [ContentController::class,'index']);
         Route::post('content', [ContentController::class,'save']);
+        Route::post('video', \App\Http\Controllers\ProjectMediaController::class);
         Route::post('image', [ContentController::class,'image']);
     });
 });

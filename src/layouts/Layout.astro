@@ -16,6 +16,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/fonts/Gramophone-Clean.woff2" as="font" type="font/woff2" crossorigin />
+    {Astro.url.pathname.startsWith("/selection/") && <meta name="robots" content="noindex,nofollow"/>}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -111,6 +112,10 @@ const {
     --frame-line: #dedede;
     --project-gap: 16px;
     --content-width: min(100cqw - 64px, clamp(1008px, 70cqw, 1344px) + 2 * var(--project-gap));
+  }
+  ::selection {
+    background-color: #ffdfcc;
+    color: var(--ink);
   }
   @media (max-width: 1120px) {
     :root { --header-height: 96px; --journal-gap: 172px; --brand-width: 60; }

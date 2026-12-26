@@ -1,0 +1,8 @@
+---
+import ProjectArchive from "../../components/ProjectArchive.astro";
+import site from "../../data/site.json";
+export function getStaticPaths(){
+  return site.filter(row=>row.group===8).map(row=>({params:{slug:row.slug},props:{row}}));
+}
+---
+<ProjectArchive row={Astro.props.row}/>

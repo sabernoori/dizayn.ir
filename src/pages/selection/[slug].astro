@@ -1,0 +1,11 @@
+---
+import fs from "node:fs";
+import ProjectArchive from "../../components/ProjectArchive.astro";
+export function getStaticPaths(){
+  const path = "backend/storage/app/private/selections.json";
+  const rows = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path,"utf8")) : [];
+  return rows.map(row=>({params:{slug:row.slug},props:{row}}));
+}
+const {row}=Astro.props;
+---
+<ProjectArchive row={row}/>

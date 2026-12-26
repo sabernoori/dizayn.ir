@@ -1,0 +1,181 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Consultation from "../../components/Consultation.astro";
+import Testimonials from "../../components/Testimonials.astro";
+import ProjectPreview from "../../components/ProjectPreview.astro";
+import ProjectMedia from "../../components/ProjectMedia.astro";
+import PersianTitleText from "../../components/PersianTitleText.astro";
+import {projects, industries, disciplines, selectedProjects, relatedProjects} from "../../data/projects";
+import {testimonials} from "../../data/testimonials";
+import dots from "../../../assets/svg/backgroun dots pattern.svg?url";
+import crownSource from "../../../assets/svg/footer Union.svg?raw";
+const crown = "data:image/svg+xml," + encodeURIComponent(crownSource.replace(
+  'stroke="#B4B4B4" stroke-opacity="0.23"',
+  'stroke="#dedede" vector-effect="non-scaling-stroke"'
+));
+import bullet from "../../../assets/png/bullet.png";
+export function getStaticPaths(){
+  return projects.map(project=>({params:{slug:project.slug},props:{project}}));
+}
+const {project}=Astro.props;
+const reviews=testimonials.filter(t=>selectedProjects(t).includes(project.id));
+const related=relatedProjects(project);
+---
+<Layout title={project.title+" | دیزاین"} description={project.description||project.story||project.title}>
+  <main>
+    <div class="intro">
+      <div class="label" style={`--dots:url("${dots}");--crown:url("${crown}")`}><span>پروژه</span></div>
+      <h1><PersianTitleText text={project.title}/></h1>
+      <nav aria-label="خدمات این پروژه">
+        {project.services.map(key=><a href={"/services/"+key}>{disciplines[key][0]}</a>)}
+      </nav>
+      <ul>
+        <li>مشتری: {project.client}</li><li>سال {project.year}</li><li>{project.location}{project.international?" (بین‌المللی)":""}</li>
+      </ul>
+    </div>
+    <div class="hero">{(project.heroDesktop||project.heroMobile||project.cover)&&<picture><source media="(max-width:767px)" srcset={project.heroMobile||project.cover||project.heroDesktop}/><img src={project.heroDesktop||project.cover||project.heroMobile} alt={project.heroAlt||project.alt||project.title}/></picture>}</div>
+    {project.liveUrl&&<div class="live">مایلید نسخهٔ زندهٔ سایت را ببینید؟
+      <a href={project.liveUrl} target="_blank" rel="noopener" aria-label="مشاهدهٔ نسخهٔ زنده در تب جدید">مشاهده</a>
+    </div>}
+    <section class="story">
+      {project.description&&<p>{project.description}</p>}
+      {project.story&&<h2>داستان پروژه</h2>}
+      <p>{project.story}</p>
+      {(project.challenge||project.solution)&&<div class="details">
+        {project.challenge&&<div><h2>چالش</h2><p>{project.challenge}</p></div>}
+        {project.challenge&&project.solution&&<div class="rule"><img src={bullet.src} width="18" height="18" alt=""/></div>}
+        {project.solution&&<div><h2>راهکار پیشنهادی ما</h2><p>{project.solution}</p></div>}
+      </div>}
+    </section>
+    {project.gallery.length>0&&<ProjectMedia rows={project.gallery}/>}
+    <Testimonials testimonials={project.showReviews===false?[]:reviews} project={project.slug}/>
+    {project.industries?.length > 0 && (
+      <section class="industries" aria-labelledby="industries-title">
+        <h2 id="industries-title">حوزه‌های فعالیت</h2>
+        <div class="tags">
+          {project.industries.map(industry => <a href={"/industries/"+industry}>{industries.find(i=>i.slug===industry)?.values[0]}</a>)}
+        </div>
+      </section>
+    )}
+    <Consultation/>
+    {related.length>0&&<section class="related">
+      <h2><PersianTitleText text="پروژه‌های مرتبط"/></h2>
+      <div class="cards">
+        {related.map(item=><div><ProjectPreview project={item} color="#d9d9d9"/></div>)}
+      </div>
+    </section>}
+  </main>
+</Layout>
+<style>
+  .intro{text-align:center;padding-top:57px;font-weight:700}
+  .label{position:relative;background:var(--dots) center bottom;height:26px;border-bottom:1px solid #dedede}
+  .label::before{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:min(100%,274px);height:98px;background:var(--crown) center top / auto 192px no-repeat}
+  .label span{position:relative;color:#817e7e;font-size:32px;line-height:26px}
+  h1,.related h2{font:700 clamp(38px,5vw,72px)/1.4 "Gramophone Stone",sans-serif;text-wrap:balance;margin:8px 18px}
+  nav,ul,.live{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+  nav{gap:8px;padding:8px 20px 30px}
+  a{color:inherit;text-decoration:none}
+  .industries{width:var(--content-width);margin:32px auto 0;border-top:1px solid var(--divider);padding-top:32px;text-align:center;font-weight:700}
+  .industries h2{margin:0 0 14px;font-size:24px}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  nav a,.tags a{border:1px solid #cbdceb;border-radius:8px;padding:2px 13px;font-size:16px;color:#514e4f;transition:background .25s,color .25s}
+  nav a:is(:hover,:focus-visible){background:var(--ink);color:white}
+  ul{list-style:none;padding:24px 0;margin:auto;width:min(688px,92%);border-top:1px solid #eee;color:#726f70;font-size:18px;gap:16px}
+  li{display:flex;align-items:center;gap:16px}
+  li+li::before{content:"";width:6px;height:6px;background:var(--accent);rotate:45deg;flex:none}
+  .hero{aspect-ratio:1440/664;background:#d2dce5}
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .live{
+    position:fixed;
+    z-index:10;
+    bottom:calc(22px + env(safe-area-inset-bottom));
+    left:50%;
+    transform:translateX(-50%);
+    width:min(375px,92%);
+    background:linear-gradient(115deg,rgb(44 41 43 / 64%),rgb(22 20 21 / 67%));
+    -webkit-backdrop-filter:blur(18px) saturate(155%);
+    backdrop-filter:blur(18px) saturate(155%);
+    color:white;
+    padding:6px 22px 6px 6px;
+    box-sizing:border-box;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    border-radius:50px;
+    box-shadow:inset 0 1px 0 #ffffff45,inset 0 0 0 1px #ffffff21,0 6px 24px #231f2033;
+    font-size:18px;
+  }
+  .live a{
+    position:relative;
+    flex:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#0e0e0e;
+    padding:0 20px 0 36px;
+    min-height:42px;
+    border-radius:40px;
+  }
+  .live a::after{
+    content:"";
+    position:absolute;
+    left:17px;
+    top:50%;
+    transform:translateY(-50%);
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .live a:focus-visible{outline:2px solid var(--accent)}
+  @media(prefers-reduced-motion:no-preference){
+    .live a::after{animation:recording 1.6s ease-in-out infinite}
+  }
+  @keyframes recording{
+    0%,35%,100%{opacity:1}
+    60%,75%{opacity:.18}
+  }
+  .story{width:min(86%,864px);text-align:center;margin:clamp(48px,6vw,88px) auto;font-size:clamp(20px,1.9vw,28px);line-height:1.55}
+  .story h2{color:#bb470d;font-size:19px;margin:0}
+  .details>div:only-child{grid-column:1/-1}
+  .story p{white-space:pre-line;margin:14px 0;text-wrap:pretty}
+  .details{margin-top:clamp(42px,6vw,84px);display:grid;grid-template-columns:1fr 22% 1fr;text-align:right;font-size:21px;line-height:1.65;color:#514e4f;align-items:center}
+  .rule{height:100%;display:grid;place-items:center;background:linear-gradient(#eee,#eee) center/1px 100% no-repeat}
+  .rule img{background:white;padding-block:6px}
+  .related{width:var(--content-width);margin:64px auto 110px;text-align:center}
+  .related h2{font-size:clamp(36px,4vw,56px);margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--project-gap)}
+  .cards>div{container-type:inline-size}
+  @media(max-width:1120px){.intro{padding-top:160px}}
+  @media(max-width:767px){
+    .intro{
+      position:relative;
+      padding-top:104px;
+      background:linear-gradient(transparent 131px,var(--paper) 131px);
+    }
+    .label span{font-size:26px}
+    nav{padding-bottom:20px;gap:6px}
+    nav a,.tags a{font-size:15px;line-height:30px}
+    ul,li{gap:8px}
+    ul{font-size:16px;padding:18px 0}
+    li+li::before{width:4px;height:4px}
+    .hero{aspect-ratio:4/5}
+    .details{grid-template-columns:1fr;gap:16px;font-size:18px}
+    .rule{background-size:100% 1px}
+    .rule img{padding:0 8px}
+    .related{width:100%}
+    .cards{
+      display:flex;
+      overflow-x:auto;
+      padding-inline:20px;
+      scroll-padding-inline:20px;
+      scroll-snap-type:x mandatory;
+      scrollbar-width:none;
+    }
+    .cards::-webkit-scrollbar{display:none}
+    .cards>div{flex:0 0 min(82%,300px);scroll-snap-align:start}
+    .live{width:min(306px,92%);font-size:15px;gap:6px;padding:4px 16px 4px 4px}
+    .live a{padding:0 14px 0 27px;min-height:36px}
+    .live a::after{left:12px;width:7px;height:7px}
+  }
+</style>

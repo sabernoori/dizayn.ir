@@ -10,6 +10,7 @@ export default function Session({children}){
     try { set(await api("login",Object.fromEntries(new FormData(e.target))));fail(""); }
     catch(err){fail(err.message)}
   }
+  if(!session&&!error) return <div role="status" style={{minHeight:"100vh",background:localStorage.getItem("studio-theme")==="dark"?"#191819":"white"}} aria-label="بررسی ورود"/>;
   if(session?.user) return children;
   return <main className={'login '+(localStorage.getItem('studio-theme')==='dark'?'dark':'')}>
     <form onSubmit={login}>

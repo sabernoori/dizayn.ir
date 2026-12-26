@@ -100,3 +100,10 @@ fieldset label {margin:4px}
 [role=alert]{color:#ce4823}
 
 .contact-tabs{display:flex;gap:6px;margin-top:18px}.contact-tabs [aria-pressed=true]{background:var(--hover)}.actions button:disabled{opacity:.5}.tools input{color:var(--fg)}
+
+.contact-tabs,.share {display:flex;flex-wrap:wrap;gap:6px}
+.share {margin-bottom:16px;background:var(--side);border-radius:8px}
+.picker {display:grid;grid-template-columns:minmax(0,1fr);border-radius:10px}
+.picker select {background:var(--bg);color:inherit;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+.picker label {display:flex;cursor:pointer}
+.picker input[type=checkbox]{accent-color:var(--accent)}

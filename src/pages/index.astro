@@ -1,5 +1,5 @@
 ---
-import {testimonials} from "../data/testimonials.js";
+
 import {articles} from "../data/articles.js";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
@@ -14,7 +14,7 @@ import Consultation from "../components/Consultation.astro";
   <main>
     <Hero />
     <Portfolio />
-    {testimonials.length>0 && <Testimonials />}
+    <Testimonials />
     <Services />
     {articles.length>0 && <Magazine />}
     <Consultation />

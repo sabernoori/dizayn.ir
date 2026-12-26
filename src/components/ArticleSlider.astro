@@ -1,0 +1,62 @@
+---
+import {slides} from "../data/articles.js";
+---
+{slides.length>0&&<section aria-label="مقاله‌های پیشنهادی" aria-roledescription="اسلایدر" data-article-slider>
+  <div class="track" tabindex="0" aria-label="اسلایدها">
+    {slides.map(({entry,url,desktop,mobile},i)=><a href={url||"/articles/"+entry.slug}>
+      <picture>
+        <source media="(max-width:600px)" srcset={mobile||entry.image}/>
+        <img src={desktop||entry.image} width="1600" height="800" loading={i?"lazy":"eager"} fetchpriority={i?"low":"high"} alt=""/>
+      </picture>
+      <div><span>{entry.category}</span><h2>{entry.title}</h2><strong>مطالعهٔ مقاله <b aria-hidden="true">←</b></strong></div>
+    </a>)}
+  </div>
+  {slides.length>1&&<div class="controls">
+    <button aria-label="اسلاید قبلی" data-step="-1">→</button>
+    {slides.map(({entry},i)=><button class="dot" aria-label={entry.title} aria-pressed={i===0}></button>)}
+    <button aria-label="اسلاید بعدی" data-step="1">←</button>
+  </div>}
+</section>}
+<script>
+  import {autoplay} from "../scripts/carouselAutoplay.js";
+  document.addEventListener("astro:page-load",()=>{
+    const root=document.querySelector("[data-article-slider]");
+    if(!root)return;
+    const track=root.querySelector(".track");
+    const dots=[...root.querySelectorAll(".dot")];
+    if(dots.length<2)return;
+    let index=0;
+    autoplay(root,()=>go(index+1),5500);
+    function go(i){
+      index=(i+dots.length)%dots.length;
+      track.scrollTo({left:-index*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    }
+    dots.forEach((dot,i)=>dot.onclick=()=>go(i));
+    root.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>go(index+Number(b.dataset.step)));
+    track.addEventListener("scroll",()=>{
+      index=Math.round(Math.abs(track.scrollLeft)/track.clientWidth);
+      dots.forEach((dot,i)=>dot.setAttribute("aria-pressed",String(index===i)));
+    },{passive:true});
+  });
+</script>
+<style>
+  section{width:var(--content-width);margin:32px auto}
+  .track{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;direction:rtl}
+  a{min-width:0;position:relative;display:grid;align-items:end;isolation:isolate;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:2;overflow:hidden;text-decoration:none;background:#231f20;color:white}
+  picture,img,a::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  a::before{content:"";z-index:-1;background:linear-gradient(0deg,#181619fa,rgba(24,22,25,.66) 40%,transparent 90%)}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+  a div{padding:5%;max-width:880px}
+  span,strong{display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.5vw,22px)}
+  span::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--accent)}
+  h2{font:700 clamp(24px,3vw,46px)/1.5 "Gramophone Stone",sans-serif;margin:12px 0 20px;text-wrap:balance;overflow-wrap:anywhere}
+  b{color:#ff985b;font:24px Arial}
+  .controls{display:flex;justify-content:center;align-items:center;margin-top:12px}
+  button{display:grid;place-items:center;cursor:pointer;border:none;background:var(--surface,#f6f6f6);border-radius:50%;width:40px;height:40px;font:22px Arial;color:var(--ink);margin-inline:9px}
+  .dot{width:24px;background:none;margin:0}
+  .dot::after{content:"";width:8px;height:8px;background:#a5a1a1;border-radius:10px}
+  .dot[aria-pressed=true]::after{width:20px;background:var(--accent)}
+  button:hover{color:var(--accent)}
+  @media(prefers-reduced-motion:no-preference){img,b,.dot::after{transition:transform .55s,width .35s}a:hover img{transform:scale(1.035)}a:hover b{transform:translateX(-5px)}}
+  @media(max-width:600px){a{aspect-ratio:4/5}a div{padding:7%}h2{font-size:clamp(20px,6vw,29px)}}
+</style>

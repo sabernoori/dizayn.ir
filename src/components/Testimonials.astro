@@ -1,49 +1,93 @@
 ---
 import PersianTitleText from "./PersianTitleText.astro";
 import Testimonial from "./Testimonial.astro";
-import { testimonials } from "../data/testimonials.js";
+import { testimonials as all } from "../data/testimonials.js";
 import frameSource from "../../assets/svg/testimonials substract.svg?raw";
+const { testimonials=all, project=false }=Astro.props;
 // Crop the original central ornament without scaling the path.
 const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
   .replace('width="865" height="519" viewBox="0 0 865 519"', 'width="128" height="66" viewBox="368 453 128 66"')
   .replace('stroke="#B4B4B4" stroke-opacity="0.23"', 'stroke="#dedede"'));
 ---
-<section id="testimonials" aria-labelledby="testimonials-heading" aria-roledescription="اسلایدر" class="testimonials">
-  <h2 id="testimonials-heading"><PersianTitleText text="رضایت مشتریان" /></h2>
-  <p>کیفیت و عملکرد ما را از زبان مشتریان ما بشنوید.</p>
+<section hidden={!testimonials.length} data-project={project||undefined} id="testimonials" aria-labelledby="testimonials-heading" aria-roledescription="اسلایدر" class="testimonials">
+  <h2 id="testimonials-heading"><PersianTitleText text={project?"رضایت مشتری":"رضایت مشتریان"} /></h2>
+  <p>{project?"بازخورد کارفرما دربارهٔ این پروژه را بخوانید.":"کیفیت و عملکرد ما را از زبان مشتریان ما بشنوید."}</p>
   <div class="carousel">
     <div class="testimonial-frame">
-      <div class="slides" aria-live="polite" aria-atomic="true">
+      <template><Testimonial entry={{}} active={false}/></template>
+      <div class="slides" aria-live="off" aria-atomic="true">
         {testimonials.map((entry, index) => <Testimonial entry={entry} active={index === 0} />)}
       </div>
       <div class="frame-base" aria-hidden="true">
         <img src={frame} alt="" width="128" height="66" />
       </div>
     </div>
-    {testimonials.length > 1 && [-1, 1].map(step => (
-      <button class="arrow" data-step={step} aria-label={step === 1 ? "نظر بعدی" : "نظر قبلی"}>
+    {[-1, 1].map(step => (
+      <button hidden={testimonials.length<2} class="arrow" data-step={step} aria-label={step === 1 ? "نظر بعدی" : "نظر قبلی"}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M17 10H3m6-6-6 6 6 6"/>
         </svg>
       </button>
     ))}
   </div>
-  {testimonials.length > 1 && (
-    <div class="indicators" role="group" aria-label="انتخاب نظر">
+    <div hidden={testimonials.length<2} class="indicators" role="group" aria-label="انتخاب نظر">
+      <template><button type="button"></button></template>
       {testimonials.map((entry, index) => (
         <button aria-label={entry.name} aria-current={index === 0 ? "true" : "false"}></button>
       ))}
     </div>
-  )}
 </section>
 <script>
+  import {autoplay} from "../scripts/carouselAutoplay.js";
+
+  async function refresh(section,track){
+    const url=new URL("/api/testimonials",location.origin);
+    if(section.dataset.project)url.searchParams.set("project",section.dataset.project);
+    const signal=AbortSignal.timeout(4500);
+    const response=await fetch(url,{signal,headers:{Accept:"application/json"}});
+    if(!response.ok)return;
+    const entries=await response.json();
+    if(!Array.isArray(entries)||!entries.every(r=>r&&typeof r.name==="string"&&typeof r.quote==="string"&&typeof r.role==="string"))return;
+    const template=section.querySelector(".testimonial-frame template");
+    const indicators=section.querySelector(".indicators");
+    const button=indicators.querySelector("template").content.firstElementChild;
+    const slides=[],dots=[];
+    entries.forEach((entry,i)=>{
+      const slide=template.content.firstElementChild.cloneNode(true);
+      slide.inert=i!==0;
+      slide.setAttribute("aria-hidden",String(i!==0));
+      slide.querySelector("blockquote").textContent=entry.quote;
+      slide.querySelector("strong").textContent=entry.name;
+      slide.querySelector(".role").textContent=entry.role;
+      if(entry.portrait){
+        const img=slide.querySelector("img");
+        img.src=entry.portrait;
+        img.hidden=false;
+        slide.querySelector(".placeholder").hidden=true;
+      }
+      slides.push(slide);
+      const dot=button.cloneNode(true);
+      dot.setAttribute("aria-label",entry.name);
+      dot.setAttribute("aria-current",String(i===0));
+      dots.push(dot);
+    });
+    track.replaceChildren(...slides);
+    indicators.replaceChildren(...dots);
+    section.hidden=!entries.length;
+    indicators.hidden=entries.length<2;
+    section.querySelectorAll(".arrow").forEach(b=>b.hidden=indicators.hidden);
+  }
   document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll(".testimonials").forEach(section => {
+    document.querySelectorAll(".testimonials").forEach(async section => {
       const track = section.querySelector(".slides");
+      // Keep the statically rendered content when the API is unavailable.
+      try { await refresh(section,track); } catch {}
+      if(!section.isConnected||track.children.length<2)return;
       const slides = [...track.children];
       const dots = section.querySelectorAll(".indicators button");
       const reduced = matchMedia("(prefers-reduced-motion: reduce)");
       let current = 0;
+      autoplay(section,()=>show(current+1),7000);
       function show(target) {
         const next = (target + slides.length) % slides.length;
         if (next === current) return;
@@ -58,7 +102,7 @@ const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
           slide.animate([
             { opacity: entering ? 0 : 1, transform: `translateX(${entering ? -direction * 36 : 0}px)` },
             { opacity: entering ? 1 : 0, transform: `translateX(${entering ? 0 : direction * 36}px)` },
-          ], { duration: entering ? 440 : 180, easing: "cubic-bezier(.22,.75,.22,1)" });
+          ], { duration: entering ? 720 : 360, easing: "cubic-bezier(.22,.75,.22,1)" });
         });
         current = next;
       }
@@ -89,6 +133,7 @@ const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
   });
 </script>
 <style>
+  [hidden] {display:none!important}
   section { padding: 76px 20px 64px; font-weight: 700; text-align: center; }
   h2 { margin: 0; font: 700 clamp(38px, 8vw, 64px)/1.4 "Gramophone Stone", sans-serif; }
   p { margin: 6px 0 26px; font-size: clamp(17px, 4vw, 24px); line-height: 1.6; opacity: .8; }

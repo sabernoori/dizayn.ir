@@ -1,0 +1,7 @@
+---
+import ProjectArchive from "../../components/ProjectArchive.astro";
+import {projects} from "../../data/projects";
+import {inTab} from "../../data/projectCovers";
+const projectSlugs=projects.filter(p=>inTab(p,3)||inTab(p,4)).map(p=>p.id);
+---
+<ProjectArchive row={{values:["طراحی اپلیکیشن و وبسایت"],projectSlugs}}/>

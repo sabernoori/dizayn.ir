@@ -1,11 +1,12 @@
 ---
-const { color } = Astro.props;
+import { disciplines } from "../data/projects";
+const { color,project } = Astro.props;
 ---
-<a data-preview-card href="/preview/portfolio">
-  <span class="scene" style={{ backgroundColor: color }} aria-hidden="true"></span>
+<a data-preview-card href={"/projects/"+project.slug}>
+  <span class="scene" style={{ backgroundColor: color }} aria-hidden="true">{project.cover && <img class="cover" src={project.cover} width="1080" height="1350" loading="lazy" alt="" />}</span>
   <span class="caption">
-    <span class="title">چای سرو</span>
-    <span class="detail">هویت بصری و طراحی بسته‌بندی</span>
+    <span class="title">{project.title}</span>
+    <span class="detail">{project.services.slice(0,2).map(key=>disciplines[key][0]).join(" و ")}</span>
   </span>
   <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 19 5 5M19 5H5v14"/></svg></span>
 </a>
@@ -19,7 +20,8 @@ const { color } = Astro.props;
     font: 700 5cqw/1.35 "Gramophone Clean", sans-serif;
   }
   a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-  .scene { display:block; aspect-ratio:4 / 5; transition:transform .75s var(--ease); }
+  .cover { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+  .scene { position:relative; display:block; width:100%; aspect-ratio:4 / 5; overflow:hidden; transition:transform .75s var(--ease); }
   .caption {
     display:block;
     position:relative;

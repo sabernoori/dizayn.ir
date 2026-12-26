@@ -1,10 +1,10 @@
 ---
 import ArticleCard from "./ArticleCard.astro";
 import PersianTitleText from "./PersianTitleText.astro";
-import { articles } from "../data/articles.js";
+import { articles,featuredArticles } from "../data/articles.js";
 const { archive = false } = Astro.props;
 const Heading = archive ? "h1" : "h2";
-const entries = archive ? articles : articles.slice(0, 3);
+const entries = archive ? articles : featuredArticles;
 ---
 <section class:list={{archive}} id="articles" aria-labelledby="magazine-title">
   <header>
@@ -15,8 +15,9 @@ const entries = archive ? articles : articles.slice(0, 3);
   {archive && <p>یادداشت‌های استودیو دیزاین دربارهٔ برندینگ، تجربهٔ کاربری و طراحی وب</p>}
   <slot />
   <div class="cards">
-    {entries.map((article,index) => <ArticleCard priority={archive && index === 0} article={article} archive={archive} />)}
+    {entries.map(article => <ArticleCard article={article} archive={archive} />)}
   </div>
+  <slot name="pagination"/>
   {!archive && <a class="all" href="/articles">مشاهدهٔ همهٔ مقالات
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
   </a>}
@@ -31,9 +32,11 @@ const entries = archive ? articles : articles.slice(0, 3);
   .heading { margin:0; font:700 clamp(37px,7vw,64px)/1.4 "Gramophone Stone",sans-serif; }
   .cards { margin-top:clamp(26px,3vw,48px); align-items:stretch; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .all { display:flex; align-items:center; gap:16px; width:fit-content; padding:0 24px; min-height:48px; margin:36px auto 0; border-radius:32px; background:var(--ink); color:white; font-size:19px; text-decoration:none; }
+  .all:is(:hover,:focus-visible){background:#b8430a;color:white}
+  .all:is(:hover,:focus-visible) svg{color:white}
   .all svg { color:var(--accent); }
   .all:is(:hover,:focus-visible) svg { transform:translateX(-4px); }
-  @media(prefers-reduced-motion:no-preference) { .all svg { transition:transform .35s ease; } }
+  @media(prefers-reduced-motion:no-preference) { .all{transition:background-color .35s} .all svg { transition:transform .35s ease,color .35s; } }
   @media(max-width:850px) {
     header { gap:8px; }
     .archive .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }

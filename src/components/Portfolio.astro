@@ -3,15 +3,12 @@ import PortfolioTitle from "./PortfolioTitle.astro";
 import crest from "../../assets/svg/work-Exclude-bg.svg?url";
 import dots from "../../assets/svg/backgroun dots pattern.svg?url";
 import ProjectGallery from "./ProjectGallery.astro";
-const categories = ["فول سرویس", "برندینگ", "وبسایت", "اپلیکیشن"];
-// Temporary layout slots until project records are available.
-const slots = [0, 1, 2, 3, 0, 2];
 ---
 <section id="portfolio" aria-labelledby="portfolio-title" style={`--dots:url("${dots}")`}>
   <img class="crest" src={crest} alt="" width="1440" height="78" />
   <PortfolioTitle />
   <div class="portfolio-body">
-    <ProjectGallery categories={categories} slots={slots} />
+    <ProjectGallery />
   </div>
 </section>
 <style>

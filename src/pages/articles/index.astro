@@ -1,7 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Magazine from "../../components/Magazine.astro";
-import { articles } from "../../data/articles.js";
+import ArticleSlider from "../../components/ArticleSlider.astro";
+import { articles,display } from "../../data/articles.js";
 const categories = [...new Set(articles.map(article => article.category))];
 const schema = {
   "@context":"https://schema.org", "@type":"CollectionPage", name:"آرشیو مقالات دیزاین", inLanguage:"fa",
@@ -14,6 +15,12 @@ const schema = {
 <Layout schema={schema} socialImage={articles.length ? {src:articles[0].cover.src,alt:articles[0].alt}:undefined} title="آرشیو مقالات | مجله دیزاین" description="مقالات استودیو دیزاین دربارهٔ برندینگ، طراحی وب و تجربهٔ کاربری را به تفکیک موضوع بخوانید.">
   <main>
     <Magazine archive>
+      <ArticleSlider/>
+      <label class="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="جست‌وجو در مقالات" placeholder="جست‌وجو در مقالات…" data-search-articles/>
+      </label>
+      <nav slot="pagination" data-pages data-limit={display.pageLimit} aria-label="صفحات مقالات"></nav>
       <div class="topics filter-motion" role="group" aria-label="موضوع مقاله" data-topics>
         <button type="button" aria-pressed="true" data-topic="">همه</button>
         {categories.map(topic => <button type="button" data-topic={topic} aria-pressed="false">{topic}</button>)}
@@ -29,11 +36,37 @@ const schema = {
     if (!topics) return;
     const buttons = [...topics.querySelectorAll("button")];
     const saved = new URL(location.href).searchParams.get("topic");
-    const filter = createCardFilter(document.querySelector("#articles .cards"));
+    const container=document.querySelector("#articles .cards");
+    const filter=createCardFilter(container);
+    const search=document.querySelector("[data-search-articles]");
+    const pages=document.querySelector("[data-pages]");
+    const limit=Number(pages.dataset.limit);
+    const normalized=value=>value.replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\s\u200c\u064b-\u065fـ]/g,"").toLowerCase();
+    const cards=[...container.children];
+    const index=new Map(cards.map(card=>[card,normalized(card.dataset.search)]));
+    function render(page=1,animate=true){
+      const topic=topics.querySelector('[aria-pressed=true]').dataset.topic;
+      const query=normalized(search.value);
+      const results=cards.filter(card=>(!topic||card.dataset.category===topic)&&index.get(card).includes(query));
+      const visible=new Set(results.slice((page-1)*limit,page*limit));
+      filter(card=>visible.has(card),animate);
+      pages.replaceChildren();
+      if(!results.length)pages.textContent="مقاله‌ای پیدا نشد. عبارت یا موضوع دیگری را امتحان کنید.";
+      if(results.length<=limit)return;
+      for(let i=1;i<=Math.ceil(results.length/limit);i++){
+        const button=document.createElement("button");
+        button.textContent=i.toLocaleString("fa-IR");
+        button.setAttribute("aria-label","صفحه "+button.textContent);
+        if(i===page)button.setAttribute("aria-current","page");
+        button.onclick=()=>{render(i);topics.scrollIntoView({block:"start"});topics.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+        pages.append(button);
+      }
+    }
+    search.addEventListener("input",()=>render(1,false));
     function select(current, animate = true) {
-      const topic = current.dataset.topic;
+
       buttons.forEach(button => button.setAttribute("aria-pressed", String(current === button)));
-      filter(card => !topic || card.dataset.category === topic, animate);
+      render(1,animate);
     }
     select(buttons.find(button => button.dataset.topic === saved) || buttons[0], false);
     topics.addEventListener("click", event => {
@@ -54,4 +87,11 @@ const schema = {
   button:hover { border-color:var(--accent); }
   button[aria-pressed=true] { color:white; background:var(--ink); border-color:var(--ink); }
   main { padding-bottom:72px; }
+  .search{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:min(520px,var(--content-width));padding:0 20px;min-height:54px;border:1px solid var(--divider);border-radius:40px;margin:auto;color:var(--ink)}
+  .search:focus-within{border-color:var(--accent)}
+  input{font:700 18px "Gramophone Clean",sans-serif;min-width:0;flex:1;background:transparent;color:inherit;border:none;outline:none}
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;text-align:center}
+  nav:not(:empty){margin:32px auto;width:var(--content-width);font-size:19px}
+  nav :global(button){background:white;border:1px solid var(--divider);width:44px;height:44px;border-radius:50%;font:inherit;cursor:pointer}
+  nav :global([aria-current]){color:white;background:var(--ink)}
 </style>

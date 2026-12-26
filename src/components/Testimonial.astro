@@ -4,14 +4,14 @@ const { entry, active } = Astro.props;
 <figure inert={!active} aria-hidden={!active}>
   <blockquote>{entry.quote}</blockquote>
   <figcaption>
-    {entry.portrait
-      ? <img src={entry.portrait} alt="" width="48" height="48" loading="lazy" />
-      : <span class="placeholder" aria-hidden="true">« »</span>}
+    <img hidden={!entry.portrait} src={entry.portrait||undefined} alt="" width="48" height="48" loading="lazy" />
+    <span hidden={!!entry.portrait} class="placeholder" aria-hidden="true">« »</span>
     <strong>{entry.name}</strong>
     <span class="role">{entry.role}</span>
   </figcaption>
 </figure>
 <style>
+  [hidden] {display:none}
   figure {
     grid-area: 1 / 1;
     display: grid;

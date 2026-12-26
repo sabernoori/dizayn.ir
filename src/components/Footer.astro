@@ -95,4 +95,11 @@ const links = navigation.filter(([label]) => label !== "درباره ما");
     address { padding: 16px 0 0; border-top: 1px solid #ebebeb; justify-items: center; min-height: auto; }
     .footer-socials { margin-top: 10px; }
   }
+  nav a:is(:hover,:focus-visible),address a:is(:hover,:focus-visible){color:#ad420e}
+  @media(prefers-reduced-motion:no-preference){
+    nav a,address a,nav img,address img{transition:transform .45s cubic-bezier(.22,.74,.22,1),color .3s,opacity .3s}
+    nav a:is(:hover,:focus-visible){transform:translateX(-4px)}
+    nav a:is(:hover,:focus-visible) img{transform:rotate(90deg) scale(1.13)}
+    address a:is(:hover,:focus-visible) img{transform:translateY(-2px) rotate(-8deg)}
+  }
 </style>

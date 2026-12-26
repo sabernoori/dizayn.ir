@@ -1,0 +1,47 @@
+.writer{min-height:100dvh;background:var(--side);color:var(--fg);--top:64px}
+.writer header{position:sticky;top:0;background:var(--bg);z-index:5;gap:8px}
+.writer small{margin-left:auto;color:var(--muted)}
+.writer header button:last-child{margin:0}
+.writer header a{font-weight:700}
+.writer button:disabled{opacity:.5}
+.writer [role=alert]{position:sticky;top:var(--top);z-index:4;padding:12px;background:var(--bg);text-align:center;margin:0}
+.desk{max-width:1520px;margin:auto;padding:26px 3%;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.desk.focus{grid-template-columns:1fr;max-width:1040px}
+.writer article,.writer fieldset{background:var(--bg);border:1px solid var(--line);border-radius:14px;min-width:0;margin:0}
+.writer fieldset{display:grid;gap:16px;padding:20px;position:sticky;top:82px;max-height:calc(100dvh - 100px);overflow:auto}
+.writer fieldset h2{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:16px}
+.writer fieldset label{display:grid;gap:6px;font-size:13px;font-weight:600;grid-template-columns:minmax(0,1fr)}
+.writer input,.writer textarea{min-width:0;font-weight:400}
+.writer .coverPicker,.toolbar label{position:relative;cursor:pointer}
+.coverPicker svg,.coverPicker b{justify-self:center;color:var(--muted)}
+.coverPicker svg{margin-top:12px}
+.coverPicker b{padding:8px;background:var(--hover);width:100%;text-align:center;border-radius:6px}
+.coverPicker input,.toolbar label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.coverPicker img,.writer article>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.writer .headline,.writer article>h1{font-size:clamp(23px,2.4vw,36px);font-weight:750;width:100%;padding:32px 5%;border:none;outline:none;resize:vertical;field-sizing:content;line-height:1.55}
+.toolbar,.toolbar form,.toolbar>div{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.toolbar{position:sticky;top:var(--top);z-index:2;background:var(--bg);padding:10px 2%;border-block:1px solid var(--line)}
+.toolbar form,.toolbar>div{width:100%;padding-top:8px}
+.toolbar button,.toolbar label{padding:8px;display:flex}
+.toolbar svg{width:17px;height:17px}
+.toolbar select{background:var(--bg);color:inherit;border:1px solid var(--line);padding:5px;border-radius:6px;font:inherit}
+.toolbar [aria-pressed=true]{color:var(--accent);background:var(--hover)}
+.writer .ProseMirror,.writer article>p{padding:28px 5%;font-size:18px;line-height:2.1;overflow-wrap:anywhere;outline:none}
+.writer .ProseMirror{min-height:55vh}
+.writer .ProseMirror p:first-child:only-child:has(br:only-child)::before{content:"متن مقاله را اینجا بنویسید…";color:var(--muted);pointer-events:none;float:right}
+.writer .ProseMirror blockquote{margin:1em 0;border-right:3px solid var(--accent);padding-right:18px}
+.writer .ProseMirror a{display:inline;padding:0}
+.writer .ProseMirror pre{direction:ltr;background:var(--hover);padding:15px;overflow:auto}
+.writer footer{border-radius:0 0 14px 14px}
+.writer .danger{color:#d84632}
+@media(max-width:900px){
+ .desk{grid-template-columns:1fr;padding:12px}
+ .writer fieldset{position:static;max-height:none}
+ .writer header{padding:0 6px;gap:2px;justify-content:space-between}
+ .writer header button,.writer header a{padding:7px;font-size:12px}
+ .writer header small,.writer header button:not(:last-child) svg{display:none}
+ .toolbar{flex-wrap:nowrap;overflow-x:auto;position:sticky}
+ .toolbar:has(form,.extra){flex-wrap:wrap}
+ .writer .ProseMirror{font-size:16px}
+}
+.writer fieldset {scroll-margin-top:120px}

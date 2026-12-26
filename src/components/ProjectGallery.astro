@@ -1,22 +1,36 @@
 ---
 import ProjectPreview from "./ProjectPreview.astro";
+import { projects, display } from "../data/projects";
 const colors = ["#c98968", "#8ba59b", "#9aaec4", "#d9b677", "#afa0b3", "#a9b48c"];
-const { categories, slots } = Astro.props;
+import {coverKeys, tabs, tabKeys, inTab} from "../data/projectCovers";
+const { archive=false } = Astro.props;
+const limit=Number(archive?display?.pageLimit||12:display?.homeLimit||6);
+const lists=tabs.map((_,i)=>{
+  const eligible=new Set(projects.filter(p=>inTab(p,i)).map(p=>p.id));
+  if(archive) return [...eligible];
+  return (display?.featured[tabKeys[i]]??[...eligible]).filter(id=>eligible.has(id)).slice(0,limit);
+});
+const visible=lists[0].slice(0,limit);
+const byId=new Map(projects.map(p=>[p.id,p]));
+const cards=[...new Set(lists.flat())].map(id=>byId.get(id));
 ---
-<div data-project-gallery>
+<div data-project-gallery data-lists={JSON.stringify(lists)} data-limit={limit} class:list={{archive}}>
   <div class="filters filter-motion" role="group" aria-label="دسته‌بندی نمونه کارها">
-    {categories.map((name, index) => (
+    {tabs.map((name, index) => (
       <button data-category={index} aria-pressed={index === 0}>{name}</button>
     ))}
   </div>
   <div class="projects" tabindex="0" role="region" aria-label="نمونه کارها">
-    {slots.map((category, index) => (
-      <div class="project-card" data-group={category} style={{backgroundColor: colors[index % colors.length]}}>
-        {import.meta.env.DEV && index < 3 && <ProjectPreview color={colors[index]} />}
+    {cards.map((project, index) => (
+      <div class="project-card" hidden={!visible.includes(project.id)} data-id={project.id}
+        data-covers={JSON.stringify([project.cover,...coverKeys.map(key=>project.covers?.[key]||project.cover||null)])} style={{backgroundColor: colors[index % colors.length]}}>
+        <ProjectPreview project={project} color={colors[index % colors.length]} />
       </div>
     ))}
   </div>
-  <button class="all-projects">همه پروژه ها</button>
+  <p class="empty" role="status" hidden={visible.length>0}>در این دسته هنوز پروژه‌ای منتشر نشده است.</p>
+  {archive&&<nav aria-label="صفحات نمونه‌کارها" class="pages"></nav>}
+  {!archive&&<a class="all-projects" href="/projects">همه پروژه‌ها <span aria-hidden="true">←</span></a>}
 </div>
 <script>
   import { createCardFilter } from "../scripts/cardFilter.js";
@@ -29,20 +43,57 @@ const { categories, slots } = Astro.props;
     const filters = portfolio.querySelectorAll("[data-category]");
     const projects = portfolio.querySelector(".projects");
     const filter = createCardFilter(projects);
-    function filterProjects(category = "0") {
-      filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-      filter(card => category === "0" || card.dataset.group === category);
+    const nodes=new Map([...projects.children].map(card=>[card.dataset.id,card]));
+    const lists=JSON.parse(portfolio.dataset.lists);
+    const limit=Number(portfolio.dataset.limit);
+    const nav=portfolio.querySelector(".pages");
+    function pagination(category,page){
+      if(!nav)return;
+      nav.replaceChildren();
+      const total=Math.ceil(lists[category].length/limit);
+      if(total<=1)return;
+      for(let n=1;n<=total;n++){
+        const button=document.createElement("button");
+        button.textContent=n.toLocaleString("fa-IR");
+        button.setAttribute("aria-label","صفحه "+button.textContent);
+        if(n===page)button.setAttribute("aria-current","page");
+        button.onclick=()=>{
+          show(category,n);
+          filters[category].focus({preventScroll:true});
+          portfolio.scrollIntoView({block:"start"});
+        };
+        nav.append(button);
+      }
     }
-    filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.category)));
-    portfolio.querySelector(".all-projects").addEventListener("click", () => {
-      filterProjects();
-      projects.focus({ preventScroll: true });
-      projects.scrollIntoView({ block: "nearest" });
-    });
+    function show(category,page){
+      filters.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===category)));
+      const ids=lists[category].slice((page-1)*limit,page*limit);
+      portfolio.querySelector(".empty").hidden=ids.length>0;
+      pagination(category,page);
+      const visible=new Set(ids);
+      let sorted=false;
+      filter(card=>{
+        if(!visible.has(card.dataset.id))return false;
+        if(!sorted){
+          projects.append(...ids.map(id=>nodes.get(id)));
+          sorted=true;
+        }
+        const src=JSON.parse(card.dataset.covers)[category];
+        const image=card.querySelector("[data-preview-card] img");
+        if(image&&src&&image.getAttribute("src")!==src)image.src=src;
+        return true;
+      });
+    }
+    filters.forEach((button,i)=>button.addEventListener("click",()=>show(i,1)));
+    const preset=nav?new URLSearchParams(location.search).get("type"):null;
+    const index=["all","full","branding","web","app"].indexOf(preset);
+    if(index>0)show(index,1);
+    else pagination(0,1);
+
   }
 </script>
 <style>
-  button {
+  button,.all-projects {
     cursor: pointer;
     border: 0;
     padding: 0;
@@ -50,7 +101,7 @@ const { categories, slots } = Astro.props;
     font: 700 20px/1.4 "Gramophone Clean", sans-serif;
   }
   .filters {
-    width: min(409px, 100% - 40px);
+    width: min(490px, 100% - 40px);
     display: flex;
     justify-content: space-evenly;
     background: #202326;
@@ -72,9 +123,9 @@ const { categories, slots } = Astro.props;
   @media (min-width: 768px) and (max-width: 1039px) {
     .projects { grid-template-columns: repeat(auto-fit, calc((100% - var(--project-gap)) / 2)); }
   }
-  .all-projects { background: var(--accent); width: 145px; height: 48px; border-radius: 30px; }
+  .all-projects { display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background: var(--accent); width: 164px; height: 48px; border-radius: 30px; }
   @media (max-width: 767px) {
-    .filters button { font-size: clamp(14px, 4.58vw, 18px); }
+    .filters button { font-size:clamp(13px,4vw,18px);white-space:nowrap;padding-inline:3px; }
     .projects {
       width: auto;
       display: flex;
@@ -88,4 +139,15 @@ const { categories, slots } = Astro.props;
     }
     .project-card { flex: 0 0 min(262px, 100%); scroll-snap-align: start; }
   }
+  .filters {color:white}
+  .archive .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),350px));width:100%;max-width:1100px;margin:38px auto 0;gap:20px;padding:0;justify-content:center;overflow:visible}
+  .archive .filters{width:min(490px,100%);margin-top:32px}
+  .empty{margin:24px auto}
+  .pages{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:32px}
+  .pages :global(button){border:1px solid var(--divider);border-radius:50%;width:44px;height:44px;background:white;color:#231f20;font:inherit;cursor:pointer}
+  .pages :global(button[aria-current]){background:#202326;color:white}
+  .filters button{white-space:nowrap}
+  .all-projects:is(:hover,:focus-visible){background:white;color:var(--ink)}
+  .all-projects:is(:hover,:focus-visible) span{transform:translateX(-4px);color:var(--accent)}
+  @media(prefers-reduced-motion:no-preference){.all-projects,.all-projects span{transition:background-color .35s,color .35s,transform .4s}}
 </style>

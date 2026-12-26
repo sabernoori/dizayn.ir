@@ -74,7 +74,10 @@
             "تیم خلاق و حرفه‌ای، با خدمات یکپارچه در حوزهٔ برندینگ و طراحی و توسعه وب‌سایت و اپلیکیشن، به ما کمک کرد حضوری متمایزتر و اثرگذارتر در نگاه مشتریان داشته باشیم. همکاری با آن‌ها تجربه‌ای رضایت‌بخش و ارزشمند بود."
         ],
         "image": "/images/hasan-ahmadi.png",
-        "order": 1
+        "order": 1,
+        "projectSlugs": [
+            "ident"
+        ]
     },
     {
         "group": 4,
@@ -204,5 +207,362 @@
         "emails": [
             "footer"
         ]
+    },
+    {
+        "id": "tag-branding",
+        "group": 7,
+        "slug": "branding",
+        "values": [
+            "برندینگ",
+            "از طراحی لوگو و انتخاب رنگ تا تدوین راهنمای استفاده از هویت بصری برند."
+        ],
+        "projectSlugs": [
+            "ident",
+            "sarv"
+        ]
+    },
+    {
+        "id": "tag-ui",
+        "group": 7,
+        "slug": "ui",
+        "values": [
+            "رابط کاربری",
+            "طراحی صفحات، حالت‌های تعاملی و اجزای مشترک سایت و اپلیکیشن برای موبایل و دسکتاپ."
+        ],
+        "projectSlugs": [
+            "ident",
+            "ghab",
+            "hamrah"
+        ]
+    },
+    {
+        "id": "tag-ux",
+        "group": 7,
+        "slug": "ux",
+        "values": [
+            "تجربه کاربری",
+            "بررسی مسیر کاربر، طراحی وایرفریم و آزمودن نمونهٔ اولیه با کاربران."
+        ],
+        "projectSlugs": [
+            "ident",
+            "hamrah"
+        ]
+    },
+    {
+        "id": "tag-art",
+        "group": 7,
+        "slug": "art",
+        "values": [
+            "کارگردانی هنری",
+            "تعیین سبک عکاسی، تصویرسازی و ترکیب‌بندی برای معرفی محصولات و کمپین‌ها."
+        ],
+        "projectSlugs": [
+            "ident",
+            "sarv"
+        ]
+    },
+    {
+        "id": "tag-web",
+        "group": 7,
+        "slug": "web",
+        "values": [
+            "برنامه نویسی وبسایت",
+            "پیاده‌سازی صفحات، مدیریت محتوا و اتصال فروشگاه به خدمات پرداخت و ارسال."
+        ],
+        "projectSlugs": [
+            "ident",
+            "ghab"
+        ]
+    },
+    {
+        "id": "tag-speed",
+        "group": 7,
+        "slug": "speed",
+        "values": [
+            "بهینه سازی وبسایت",
+            "بررسی سرعت بارگذاری، بهینه‌سازی تصاویر و کاهش زمان پاسخ‌گویی صفحات."
+        ],
+        "projectSlugs": [
+            "ident"
+        ]
+    },
+    {
+        "id": "industry-medical",
+        "group": 8,
+        "slug": "medical",
+        "values": [
+            "پزشکی",
+            ""
+        ],
+        "projectSlugs": [
+            "ident"
+        ]
+    },
+    {
+        "id": "industry-ecommerce",
+        "group": 8,
+        "slug": "ecommerce",
+        "values": [
+            "تجارت الکترونیک",
+            ""
+        ],
+        "projectSlugs": [
+            "ident"
+        ]
+    },
+    {
+        "id": "industry-healthcare",
+        "group": 8,
+        "slug": "healthcare",
+        "values": [
+            "سلامت و درمان",
+            ""
+        ],
+        "projectSlugs": [
+            "ident"
+        ]
+    },
+    {
+        "id": "ident",
+        "group": 2,
+        "slug": "ident",
+        "order": 1,
+        "values": [
+            "فروشگاه آنلاین ایدنت",
+            "فول سرویس",
+            "برای فروشگاه آنلاین ایدنت، از طراحی هویت بصری تا پیاده‌سازی مسیر خرید همراه تیم فروشگاه بودیم. هدف این بود که مشتری بتواند تفاوت میان محصولات را ببیند و با اطمینان انتخاب کند."
+        ],
+        "client": "آقای خوشبین",
+        "year": "۱۴۰۵",
+        "location": "تهران، ایران",
+        "liveUrl": null,
+        "challenge": "محصولات مشابه با مشخصات متفاوت، انتخاب را سخت می‌کردند. در موبایل، مشتری برای مقایسهٔ دو محصول مجبور بود چند بار بین صفحه‌ها جابه‌جا شود.",
+        "solution": "مشخصات مهم هر محصول را به ترتیب یکسان روی کارت‌ها چیدیم. فیلترهای مرتبط با هر دسته و نمایش خلاصهٔ سفارش، مسیر انتخاب تا پرداخت را کوتاه‌تر کردند.",
+        "calendar": "jalali",
+        "relatedMode": "auto",
+        "showReviews": true,
+        "gallery": [
+            {
+                "height": 765,
+                "items": [
+                    {
+                        "type": "video",
+                        "span": 1
+                    }
+                ],
+                "layout": "single"
+            },
+            {
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "span": 1
+                    }
+                ],
+                "layout": "pair"
+            },
+            {
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "span": 1
+                    }
+                ],
+                "layout": "single"
+            },
+            {
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "span": 2
+                    }
+                ],
+                "layout": "wideLeft"
+            },
+            {
+                "height": 765,
+                "items": [
+                    {
+                        "type": "video",
+                        "span": 1
+                    }
+                ],
+                "layout": "single"
+            },
+            {
+                "height": 460,
+                "items": [
+                    {
+                        "type": "image",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "span": 1
+                    }
+                ],
+                "layout": "triple"
+            },
+            {
+                "height": 3960,
+                "items": [
+                    {
+                        "type": "image",
+                        "span": 1
+                    }
+                ],
+                "layout": "single"
+            }
+        ],
+        "covers": {
+            "full": "/images/ident-demo-full.webp",
+            "branding": "/images/ident-demo-branding.webp",
+            "web": "/images/ident-demo-web.webp",
+            "app": "/images/ident-demo-app.webp"
+        },
+        "image": "/images/ident-demo-full.webp"
+    },
+    {
+        "id": "sarv",
+        "group": 2,
+        "slug": "sarv",
+        "order": 2,
+        "values": [
+            "چای سرو",
+            "برندینگ",
+            "طراحی هویت بصری و بسته‌بندی مجموعهٔ چای سرو."
+        ],
+        "client": "چای سرو",
+        "year": "۱۴۰۵",
+        "location": "تهران، ایران",
+        "calendar": "jalali",
+        "relatedMode": "auto",
+        "showReviews": true,
+        "gallery": []
+    },
+    {
+        "id": "ghab",
+        "group": 2,
+        "slug": "ghab",
+        "order": 3,
+        "values": [
+            "استودیو قاب",
+            "وبسایت",
+            "طراحی وب‌سایت استودیو قاب برای مرور مجموعه‌های عکاسی."
+        ],
+        "client": "استودیو قاب",
+        "year": "۱۴۰۵",
+        "location": "تهران، ایران",
+        "calendar": "jalali",
+        "relatedMode": "auto",
+        "showReviews": true,
+        "gallery": []
+    },
+    {
+        "id": "hamrah",
+        "group": 2,
+        "slug": "hamrah",
+        "order": 4,
+        "values": [
+            "اپلیکیشن همراه",
+            "اپلیکیشن",
+            "طراحی تجربهٔ کاربری و رابط اپلیکیشن همراه."
+        ],
+        "client": "همراه",
+        "year": "۱۴۰۵",
+        "location": "تهران، ایران",
+        "calendar": "jalali",
+        "relatedMode": "auto",
+        "showReviews": true,
+        "gallery": []
+    },
+    {
+        "id": "project-display",
+        "group": 10,
+        "values": [
+            "نمایش پروژه‌ها"
+        ],
+        "homeLimit": 6,
+        "pageLimit": 12,
+        "featured": {
+            "all": [
+                "ident",
+                "sarv",
+                "ghab",
+                "hamrah"
+            ],
+            "full": [
+                "ident"
+            ],
+            "branding": [
+                "ident",
+                "sarv"
+            ],
+            "web": [
+                "ident",
+                "ghab"
+            ],
+            "app": [
+                "ident",
+                "hamrah"
+            ]
+        },
+        "sequence": [
+            "ident",
+            "sarv",
+            "ghab",
+            "hamrah"
+        ],
+        "order": 0,
+        "places": [],
+        "emails": []
+    },
+    {
+        "id": "article-display",
+        "group": 11,
+        "values": [
+            "نمایش مقاله‌ها"
+        ],
+        "homeLimit": 3,
+        "pageLimit": 12,
+        "sequence": [
+            "article-0",
+            "article-1",
+            "article-2"
+        ],
+        "featured": [
+            "article-0",
+            "article-1",
+            "article-2"
+        ],
+        "slides": [
+            {
+                "article": "article-0"
+            },
+            {
+                "article": "article-1"
+            },
+            {
+                "article": "article-2"
+            }
+        ],
+        "order": 0,
+        "places": [],
+        "emails": []
     }
 ]

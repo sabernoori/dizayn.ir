@@ -1,0 +1,116 @@
+[
+  {
+    "id": "tag-branding",
+    "group": 7,
+    "slug": "branding",
+    "values": [
+      "برندینگ",
+      "از طراحی لوگو و انتخاب رنگ تا تدوین راهنمای استفاده از هویت بصری برند."
+    ],
+    "projectSlugs": [
+      "ident",
+      "sarv"
+    ]
+  },
+  {
+    "id": "tag-ui",
+    "group": 7,
+    "slug": "ui",
+    "values": [
+      "رابط کاربری",
+      "طراحی صفحات، حالت‌های تعاملی و اجزای مشترک سایت و اپلیکیشن برای موبایل و دسکتاپ."
+    ],
+    "projectSlugs": [
+      "ident",
+      "ghab",
+      "hamrah"
+    ]
+  },
+  {
+    "id": "tag-ux",
+    "group": 7,
+    "slug": "ux",
+    "values": [
+      "تجربه کاربری",
+      "بررسی مسیر کاربر، طراحی وایرفریم و آزمودن نمونهٔ اولیه با کاربران."
+    ],
+    "projectSlugs": [
+      "ident",
+      "hamrah"
+    ]
+  },
+  {
+    "id": "tag-art",
+    "group": 7,
+    "slug": "art",
+    "values": [
+      "کارگردانی هنری",
+      "تعیین سبک عکاسی، تصویرسازی و ترکیب‌بندی برای معرفی محصولات و کمپین‌ها."
+    ],
+    "projectSlugs": [
+      "ident",
+      "sarv"
+    ]
+  },
+  {
+    "id": "tag-web",
+    "group": 7,
+    "slug": "web",
+    "values": [
+      "برنامه نویسی وبسایت",
+      "پیاده‌سازی صفحات، مدیریت محتوا و اتصال فروشگاه به خدمات پرداخت و ارسال."
+    ],
+    "projectSlugs": [
+      "ident",
+      "ghab"
+    ]
+  },
+  {
+    "id": "tag-speed",
+    "group": 7,
+    "slug": "speed",
+    "values": [
+      "بهینه سازی وبسایت",
+      "بررسی سرعت بارگذاری، بهینه‌سازی تصاویر و کاهش زمان پاسخ‌گویی صفحات."
+    ],
+    "projectSlugs": [
+      "ident"
+    ]
+  },
+  {
+    "id": "industry-medical",
+    "group": 8,
+    "slug": "medical",
+    "values": [
+      "پزشکی",
+      ""
+    ],
+    "projectSlugs": [
+      "ident"
+    ]
+  },
+  {
+    "id": "industry-ecommerce",
+    "group": 8,
+    "slug": "ecommerce",
+    "values": [
+      "تجارت الکترونیک",
+      ""
+    ],
+    "projectSlugs": [
+      "ident"
+    ]
+  },
+  {
+    "id": "industry-healthcare",
+    "group": 8,
+    "slug": "healthcare",
+    "values": [
+      "سلامت و درمان",
+      ""
+    ],
+    "projectSlugs": [
+      "ident"
+    ]
+  }
+]

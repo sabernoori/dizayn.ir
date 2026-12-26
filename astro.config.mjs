@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  vite: { server: { fs: { deny: ["**/.env*", "**/.git/**", "**/*.{crt,pem}", "**/backend/**", "**/studio/**", "**/.astro/runtime/**"] } } },
+  vite: { server: { proxy: { "/api/testimonials": "http://127.0.0.1:8091" }, fs: { deny: ["**/.env*", "**/.git/**", "**/*.{crt,pem}", "**/backend/**", "**/studio/**", "**/.astro/runtime/**"] } } },
   site: "https://dizayn.ir",
   trailingSlash: "never",
   compressHTML: true,
@@ -11,6 +11,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: url => !new URL(url).pathname.startsWith("/selection/"),
       changefreq: "weekly",
       priority: 1,
     }),

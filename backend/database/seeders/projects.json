@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ident",
+    "group": 2,
+    "slug": "ident",
+    "order": 1,
+    "values": [
+      "فروشگاه آنلاین ایدنت",
+      "فول سرویس",
+      "برای فروشگاه آنلاین ایدنت، از طراحی هویت بصری تا پیاده‌سازی مسیر خرید همراه تیم فروشگاه بودیم. هدف این بود که مشتری بتواند تفاوت میان محصولات را ببیند و با اطمینان انتخاب کند."
+    ],
+    "client": "آقای خوشبین",
+    "year": "۱۴۰۵",
+    "location": "تهران، ایران",
+    "liveUrl": null,
+    "challenge": "محصولات مشابه با مشخصات متفاوت، انتخاب را سخت می‌کردند. در موبایل، مشتری برای مقایسهٔ دو محصول مجبور بود چند بار بین صفحه‌ها جابه‌جا شود.",
+    "solution": "مشخصات مهم هر محصول را به ترتیب یکسان روی کارت‌ها چیدیم. فیلترهای مرتبط با هر دسته و نمایش خلاصهٔ سفارش، مسیر انتخاب تا پرداخت را کوتاه‌تر کردند.",
+    "calendar": "jalali",
+    "relatedMode": "auto",
+    "showReviews": true,
+    "gallery": [
+      {
+        "height": 765,
+        "items": [
+          {
+            "type": "video",
+            "span": 1
+          }
+        ],
+        "layout": "single"
+      },
+      {
+        "height": 712,
+        "items": [
+          {
+            "type": "image",
+            "span": 1
+          },
+          {
+            "type": "image",
+            "span": 1
+          }
+        ],
+        "layout": "pair"
+      },
+      {
+        "height": 906,
+        "items": [
+          {
+            "type": "image",
+            "span": 1
+          }
+        ],
+        "layout": "single"
+      },
+      {
+        "height": 678,
+        "items": [
+          {
+            "type": "image",
+            "span": 1
+          },
+          {
+            "type": "image",
+            "span": 2
+          }
+        ],
+        "layout": "wideLeft"
+      },
+      {
+        "height": 765,
+        "items": [
+          {
+            "type": "video",
+            "span": 1
+          }
+        ],
+        "layout": "single"
+      },
+      {
+        "height": 460,
+        "items": [
+          {
+            "type": "image",
+            "span": 1
+          },
+          {
+            "type": "image",
+            "span": 1
+          },
+          {
+            "type": "image",
+            "span": 1
+          }
+        ],
+        "layout": "triple"
+      },
+      {
+        "height": 3960,
+        "items": [
+          {
+            "type": "image",
+            "span": 1
+          }
+        ],
+        "layout": "single"
+      }
+    ]
+  },
+  {
+    "id": "sarv",
+    "group": 2,
+    "slug": "sarv",
+    "order": 2,
+    "values": [
+      "چای سرو",
+      "برندینگ",
+      "طراحی هویت بصری و بسته‌بندی مجموعهٔ چای سرو."
+    ],
+    "client": "چای سرو",
+    "year": "۱۴۰۵",
+    "location": "تهران، ایران",
+    "calendar": "jalali",
+    "relatedMode": "auto",
+    "showReviews": true,
+    "gallery": []
+  },
+  {
+    "id": "ghab",
+    "group": 2,
+    "slug": "ghab",
+    "order": 3,
+    "values": [
+      "استودیو قاب",
+      "وبسایت",
+      "طراحی وب‌سایت استودیو قاب برای مرور مجموعه‌های عکاسی."
+    ],
+    "client": "استودیو قاب",
+    "year": "۱۴۰۵",
+    "location": "تهران، ایران",
+    "calendar": "jalali",
+    "relatedMode": "auto",
+    "showReviews": true,
+    "gallery": []
+  },
+  {
+    "id": "hamrah",
+    "group": 2,
+    "slug": "hamrah",
+    "order": 4,
+    "values": [
+      "اپلیکیشن همراه",
+      "اپلیکیشن",
+      "طراحی تجربهٔ کاربری و رابط اپلیکیشن همراه."
+    ],
+    "client": "همراه",
+    "year": "۱۴۰۵",
+    "location": "تهران، ایران",
+    "calendar": "jalali",
+    "relatedMode": "auto",
+    "showReviews": true,
+    "gallery": []
+  }
+]

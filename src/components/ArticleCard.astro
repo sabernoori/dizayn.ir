@@ -4,7 +4,7 @@ import ArticleCover from "./ArticleCover.astro";
 const { article, priority = false, archive = false } = Astro.props;
 const Heading = archive ? "h2" : "h3";
 ---
-<article data-category={article.category}>
+<article data-search={article.title+" "+article.category+" "+article.intro} data-category={article.category}>
   <a href={`/articles/${article.slug}`}>
     <ArticleCover cover={article.cover} priority={priority} />
     <div class="copy">
