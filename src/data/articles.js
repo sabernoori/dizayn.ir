@@ -10,7 +10,7 @@ const clean = html=>sanitize(html,{
   allowedAttributes:{a:["href","title"],img:["src","alt"],"*":["style","colspan","rowspan","dir"]},
   allowedStyles:{"*":{"text-align":[/^(right|left|center|justify)$/],color:[/^#[a-f0-9]{6}$/i,/^rgb\([\d, ]+\)$/]}},
   allowedSchemes:["http","https","mailto"],
-  exclusiveFilter:frame=>frame.tag==="img"&&!/^\/images\/[\w-]+\.(webp|jpg|png)$/.test(frame.attribs.src)
+  exclusiveFilter:frame=>frame.tag==="img"&&!/^\/images\/[\w-]+\.(avif|webp|jpg|png)$/.test(frame.attribs.src)
 });
 const rows=site.filter(r=>r.group===1);
 export const display=articleDisplay(rows,site.find(r=>r.group===11));

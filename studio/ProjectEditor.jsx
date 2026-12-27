@@ -91,7 +91,8 @@ function Workspace({items,record,dark}){
           </div>
           {toggle("international","پروژه بین‌المللی")}
           <label>نشانی نسخه زنده (اختیاری)<input dir="ltr" placeholder="https://" {...bind("liveUrl")}/></label>
-          {[["description","توضیحات پروژه"],[2,"داستان پروژه"],["challenge","چالش"],["solution","راهکار پیشنهادی"]].map(([key,title])=><label key={key}>{title}<textarea rows="4" {...bind(key)}/></label>)}
+          <label>متن زیر عنوان کارت پروژه<input placeholder="مثلاً فول سرویس برندینگ و طراحی سایت" {...bind("description")}/></label>
+          {[[2,"داستان پروژه"],["challenge","چالش"],["solution","راهکار پیشنهادی"]].map(([key,title])=><label key={key}>{title}<textarea rows="4" {...bind(key)}/></label>)}
         </div>
         <div className="box">
           <h2>تصویر ابتدای صفحهٔ پروژه</h2>

@@ -191,8 +191,8 @@
         "order": 5
     },
     {
-        "group": 6,
         "id": "contact",
+        "group": 6,
         "values": [
             "989120295053",
             "hello@dizayn.ir"
@@ -205,8 +205,10 @@
             "article"
         ],
         "emails": [
-            "footer"
-        ]
+            "footer",
+            "contact"
+        ],
+        "order": 0
     },
     {
         "id": "tag-branding",
@@ -325,34 +327,49 @@
     {
         "id": "ident",
         "group": 2,
-        "slug": "ident",
-        "order": 1,
         "values": [
             "فروشگاه آنلاین ایدنت",
             "فول سرویس",
             "برای فروشگاه آنلاین ایدنت، از طراحی هویت بصری تا پیاده‌سازی مسیر خرید همراه تیم فروشگاه بودیم. هدف این بود که مشتری بتواند تفاوت میان محصولات را ببیند و با اطمینان انتخاب کند."
         ],
+        "slug": "edent",
+        "image": "/images/ident-demo-full.webp",
+        "order": 1,
+        "places": [],
+        "emails": [],
+        "covers": {
+            "full": "/images/ident-demo-full.webp",
+            "branding": "/images/04ab1902-3935-49ea-a71b-538abc1d3a54.avif",
+            "web": "/images/ident-demo-web.webp",
+            "app": "/images/ident-demo-app.webp"
+        },
         "client": "آقای خوشبین",
-        "year": "۱۴۰۵",
         "location": "تهران، ایران",
-        "liveUrl": null,
+        "calendar": "jalali",
+        "year": "1405",
+        "description": "فول سرویس برندینگ و طراحی سایت",
         "challenge": "محصولات مشابه با مشخصات متفاوت، انتخاب را سخت می‌کردند. در موبایل، مشتری برای مقایسهٔ دو محصول مجبور بود چند بار بین صفحه‌ها جابه‌جا شود.",
         "solution": "مشخصات مهم هر محصول را به ترتیب یکسان روی کارت‌ها چیدیم. فیلترهای مرتبط با هر دسته و نمایش خلاصهٔ سفارش، مسیر انتخاب تا پرداخت را کوتاه‌تر کردند.",
-        "calendar": "jalali",
-        "relatedMode": "auto",
+        "liveUrl": "https://edent.ir",
         "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس"
+        ],
         "gallery": [
             {
+                "layout": "single",
                 "height": 765,
                 "items": [
                     {
                         "type": "video",
                         "span": 1
                     }
-                ],
-                "layout": "single"
+                ]
             },
             {
+                "layout": "pair",
                 "height": 712,
                 "items": [
                     {
@@ -363,20 +380,20 @@
                         "type": "image",
                         "span": 1
                     }
-                ],
-                "layout": "pair"
+                ]
             },
             {
+                "layout": "single",
                 "height": 906,
                 "items": [
                     {
                         "type": "image",
                         "span": 1
                     }
-                ],
-                "layout": "single"
+                ]
             },
             {
+                "layout": "wideLeft",
                 "height": 678,
                 "items": [
                     {
@@ -387,20 +404,20 @@
                         "type": "image",
                         "span": 2
                     }
-                ],
-                "layout": "wideLeft"
+                ]
             },
             {
+                "layout": "single",
                 "height": 765,
                 "items": [
                     {
                         "type": "video",
                         "span": 1
                     }
-                ],
-                "layout": "single"
+                ]
             },
             {
+                "layout": "triple",
                 "height": 460,
                 "items": [
                     {
@@ -415,27 +432,19 @@
                         "type": "image",
                         "span": 1
                     }
-                ],
-                "layout": "triple"
+                ]
             },
             {
+                "layout": "single",
                 "height": 3960,
                 "items": [
                     {
                         "type": "image",
                         "span": 1
                     }
-                ],
-                "layout": "single"
+                ]
             }
-        ],
-        "covers": {
-            "full": "/images/ident-demo-full.webp",
-            "branding": "/images/ident-demo-branding.webp",
-            "web": "/images/ident-demo-web.webp",
-            "app": "/images/ident-demo-app.webp"
-        },
-        "image": "/images/ident-demo-full.webp"
+        ]
     },
     {
         "id": "sarv",
@@ -497,40 +506,48 @@
         "values": [
             "نمایش پروژه‌ها"
         ],
+        "order": 0,
+        "places": [],
+        "emails": [],
         "homeLimit": 6,
         "pageLimit": 12,
         "featured": {
             "all": [
+                "0284509a-1aff-4328-bd2c-52393152f884",
                 "ident",
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a",
                 "sarv",
                 "ghab",
                 "hamrah"
             ],
             "full": [
-                "ident"
+                "ident",
+                "0284509a-1aff-4328-bd2c-52393152f884",
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
             ],
             "branding": [
                 "ident",
-                "sarv"
+                "0284509a-1aff-4328-bd2c-52393152f884",
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
             ],
             "web": [
-                "ident",
-                "ghab"
+                "0284509a-1aff-4328-bd2c-52393152f884",
+                "ident"
             ],
             "app": [
+                "0284509a-1aff-4328-bd2c-52393152f884",
                 "ident",
-                "hamrah"
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
             ]
         },
         "sequence": [
+            "0284509a-1aff-4328-bd2c-52393152f884",
             "ident",
+            "048754bc-3bf7-4e40-bb0c-8309d699d27a",
             "sarv",
             "ghab",
             "hamrah"
-        ],
-        "order": 0,
-        "places": [],
-        "emails": []
+        ]
     },
     {
         "id": "article-display",
@@ -564,5 +581,219 @@
         "order": 0,
         "places": [],
         "emails": []
+    },
+    {
+        "id": "0284509a-1aff-4328-bd2c-52393152f884",
+        "group": 2,
+        "values": [
+            "بلولیزر استرالیا",
+            "فول سرویس",
+            "بلولیزرد یک شرکت فناوری لیزر در استرالیا است که دستگاه‌های برش و حکاکی لیزری، قطعات لیزر و موارد مشابه به فروش می‌رساند. این شرکت خدمات نگهداری و تعمیر را در سراسر استرالیا ارائه می‌دهد. مهم‌ترین صفحه این وب‌سایت، صفحه Fix My Laser است. کاربران می‌توانند در این صفحه یک سرویس تعمیر رزرو کنند."
+        ],
+        "slug": "bluelaser",
+        "image": "/images/127a9215-d611-4a66-a832-a24382ee8120.avif",
+        "order": 0,
+        "places": [],
+        "emails": [],
+        "covers": {
+            "branding": null,
+            "full": "/images/127a9215-d611-4a66-a832-a24382ee8120.avif"
+        },
+        "heroDesktop": "/images/d80dd3a4-c4a5-47e1-b280-522e70e9db54.avif",
+        "heroMobile": "/images/1ebbcc7c-f9a3-403e-b33f-a0139241df07.avif",
+        "client": "شرکت بلولیزر",
+        "location": "استرالیا",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2025",
+        "description": "هویت بصری، طراحی و توسعه سایت",
+        "challenge": "مشتری وب‌سایتی داشت که به‌دلیل مشکلات ظاهری و مشکلات موجود در صفحه فروشگاه، مورد استفاده قرار نمی‌گرفت. مشتری از وب‌سایت خود رضایت نداشت؛ بنابراین تصمیم گرفت آن را ارتقا دهد. آن‌ها می‌خواستند به شرکتی شناخته‌شده در صنعت فناوری لیزر در استرالیا تبدیل شوند.",
+        "solution": "نخستین گام، طراحی هویت بصری بود و پس از آن، کارگردانی هنری انجام شد. سبک‌ها ایجاد شدند و سپس صفحات مهمی مانند صفحه اصلی و صفحه «Fix My Laser» طراحی و در Webflow توسعه داده شدند. داشتن طراحی یکپارچه، منحصربه‌فرد و مرتبط برای کل وب‌سایت، در کنار عملکرد مناسب، اهمیت داشت. این وب‌سایت اکنون بهترین وب‌سایت در صنعت لیزر در جهان است.",
+        "liveUrl": "https://www.bluelaser.com.au/",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس",
+            "برندینگ",
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/0d78f984-93c5-4d1d-9fc0-36e2b4eeb094.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/c993f08c-850a-43a1-baa1-0df80cf15dd6.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/c667d40f-f482-47f5-a1f8-1e4761691254.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/65653bcb-9e56-4281-9fa6-a752075b6b5f.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/b46f3b26-456c-4796-bb93-55fab76f1fbe.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "video",
+                        "src": "https://youtu.be/4wup9LZO-t8?si=dsq-kPniOTGkxEnU",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 5610,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/c6a96431-0fad-47c9-bc94-fef28844d676.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "048754bc-3bf7-4e40-bb0c-8309d699d27a",
+        "group": 2,
+        "values": [
+            "کیف‌پول دیجیتال اِل‌وان",
+            "برندینگ",
+            "L1 یک صرافی و کیف پول کریپتو است. این یک پروژه کانسپت است که شامل برندینگ، طراحی لوگو، هویت بصری، طراحی UI/UX برای اپلیکیشن و پروتوتایپینگ می‌شود. می‌توانید پروتوتایپ قابل کلیک را بررسی کنید."
+        ],
+        "slug": "l1wallet",
+        "image": "/images/8567ab53-307d-4579-80ba-4dc2d0a54aef.avif",
+        "order": 0,
+        "places": [],
+        "emails": [],
+        "covers": {
+            "app": "/images/eacccb5a-bedb-4abb-9789-0d2b727f683d.avif",
+            "branding": "/images/79f3c14f-bad7-498a-b296-5fe3feee4b2a.avif",
+            "full": "/images/8567ab53-307d-4579-80ba-4dc2d0a54aef.avif"
+        },
+        "heroDesktop": "/images/ef6ec5a0-6fb2-4b4d-ba5a-f0a0dd2250fb.avif",
+        "heroMobile": "/images/fd3160b5-d2de-46b1-940a-adc7f5c995b8.avif",
+        "client": "شان مک‌گوایر",
+        "location": "ایرلند",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2023",
+        "description": "برندینگ و طراحی اپلیکیشن",
+        "challenge": "این یک اپلیکیشن کریپتو بود، بنابراین لازم بود برند گایدلاین برای شرکتی مدرن که در صنعت مالی مدرن فعالیت می‌کند، تعریف کنم. برندینگ و طراحی اپلیکیشن، تسک اصلی این پروژه بود.",
+        "solution": "کار را با تحقیق درباره دنیای کریپتو شروع کردم و سپس چند کانسپت برای لوگو طراحی کردم. گایدلاین‌های برند را تکمیل کردم و پس از آن فرایند UX دیزاین برای اپلیکیشن را آغاز کردم. اگر می‌خواهید نتایج را ببینید، می‌توانید لینک پروتوتایپ لایو را بررسی کنید.",
+        "liveUrl": "https://www.figma.com/proto/bxAXISKbM1xUgpm6yja0ZA/L1-Wallet---Designed-By%3A-www.sibiloph.com?page-id=1954%3A16824&type=design&node-id=1954-26189&viewport=449%2C405%2C0.08&t=oIYCpwiu6R84yx9M-1&scaling=scale-down&starting-point-node-id=1954%3A25919&mode=design&hide-ui=1",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "برندینگ",
+            "اپلیکیشن",
+            "فول سرویس"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/8fd3356d-9f8d-4f90-bb8a-8d89724ac28d.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/65a6817a-df89-4ee1-8612-40f0135da202.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/4b6b4885-6313-48bc-a811-98012b941dae.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/dc58eed8-06b4-4d44-8032-848cb531bee3.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/9cb24621-012d-48fa-96f7-37744e47ee37.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/5a15656e-9aba-401c-8c5c-d540617fba39.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/36c1e52f-006a-401b-9b5a-e4cb800d777c.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/c85f3b7f-e2af-4cbb-b360-5255fa0f5541.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ]
     }
 ]

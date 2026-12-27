@@ -70,7 +70,7 @@ export default function ArticleDisplay({items,setItems,mode}){
             {["desktop","mobile"].map(key=><div key={key}>
               <label>{key==="desktop"?"کاور دسکتاپ · ۱۶۰۰ × ۸۰۰":"کاور موبایل · ۹۶۰ × ۱۲۰۰"}
                 <img className={key} src={item[key]||article.image} alt="" draggable={false}/>
-                <input type="file" disabled={busy} accept="image/png,image/webp,image/jpeg" onChange={e=>{upload(e.target.files[0],i,key);e.target.value=""}}/>
+                <input type="file" disabled={busy} accept="image/png,image/webp,image/avif,.avif,image/jpeg" onChange={e=>{upload(e.target.files[0],i,key);e.target.value=""}}/>
               </label>
               {item[key]&&<button type="button" disabled={busy} onClick={()=>change(i,{[key]:null})}>بازگشت به کاور مقاله</button>}
             </div>)}

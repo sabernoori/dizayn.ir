@@ -125,7 +125,7 @@ function Workspace({initial}){
           {buttons.map(([Icon,label,cmd,mark])=><button key={label} title={label} aria-label={label} aria-pressed={mark?editor.isActive(cmd==="setTextAlign"?{textAlign:mark}:mark):undefined}
             onMouseDown={e=>e.preventDefault()} onClick={()=>typeof cmd==="function"?cmd():cmd==="setTextAlign"?run(cmd,mark):run(cmd)}><Icon/></button>)}
           <label title="رنگ متن"><Palette/><input type="color" onChange={e=>run("setColor",e.target.value)}/></label>
-          <input hidden ref={imageInput} type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{upload(e.target.files[0]);e.target.value=""}}/>
+          <input hidden ref={imageInput} type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" onChange={e=>{upload(e.target.files[0]);e.target.value=""}}/>
           {link!==null&&<form onSubmit={e=>{e.preventDefault();if(/^https?:\/\//i.test(link)){editor.chain().focus().extendMarkRange("link").setLink({href:link}).run();setLink(null)}}}>
             <input autoFocus type="url" required pattern="https?://.+" dir="ltr" placeholder="https://" value={link} onChange={e=>setLink(e.target.value)}/>
             <button>ثبت</button><button type="button" onClick={()=>{run("unsetLink");setLink(null)}}><Unlink/>حذف</button><button type="button" onClick={()=>setLink(null)}>بستن</button>
@@ -144,7 +144,7 @@ function Workspace({initial}){
         <label className="coverPicker">تصویر شاخص
           {row.image?<img src={row.image} alt=""/>:<Upload/>}
           <b>{row.image?"تغییر تصویر":"انتخاب تصویر"}</b>
-          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>upload(e.target.files[0],true)}/>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,.avif" onChange={e=>upload(e.target.files[0],true)}/>
         </label>
         <label>متن جایگزین<input value={row.alt||""} onChange={e=>update({alt:e.target.value})}/></label>
 

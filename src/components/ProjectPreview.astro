@@ -3,10 +3,10 @@ import { disciplines } from "../data/projects";
 const { color,project } = Astro.props;
 ---
 <a data-preview-card href={"/projects/"+project.slug}>
-  <span class="scene" style={{ backgroundColor: color }} aria-hidden="true">{project.cover && <img class="cover" src={project.cover} width="1080" height="1350" loading="lazy" alt="" />}</span>
+  <span class="scene" style={{ backgroundColor: project.cover ? "white" : color }} aria-hidden="true">{project.cover && <img class="cover" src={project.cover} width="1080" height="1350" loading="lazy" alt="" />}</span>
   <span class="caption">
     <span class="title">{project.title}</span>
-    <span class="detail">{project.services.slice(0,2).map(key=>disciplines[key][0]).join(" و ")}</span>
+    <span class="detail">{project.description?.trim() || project.services.slice(0,2).map(key=>disciplines[key][0]).join(" و ")}</span>
   </span>
   <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 19 5 5M19 5H5v14"/></svg></span>
 </a>

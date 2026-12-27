@@ -6,7 +6,8 @@ const ornament = "data:image/svg+xml," + encodeURIComponent(dark
   ? shape.replace('fill="white" stroke="#B4B4B4"', 'fill="#202326"')
   : shape.replace('fill="white" stroke="#B4B4B4"', 'fill="none" stroke="#dedede"'));
 ---
-<img src={ornament} width="394" height="201" alt="" />
+<img style={dark?undefined:{'--solid-ornament':'url("data:image/svg+xml,'+encodeURIComponent(shape.replace('#B4B4B4','#dedede'))+'")'}} src={ornament} width="394" height="201" alt="" />
 <style>
   img { display: block; width: 100%; height: auto; pointer-events: none; }
+  :global(body:has(.contact-page) header .brand-ornament) img {background:var(--solid-ornament) center / contain no-repeat}
 </style>

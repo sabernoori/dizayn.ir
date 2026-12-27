@@ -13,7 +13,7 @@ class ContentController extends Controller
         return DB::table('content')->get()->map(function ($record) {
             $item = json_decode($record->draft ?? $record->published, true);
             if (in_array($item['group'],[1,2],true) && $record->published) {
-                $item[$item['group']===1?'liveArticle':'liveProject']=array_intersect_key(json_decode($record->published,true),array_flip(['id','categories','values','covers','image','order']));
+                $item[$item['group']===1?'liveArticle':'liveProject']=array_intersect_key(json_decode($record->published,true),array_flip(['id','categories','values','covers','image','order','firstPublishedAt']));
             }
             return $item + ['liveProjects'=>json_decode($record->published ?? 'null')?->projectSlugs ?? null, 'liveSlug'=>json_decode($record->published ?? 'null')?->slug ?? null, 'version'=>$record->version, 'draft'=>isset($record->draft), 'live'=>isset($record->published)];
         });
@@ -21,15 +21,38 @@ class ContentController extends Controller
 
     public function image(Request $request)
     {
-        $request->validate(['image'=>'required|image|mimes:jpg,jpeg,png,webp|max:6144|dimensions:max_width=5000,max_height=5000']);
+        $request->validate(['image'=>'required|file|max:6144|mimetypes:image/jpeg,image/png,image/webp,image/avif']);
         $file = $request->file('image');
-        $name = Str::uuid().'.webp';
+        $size = @getimagesize($file->getRealPath());
+        abort_unless($size && $size[0] > 0 && $size[1] > 0 && $size['mime'] === $file->getMimeType(), 422, 'تصویر معتبر نیست.');
         $dir = base_path('../public/images');
+        $extensions = ['image/avif'=>'avif', 'image/webp'=>'webp', 'image/png'=>'png', 'image/jpeg'=>'jpg'];
+        // Avoid a second lossy encode and avoid allocating large decoded bitmaps in GD.
+        if (in_array($size['mime'], ['image/avif', 'image/webp'], true) || $size[0] * $size[1] > 20000000) {
+            $name = Str::uuid().'.'.$extensions[$size['mime']];
+            File::replace($dir.'/'.$name, $file->get());
+            return ['src'=>'/images/'.$name];
+        }
+        abort_unless(function_exists('imageavif'), 503, 'پشتیبانی AVIF روی سرور فعال نیست.');
+        $name = Str::uuid().'.avif';
         $image = imagecreatefromstring($file->get());
         abort_unless($image,422);
+        if (!imageistruecolor($image)) {
+            imagepalettetotruecolor($image);
+        }
         imagealphablending($image,false);
         imagesavealpha($image,true);
-        abort_unless(imagewebp($image,$dir.'/'.$name,87),500);
+        $path = $dir.'/'.$name;
+        $stream = fopen('php://temp', 'w+b');
+        try {
+            abort_unless(imageavif($image, $stream, 75, 6), 500);
+            rewind($stream);
+            $bytes = stream_get_contents($stream);
+            abort_unless($bytes && getimagesizefromstring($bytes), 500);
+            File::replace($path, $bytes);
+        } finally {
+            fclose($stream);
+        }
         return ['src'=>'/images/'.$name];
     }
 
@@ -41,9 +64,10 @@ class ContentController extends Controller
             'group'=>'required|integer|between:1,11','values'=>'required|array|list|max:3',
             'values.*'=>'nullable|string|max:5000','values.0'=>'required|string|max:255',
             'slug'=>['nullable','regex:/^[\pL\pN_-]+$/u','max:120'],
-            'image'=>['nullable','regex:~^/images/[\w-]+\.(webp|jpg|svg|png)$~'],
+            'image'=>['nullable','regex:~^/images/[\w-]+\.(avif|webp|jpg|svg|png)$~'],
             'order'=>'nullable|integer|min:0|max:99999','alt'=>'nullable|string|max:300',
             'projectSlugs'=>'sometimes|array|list','projectSlugs.*'=>'string|alpha_dash:ascii|max:120|distinct',
+            'bookingUrl'=>'sometimes|nullable|url:https,http|max:2048',
             'places'=>'sometimes|array','emails'=>'sometimes|array',
             'places.*'=>'in:header,footer,contact,hero,article','emails.*'=>'in:header,footer,contact,hero,article',
             'html'=>'nullable|string|max:500000'
@@ -62,8 +86,8 @@ class ContentController extends Controller
                 'slides'=>'present|array|list|max:3',
                 'slides.*'=>'array:article,desktop,mobile,url',
                 'slides.*.article'=>'required|alpha_dash:ascii|max:80|distinct',
-                'slides.*.desktop'=>['nullable','regex:~^/images/[\w-]+\.(webp|jpg|png)$~'],
-                'slides.*.mobile'=>['nullable','regex:~^/images/[\w-]+\.(webp|jpg|png)$~'],
+                'slides.*.desktop'=>['nullable','regex:~^/images/[\w-]+\.(avif|webp|jpg|png)$~'],
+                'slides.*.mobile'=>['nullable','regex:~^/images/[\w-]+\.(avif|webp|jpg|png)$~'],
                 'slides.*.url'=>['nullable','string','max:2048',function($attribute,$value,$fail){
                     $local=str_starts_with($value,'/') && !str_starts_with($value,'//');
                     $external=filter_var($value,FILTER_VALIDATE_URL) && in_array(parse_url($value,PHP_URL_SCHEME),['http','https'],true);
@@ -80,6 +104,7 @@ class ContentController extends Controller
                 'homeLimit'=>'required|integer|min:1|max:60',
                 'pageLimit'=>'required|integer|min:1|max:100',
                 'featured'=>'required|array:all,full,branding,web,app',
+                'priorityMode'=>'sometimes|in:auto,manual',
             ];
             foreach (['sequence','featured.all','featured.full','featured.branding','featured.web','featured.app'] as $key) {
                 $rules[$key]='present|array|list'.($key==='sequence'?'':'|max:'.$request->integer('homeLimit'));
@@ -117,6 +142,12 @@ class ContentController extends Controller
             abort_if(($old->version ?? 0) !== $version,409,'محتوا تغییر کرده است. صفحه را تازه کنید.');
             abort_if($old && json_decode($old->draft ?? $old->published)->group !== $group,422);
             $live = $old->published ?? null;
+            if ($group === 2 && in_array($action, ['draft','publish'], true)) {
+                // Legacy live projects keep their existing rank, even after editing.
+                $previous = json_decode($live ?? $old->draft ?? '{}');
+                $data['firstPublishedAt'] = $previous->firstPublishedAt
+                    ?? ($live ? 0 : ($action === 'publish' ? microtime(true) : null));
+            }
             $draft = null;
             switch ($action) {
                 case 'publish':
@@ -128,7 +159,15 @@ class ContentController extends Controller
                     $live = json_encode($published,JSON_THROW_ON_ERROR);
                     break;
                 case 'draft': $draft = json_encode($data,JSON_THROW_ON_ERROR); break;
-                case 'hide': $draft = $old->draft ?? $live; $live = null; break;
+                case 'hide':
+                    $draft = $old->draft ?? $live;
+                    if ($group === 2 && $live) {
+                        $hidden = json_decode($draft, true);
+                        $hidden['firstPublishedAt'] = json_decode($live)->firstPublishedAt ?? 0;
+                        $draft = json_encode($hidden, JSON_THROW_ON_ERROR);
+                    }
+                    $live = null;
+                    break;
                 case 'delete':
                     if ($group === 2) \App\ProjectContent::sync($id,[],true);
                     $live = null;

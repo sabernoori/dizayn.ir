@@ -1,3 +1,4 @@
+import { youtubeEmbed } from "../src/data/youtube.js";
 import React from "react";
 import {ChevronDown,ArrowUp,ArrowDown,Trash2,GripVertical,ArrowLeftRight} from "lucide-react";
 import layouts from "../src/data/galleryLayouts.json";
@@ -11,7 +12,7 @@ export function mediaId(){
 }
 
 export async function uploadMedia(file,progress){
-  if(file.type.startsWith("image/")){
+  if(file.type.startsWith("image/") || /\.avif$/i.test(file.name)){
     const body=new FormData();
     body.append("image",file);
     return (await api("image",body)).src;
@@ -85,13 +86,14 @@ export default function GalleryEditor({rows,update,upload}){
         {allClosed?"باز کردن همه":"بستن همه"}
       </button>}
     </div>
-    <p>ابعاد به پیکسل در عرض ۱۳۶۰ محاسبه شده‌اند. تغییر ارتفاع روی تمام خانه‌های ردیف اعمال می‌شود.</p>
+    <p>عرض‌ها برای صفحهٔ ۱۳۶۰ پیکسلی محاسبه شده‌اند. بلندترین عکس ارتفاع ردیف را تعیین می‌کند.</p>
     {!rows.length&&<p>از بخش «افزودن ردیف گالری» یک چیدمان انتخاب کنید.</p>}
     {rows.map((row,i)=>{
       const expanded=!closed.has(row.uiKey);
       const start=counter+1;
       counter+=row.items.length;
       const layout=layouts[row.layout];
+      const natural=row.items.some(item=>item.type==="image");
       const available=1360-(row.items.length-1)*24;
       const total=layout.spans.reduce((a,b)=>a+b,0);
       function media(j,patch){
@@ -115,15 +117,16 @@ export default function GalleryEditor({rows,update,upload}){
           <select aria-label="چیدمان" value={row.layout} onChange={e=>changeLayout(i,e.target.value)}>
             {Object.entries(layouts).map(([key,l])=><option key={key} value={key}>{l.name}</option>)}
           </select>
-          <label>ارتفاع<input type="number" min="80" max="15000" value={row.height} onChange={e=>replace(i,{...row,height:e.target.value})}/></label>
+          {natural ? <small>ارتفاع خودکار</small> : <label>ارتفاع<input type="number" min="80" value={row.height} onChange={e=>replace(i,{...row,height:e.target.value})}/></label>}
           </div>
           <div className="media-cells" style={{gridTemplateColumns:layout.spans.map(n=>n+"fr").join(" ")}}>
           {row.items.map((item,j)=>{
             const width=Math.round(available*layout.spans[j]/total);
             const video=item.type==="video";
+            const embed=video && youtubeEmbed(item.src);
             const remote=video && (item.remote||item.src?.startsWith("http"));
             return <div className="cell" key={j}>
-              <div className="row"><b>رسانه {start+j}</b><bdi dir="ltr">{width} × {row.height}</bdi>
+              <div className="row"><b>رسانه {start+j}</b>{natural ? <small>عرض {width} پیکسل</small> : <bdi dir="ltr">{width} × {row.height}</bdi>}
                 {j>0&&<button type="button" className="swap" title="جابه‌جایی با خانه قبلی" onClick={()=>{
                   const items=[...row.items];
                   [items[j-1],items[j]]=[items[j],items[j-1]];
@@ -135,13 +138,15 @@ export default function GalleryEditor({rows,update,upload}){
                 if(item.src&&!confirm("رسانه فعلی جایگزین شود؟"))return;
                 media(j,{type:mode==="image"?"image":"video",remote:mode==="url",src:""});
               }}>
-                <option value="image">عکس</option><option value="video">آپلود ویدئو</option><option value="url">لینک مستقیم ویدئو</option>
+                <option value="image">عکس</option><option value="video">آپلود ویدئو</option><option value="url">لینک یوتیوب یا ویدئوی مستقیم</option>
               </select>
               <div className={video?"thumb video":"thumb"}>
-                {item.src?(video?<video controls preload="metadata" src={item.src}/>:<img src={item.src} alt=""/>):video?"ویدئو":"تصویر"}
+                {embed ? <iframe title="پیش‌نمایش یوتیوب" src={embed} loading="lazy" allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin" style={{width:"100%",height:"100%",border:0}}/>
+                  : item.src?(video?<video controls preload="metadata" src={item.src}/>:<img src={item.src} alt=""/>):video?"ویدئو":"تصویر"}
               </div>
-              {remote?<input aria-label="لینک ویدئو" dir="ltr" type="url" placeholder="https://…/video.mp4" value={item.src||""} onChange={e=>media(j,{src:e.target.value})}/>:
-                <input type="file" accept={video?"video/mp4,video/webm":"image/jpeg,image/png,image/webp"} onChange={e=>{
+              {remote?<input aria-label="لینک ویدئو" dir="ltr" type="url" placeholder="https://youtu.be/…" value={item.src||""} onChange={e=>media(j,{src:e.target.value})}/>:
+                <input type="file" accept={video?"video/mp4,video/webm":"image/jpeg,image/png,image/webp,image/avif,.avif"} onChange={e=>{
                   upload(e.target.files[0],src=>media(j,{src}));
                   e.target.value="";
                 }}/>}

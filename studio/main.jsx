@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import {projectOrder} from "../src/data/projectOrder";
 import { createRoot } from "react-dom/client";
 import * as Dialog from "@radix-ui/react-dialog";
 import { LayoutDashboard, Newspaper, BriefcaseBusiness, Layers, MessagesSquare, Share2, Sun, Moon, PanelRight, Plus, Search, Pencil, X, ArrowUpLeft, ChevronLeft, FilePenLine, Trash2 } from "lucide-react";
@@ -27,7 +28,7 @@ const groups = [
   ["حوزه‌های فعالیت", Tags, "حوزه", ["نام حوزه","توضیحات"]],
   ["افراد", Tags, "شخص", ["نام شخص","توضیحات اختصاصی"]]
 ];
-const locations={header:"هدر",footer:"فوتر",contact:"مشاوره",hero:"هیرو",article:"مقاله"};
+const locations={header:"هدر",footer:"فوتر",contact:"مشاوره و صفحهٔ تماس با ما",hero:"هیرو",article:"مقاله"};
 const number = n=>n.toLocaleString("fa-IR");
 function App(){
   const projectId=location.pathname.split("/studio/projects/")[1];
@@ -49,7 +50,7 @@ function App(){
   const sequence=items.find(r=>r.group===(group===1?11:10))?.sequence||[];
   const rank=id=>sequence.includes(id)?sequence.indexOf(id):Infinity;
   const filtered=items.filter(r=>r.group===group && [...r.values,r.slug].join(" ").toLowerCase().includes(search.trim().toLowerCase()))
-    .sort((a,b)=>([1,2].includes(group)?rank(a.id)-rank(b.id):0)||(a.order||0)-(b.order||0));
+    .sort(group===2?projectOrder(items.find(r=>r.group===10)):(a,b)=>(group===1?rank(a.id)-rank(b.id):0)||(a.order||0)-(b.order||0));
   function navigate(i){
     if(projectId && i!==2){location.assign("/studio/?page="+i);return;}
     if(i===2){location.assign("/studio/projects");return;}
@@ -76,6 +77,7 @@ function App(){
     if(group===5||group===6) record.places=data.getAll("places");
     if(group===6) {
       record.emails=data.getAll("emails");
+      record.bookingUrl=data.get("bookingUrl").trim();
       record.values[0]=record.values[0].replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[ +()-]/g,"").replace(/^09/,"989");
     }
     lock(true);
@@ -151,7 +153,7 @@ function App(){
             <label>ترتیب نمایش<input type="number" min="0" name="order" defaultValue={editor.order||0}/></label>
             <label>{group===5?"آیکون":group===1?"تصویر شاخص":"عکس مشتری"}
               {editor.image&&<img src={editor.image} height="65" alt=""/>}
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" onChange={async e=>{
                 const image=await upload(e.target.files[0]);
                 if(image) edit(old=>old&&({...old,image}));
               }}/>
@@ -167,6 +169,11 @@ function App(){
               {project.values[0]}{!project.live&&" (منتشر نشده)"}
             </label>)}
           </fieldset>}
+          {group===6&&<label>لینک رزرو جلسهٔ مشاوره
+            <input name="bookingUrl" type="url" dir="ltr" maxLength={2048}
+              placeholder="https://cal.com/..." defaultValue={editor.bookingUrl===undefined?"https://cal.com/dizayn/30min":editor.bookingUrl||""}/>
+            <small>برای مخفی کردن بخش رزرو، لینک را خالی بگذارید.</small>
+          </label>}
           {[5,6].includes(group)&& (group===6?["places","emails"]:["places"]).map(key=>
             <fieldset key={key}><legend>محل نمایش {key==="emails"?"ایمیل":group===6?"تلفن":"شبکه"}</legend>
               {Object.entries(locations).slice(0,key==="emails"?3:5).map(([id,name])=>

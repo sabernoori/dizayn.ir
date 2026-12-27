@@ -20,7 +20,7 @@
 .project-editor .controls{margin:8px 0}
 .project-editor .controls label{display:flex;align-items:center}
 .project-editor .controls input{max-width:92px}
-.project-editor .thumb{height:145px;background:#d2dce5;display:grid;place-items:center;overflow:hidden;color:#231f20}
+.project-editor .thumb{height:145px;background:white;display:grid;place-items:center;overflow:hidden;color:#231f20}
 .project-editor .video{background:#696969;color:white}
 .project-editor :is(img,video){width:100%;object-fit:contain;max-height:230px}
 .project-editor .thumb :is(img,video){height:145px}

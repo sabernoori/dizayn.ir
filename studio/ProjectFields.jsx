@@ -29,7 +29,7 @@ export function Photo({title,size,src,change,upload,wide}){
     <label>{title}<small dir="ltr">{size}</small>
       <span style={{aspectRatio:wide?"1440 / 664":"4 / 5"}}>
         {src?<img alt="" src={src}/>:<ImagePlus/>}
-        <input aria-label={title} type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{upload(e.target.files[0],change);e.target.value=""}}/>
+        <input aria-label={title} type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" onChange={e=>{upload(e.target.files[0],change);e.target.value=""}}/>
       </span>
     </label>
     {src&&<button aria-label={"حذف "+title} onClick={()=>change("")}><X/></button>}

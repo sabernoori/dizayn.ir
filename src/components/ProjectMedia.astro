@@ -1,31 +1,62 @@
 ---
+import { youtubeEmbed } from "../data/youtube.js";
 const {rows}=Astro.props;
 ---
 <div class="gallery">
   {rows.map(({height,items})=>(
-    <div class="media-row" style={{"--columns":items.map(item=>item.span+"fr").join(" "),"--ratio":"1360 / "+height}}>
-      {items.map(item=>(
+    <div
+      class:list={["media-row", { "fixed-ratio": !items.some(item => item.type === "image" && item.src) }]}
+      style={{"--columns":items.map(item => item.span+"fr").join(" "), "--ratio":"1360 / "+height}}
+    >
+      {items.map(item=>{
+        const embed = item.type === "video" && youtubeEmbed(item.src);
+        return (
         <div class={item.type}>
-          {item.src && (item.type==="video"
+          {embed ? (
+            <iframe src={embed} style="width:100%;height:100%;border:0;display:block" title={item.alt || "ویدئوی پروژه در یوتیوب"} loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          ) : item.src && (item.type==="video"
             ? <video src={item.src} controls playsinline preload="metadata" aria-label={item.alt}></video>
             : <img src={item.src} alt={item.alt} loading="lazy"/>)}
         </div>
-      ))}
+        );
+      })}
     </div>
   ))}
 </div>
 <style>
   .gallery { width:min(94.444%,1814px); margin:auto; container-type:inline-size; }
-  .media-row { display:grid; grid-template-columns:var(--columns); grid-template-rows:minmax(0,1fr); gap:1.765cqw; aspect-ratio:var(--ratio); }
+  .media-row {
+    display:grid;
+    grid-template-columns:var(--columns);
+    gap:1.765cqw;
+    align-items:stretch;
+  }
+  .fixed-ratio {
+    aspect-ratio:var(--ratio);
+    grid-template-rows:minmax(0,1fr);
+  }
   .media-row + .media-row { margin-top:1.765cqw; }
-  .image,.video { min-width:0; overflow:hidden; background:#d2dce5; }
-  .video { background:#696969; }
-  video,img { display:block; width:100%; height:100%; object-fit:cover; }
-  video { object-fit:contain; }
+  .image,.video { min-width:0; min-height:0; }
+  .image { background:white; display:grid; align-items:center; }
+  .image img { display:block; width:100%; height:auto; }
+  .video { background:#696969; position:relative; }
+  .video :is(video,iframe) {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
   @media(max-width:767px){
     .gallery { width:calc(100% - 40px); }
-    .media-row:has(> :nth-child(2)) { display:flex; flex-direction:column; aspect-ratio:auto; gap:14px; }
-    .media-row:has(> :nth-child(2)) > div { aspect-ratio:1; }
+    .media-row:has(> :nth-child(2)) {
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto;
+      aspect-ratio:auto;
+      gap:14px;
+    }
     .media-row:has(> :nth-child(2)) > .video { aspect-ratio:16/9; }
     .media-row + .media-row { margin-top:14px; }
   }

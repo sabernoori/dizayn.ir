@@ -38,7 +38,6 @@ const related=relatedProjects(project);
       <a href={project.liveUrl} target="_blank" rel="noopener" aria-label="مشاهدهٔ نسخهٔ زنده در تب جدید">مشاهده</a>
     </div>}
     <section class="story">
-      {project.description&&<p>{project.description}</p>}
       {project.story&&<h2>داستان پروژه</h2>}
       <p>{project.story}</p>
       {(project.challenge||project.solution)&&<div class="details">
@@ -83,8 +82,9 @@ const related=relatedProjects(project);
   ul{list-style:none;padding:24px 0;margin:auto;width:min(688px,92%);border-top:1px solid #eee;color:#726f70;font-size:18px;gap:16px}
   li{display:flex;align-items:center;gap:16px}
   li+li::before{content:"";width:6px;height:6px;background:var(--accent);rotate:45deg;flex:none}
-  .hero{aspect-ratio:1440/664;background:#d2dce5}
-  .hero img{width:100%;height:100%;object-fit:cover}
+  .hero{background:white}
+  .hero:empty{aspect-ratio:1440/664}
+  .hero picture,.hero img{display:block;width:100%;height:auto;background:#fff}
   .live{
     position:fixed;
     z-index:10;
@@ -159,7 +159,7 @@ const related=relatedProjects(project);
     ul,li{gap:8px}
     ul{font-size:16px;padding:18px 0}
     li+li::before{width:4px;height:4px}
-    .hero{aspect-ratio:4/5}
+    .hero:empty{aspect-ratio:4/5}
     .details{grid-template-columns:1fr;gap:16px;font-size:18px}
     .rule{background-size:100% 1px}
     .rule img{padding:0 8px}

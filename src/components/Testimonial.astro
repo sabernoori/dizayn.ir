@@ -4,14 +4,18 @@ const { entry, active } = Astro.props;
 <figure inert={!active} aria-hidden={!active}>
   <blockquote>{entry.quote}</blockquote>
   <figcaption>
-    <img hidden={!entry.portrait} src={entry.portrait||undefined} alt="" width="48" height="48" loading="lazy" />
-    <span hidden={!!entry.portrait} class="placeholder" aria-hidden="true">« »</span>
+    {entry.portrait ? <img src={entry.portrait||undefined} alt="" width="48" height="48" loading="lazy" /> :
+    <span class="placeholder" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20v-1a7 7 0 0 1 14 0v1" />
+      </svg>
+    </span>}
     <strong>{entry.name}</strong>
     <span class="role">{entry.role}</span>
   </figcaption>
 </figure>
 <style>
-  [hidden] {display:none}
   figure {
     grid-area: 1 / 1;
     display: grid;
@@ -23,7 +27,8 @@ const { entry, active } = Astro.props;
   figure[inert] { opacity: 0; pointer-events: none; }
   blockquote { margin: auto; font-size: 24px; line-height: 1.6; opacity: .8; }
   figcaption { display: grid; justify-items: center; gap: 4px; line-height: 1.3; }
-  img, .placeholder { border-radius: 50%; }
+  figcaption :global(img) { object-fit: cover; border-radius: 50%; }
+  .placeholder { border-radius: 50%; }
   .placeholder { display: grid; place-items: center; width: 48px; height: 48px; background: #f6f6f6; color: var(--accent); }
   strong { font-size: 18px; font-weight: 700; opacity: .8; }
   .role { font-size: 16px; opacity: .72; }

@@ -1,5 +1,6 @@
 import site from "./site.json";
 const info=site.find(r=>r.group===6);
+export const bookingUrl=info.bookingUrl === undefined ? "https://cal.com/dizayn/30min" : info.bookingUrl;
 export const [phone,email]=info.values;
 export const displayPhone=(phone.startsWith("98")?"0"+phone.slice(2):"+"+phone).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 export const showPhone=place=>info.places.includes(place);
@@ -9,6 +10,7 @@ export function linksFor(place){
   if(place!=="footer"&&info.emails.includes(place)) links.push({name:email,url:"mailto:"+email,icon:"/images/mail.svg"});
   return links;
 }
-export const showEmail=info.emails.includes("footer");
+export const showEmailAt=place=>info.emails.includes(place);
+export const showEmail=showEmailAt("footer");
 export const socials=linksFor("header");
 export const footerSocials=linksFor("footer");

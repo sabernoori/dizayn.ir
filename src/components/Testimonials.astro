@@ -60,10 +60,13 @@ const frame = "data:image/svg+xml," + encodeURIComponent(frameSource
       slide.querySelector("strong").textContent=entry.name;
       slide.querySelector(".role").textContent=entry.role;
       if(entry.portrait){
-        const img=slide.querySelector("img");
+        const img=document.createElement("img");
+        img.alt="";
+        img.width=48;
+        img.height=48;
+        img.loading="lazy";
         img.src=entry.portrait;
-        img.hidden=false;
-        slide.querySelector(".placeholder").hidden=true;
+        slide.querySelector(".placeholder").replaceWith(img);
       }
       slides.push(slide);
       const dot=button.cloneNode(true);

@@ -2,6 +2,7 @@ import React,{useState} from "react";
 import {GripVertical,ArrowDown,ArrowUp} from "lucide-react";
 import {tabs,tabKeys,inTab} from "../src/data/projectCovers";
 import {api} from "./api";
+import {projectOrder} from "../src/data/projectOrder";
 import "./display.css";
 
 const fa=n=>n.toLocaleString("fa-IR");
@@ -21,16 +22,18 @@ function Settings({settings,items,setItems,mode}){
   const key=tabKeys[tab];
   const projects=items.filter(r=>r.group===2&&r.live).map(r=>r.liveProject||r);
   const byId=new Map(projects.map(p=>[p.id,{...p,categories:p.categories||[p.values[1]]}]));
-  const sequence=[...new Set([...data.sequence,...byId.keys()])].filter(id=>byId.has(id));
+  const automatic=!featured && data.priorityMode!=="manual";
+  const sequence=[...projects].sort(projectOrder({...data,priorityMode:"manual"})).map(p=>p.id);
   const eligible=i=>sequence.filter(id=>inTab(byId.get(id),i));
   const selected=i=>data.featured[tabKeys[i]].filter(id=>byId.has(id)&&inTab(byId.get(id),i));
-  const ids=featured?selected(tab):sequence;
+  const ids=featured?selected(tab):automatic?projects.sort(projectOrder(data)).map(p=>p.id):sequence;
   function patch(changes){set({...data,...changes});message("تغییرات ذخیره نشده‌اند")}
   function update(order){
     if(featured)patch({featured:{...data.featured,[key]:order}});
     else patch({sequence:order});
   }
   function move(i,j){
+    if(automatic)return;
     const next=[...ids];
     next.splice(j,0,next.splice(i,1)[0]);
     update(next);
@@ -51,6 +54,12 @@ function Settings({settings,items,setItems,mode}){
       <button className="primary" disabled={busy}>{busy?"در حال ذخیره…":"ذخیره تنظیمات"}</button></div>
     <div role="status">{status}</div>
     <div className="display-limits">
+      {!featured&&<label>اولویت نمایش پروژه‌ها
+        <select value={data.priorityMode??"auto"} onChange={e=>patch({priorityMode:e.target.value})}>
+          <option value="auto">خودکار · جدیدترین انتشار اول</option>
+          <option value="manual">دستی</option>
+        </select>
+      </label>}
       <label>سقف هر تب در خانه<input type="number" min="1" max="60" required value={data.homeLimit} onChange={e=>patch({homeLimit:e.target.value})}/></label>
       <label>تعداد پروژه در هر صفحهٔ آرشیو<input type="number" min="1" max="100" required value={data.pageLimit} onChange={e=>patch({pageLimit:e.target.value})}/></label>
     </div>
@@ -63,25 +72,25 @@ function Settings({settings,items,setItems,mode}){
         </select>
       </label>
     </>}
-    <p>برای تغییر ترتیب، کارت‌ها را بکشید یا جایگاه را انتخاب کنید. چیدمان از بالا سمت راست شروع می‌شود.</p>
+    <p>{automatic?"هر پروژه در اولین انتشار به جایگاه اول می‌رود. ویرایش پروژه جایگاهش را تغییر نمی‌دهد.":"برای تغییر ترتیب، کارت‌ها را بکشید یا جایگاه را انتخاب کنید. چیدمان از بالا سمت راست شروع می‌شود."}</p>
     {!ids.length&&<p>پروژه‌ای برای نمایش انتخاب نشده است.</p>}
     <div className="display-grid">
       {ids.map((id,i)=>{
         const p=byId.get(id);
         const image=(featured&&p.covers?.[key])||p.image;
-        return <div key={id} className="display-tile" draggable onDragStart={e=>{dragging(i);e.dataTransfer.setData("text/plain",id)}} onDragEnd={()=>dragging(null)}
+        return <div key={id} className="display-tile" draggable={!automatic} onDragStart={e=>{dragging(i);e.dataTransfer.setData("text/plain",id)}} onDragEnd={()=>dragging(null)}
           onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag!==null)move(drag,i);dragging(null)}}>
-          <div className="row"><GripVertical/><strong>{p.values[0]}</strong>
-            <select aria-label={"جایگاه "+p.values[0]} value={i} onChange={e=>move(i,Number(e.target.value))}>
+          <div className="row">{automatic?<span>{fa(i+1)}</span>:<GripVertical/>}<strong>{p.values[0]}</strong>
+            {!automatic&&<select aria-label={"جایگاه "+p.values[0]} value={i} onChange={e=>move(i,Number(e.target.value))}>
               {ids.map((v,n)=><option key={v} value={n}>{fa(n+1)}</option>)}
-            </select>
+            </select>}
           </div>
           {image?<img src={image} alt="" draggable={false}/>:<div className="no-cover">بدون کاور</div>}
-          <div className="row">
+          {!automatic&&<div className="row">
             <button type="button" title="جایگاه قبلی" disabled={!i} onClick={()=>move(i,i-1)}><ArrowUp/></button>
             <button type="button" title="جایگاه بعدی" disabled={i===ids.length-1} onClick={()=>move(i,i+1)}><ArrowDown/></button>
             {featured&&<button type="button" onClick={()=>update(ids.filter(v=>v!==id))}>حذف از تب</button>}
-          </div>
+          </div>}
         </div>
       })}
     </div>

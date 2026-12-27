@@ -11,9 +11,9 @@ class ProjectContent
     {
         $data = $request->validate([
             'covers'=>'sometimes|array:full,branding,web,app',
-            'covers.*'=>['nullable','string','regex:~^/images/[\w-]+\.(webp|jpg|png)$~'],
-            'heroDesktop'=>['nullable','regex:~^/images/[\w-]+\.(webp|jpg|png)$~'],
-            'heroMobile'=>['nullable','regex:~^/images/[\w-]+\.(webp|jpg|png)$~'],
+            'covers.*'=>['nullable','string','regex:~^/images/[\w-]+\.(avif|webp|jpg|png)$~'],
+            'heroDesktop'=>['nullable','regex:~^/images/[\w-]+\.(avif|webp|jpg|png)$~'],
+            'heroMobile'=>['nullable','regex:~^/images/[\w-]+\.(avif|webp|jpg|png)$~'],
             'heroAlt'=>'nullable|string|max:300',
             'categories'=>'sometimes|array|list|max:4',
             'categories.*'=>['distinct',\Illuminate\Validation\Rule::in(json_decode(File::get(base_path('../src/data/projectCategories.json')),true))],
@@ -26,7 +26,7 @@ class ProjectContent
             'links'=>'array|list','links.*'=>'alpha_dash:ascii|distinct',
             'gallery'=>'array|list|max:100','gallery.*'=>'array:layout,height,items',
             'gallery.*.layout'=>'required|in:single,pair,wideLeft,wideRight,triple',
-            'gallery.*.height'=>'required|integer|min:80|max:15000',
+            'gallery.*.height'=>'required|integer|min:80',
             'gallery.*.items'=>'required|array|list|max:3',
             'gallery.*.items.*'=>'array:type,src,alt,span',
             'gallery.*.items.*.type'=>'required|in:image,video',
@@ -45,7 +45,7 @@ class ProjectContent
                 $src = $item['src'] ?? '';
                 if (!$src) continue;
                 $video = $item['type']==='video';
-                $local = $video ? '~^/images/[\w-]+\.(mp4|webm)$~' : '~^/images/[\w-]+\.(webp|jpg|png)$~';
+                $local = $video ? '~^/images/[\w-]+\.(mp4|webm)$~' : '~^/images/[\w-]+\.(avif|webp|jpg|png)$~';
                 $remote = $video && filter_var($src,FILTER_VALIDATE_URL) && in_array(parse_url($src,PHP_URL_SCHEME),['http','https']);
                 abort_unless($remote || preg_match($local,$src),422,'نشانی رسانه معتبر نیست.');
             }

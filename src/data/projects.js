@@ -5,9 +5,9 @@ export const industries = site.filter(row=>row.group===8);
 export const disciplines = Object.fromEntries(tags.map(row=>[row.slug,row.values]));
 
 export const display = site.find(r=>r.group===10);
-const ranks = new Map((display?.sequence||[]).map((id,i)=>[id,i]));
+import {projectOrder} from "./projectOrder";
 export const projects = site.filter(row=>row.group===2)
-  .sort((a,b)=>(ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity)||(a.order||0)-(b.order||0))
+  .sort(projectOrder(display))
   .map(row=>({
     ...row,
     slug:row.slug||row.id,
