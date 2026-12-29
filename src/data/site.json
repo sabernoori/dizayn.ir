@@ -220,7 +220,8 @@
         ],
         "projectSlugs": [
             "ident",
-            "sarv"
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456"
         ]
     },
     {
@@ -233,8 +234,10 @@
         ],
         "projectSlugs": [
             "ident",
-            "ghab",
-            "hamrah"
+            "6ca2907b-b379-441f-8196-d56d69348728",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+            "50dafe82-e053-4edc-a74b-c27908e5887f"
         ]
     },
     {
@@ -247,7 +250,10 @@
         ],
         "projectSlugs": [
             "ident",
-            "hamrah"
+            "6ca2907b-b379-441f-8196-d56d69348728",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+            "50dafe82-e053-4edc-a74b-c27908e5887f"
         ]
     },
     {
@@ -260,7 +266,9 @@
         ],
         "projectSlugs": [
             "ident",
-            "sarv"
+            "6ca2907b-b379-441f-8196-d56d69348728",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456"
         ]
     },
     {
@@ -273,7 +281,10 @@
         ],
         "projectSlugs": [
             "ident",
-            "ghab"
+            "6ca2907b-b379-441f-8196-d56d69348728",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+            "e27f956c-98d5-4e0a-829b-901c4a555a8b"
         ]
     },
     {
@@ -297,7 +308,8 @@
             ""
         ],
         "projectSlugs": [
-            "ident"
+            "ident",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a"
         ]
     },
     {
@@ -321,184 +333,9 @@
             ""
         ],
         "projectSlugs": [
-            "ident"
+            "ident",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a"
         ]
-    },
-    {
-        "id": "ident",
-        "group": 2,
-        "values": [
-            "فروشگاه آنلاین ایدنت",
-            "فول سرویس",
-            "برای فروشگاه آنلاین ایدنت، از طراحی هویت بصری تا پیاده‌سازی مسیر خرید همراه تیم فروشگاه بودیم. هدف این بود که مشتری بتواند تفاوت میان محصولات را ببیند و با اطمینان انتخاب کند."
-        ],
-        "slug": "edent",
-        "image": "/images/ident-demo-full.webp",
-        "order": 1,
-        "places": [],
-        "emails": [],
-        "covers": {
-            "full": "/images/ident-demo-full.webp",
-            "branding": "/images/04ab1902-3935-49ea-a71b-538abc1d3a54.avif",
-            "web": "/images/ident-demo-web.webp",
-            "app": "/images/ident-demo-app.webp"
-        },
-        "client": "آقای خوشبین",
-        "location": "تهران، ایران",
-        "calendar": "jalali",
-        "year": "1405",
-        "description": "فول سرویس برندینگ و طراحی سایت",
-        "challenge": "محصولات مشابه با مشخصات متفاوت، انتخاب را سخت می‌کردند. در موبایل، مشتری برای مقایسهٔ دو محصول مجبور بود چند بار بین صفحه‌ها جابه‌جا شود.",
-        "solution": "مشخصات مهم هر محصول را به ترتیب یکسان روی کارت‌ها چیدیم. فیلترهای مرتبط با هر دسته و نمایش خلاصهٔ سفارش، مسیر انتخاب تا پرداخت را کوتاه‌تر کردند.",
-        "liveUrl": "https://edent.ir",
-        "showReviews": true,
-        "relatedMode": "auto",
-        "related": [],
-        "categories": [
-            "فول سرویس"
-        ],
-        "gallery": [
-            {
-                "layout": "single",
-                "height": 765,
-                "items": [
-                    {
-                        "type": "video",
-                        "span": 1
-                    }
-                ]
-            },
-            {
-                "layout": "pair",
-                "height": 712,
-                "items": [
-                    {
-                        "type": "image",
-                        "span": 1
-                    },
-                    {
-                        "type": "image",
-                        "span": 1
-                    }
-                ]
-            },
-            {
-                "layout": "single",
-                "height": 906,
-                "items": [
-                    {
-                        "type": "image",
-                        "span": 1
-                    }
-                ]
-            },
-            {
-                "layout": "wideLeft",
-                "height": 678,
-                "items": [
-                    {
-                        "type": "image",
-                        "span": 1
-                    },
-                    {
-                        "type": "image",
-                        "span": 2
-                    }
-                ]
-            },
-            {
-                "layout": "single",
-                "height": 765,
-                "items": [
-                    {
-                        "type": "video",
-                        "span": 1
-                    }
-                ]
-            },
-            {
-                "layout": "triple",
-                "height": 460,
-                "items": [
-                    {
-                        "type": "image",
-                        "span": 1
-                    },
-                    {
-                        "type": "image",
-                        "span": 1
-                    },
-                    {
-                        "type": "image",
-                        "span": 1
-                    }
-                ]
-            },
-            {
-                "layout": "single",
-                "height": 3960,
-                "items": [
-                    {
-                        "type": "image",
-                        "span": 1
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "id": "sarv",
-        "group": 2,
-        "slug": "sarv",
-        "order": 2,
-        "values": [
-            "چای سرو",
-            "برندینگ",
-            "طراحی هویت بصری و بسته‌بندی مجموعهٔ چای سرو."
-        ],
-        "client": "چای سرو",
-        "year": "۱۴۰۵",
-        "location": "تهران، ایران",
-        "calendar": "jalali",
-        "relatedMode": "auto",
-        "showReviews": true,
-        "gallery": []
-    },
-    {
-        "id": "ghab",
-        "group": 2,
-        "slug": "ghab",
-        "order": 3,
-        "values": [
-            "استودیو قاب",
-            "وبسایت",
-            "طراحی وب‌سایت استودیو قاب برای مرور مجموعه‌های عکاسی."
-        ],
-        "client": "استودیو قاب",
-        "year": "۱۴۰۵",
-        "location": "تهران، ایران",
-        "calendar": "jalali",
-        "relatedMode": "auto",
-        "showReviews": true,
-        "gallery": []
-    },
-    {
-        "id": "hamrah",
-        "group": 2,
-        "slug": "hamrah",
-        "order": 4,
-        "values": [
-            "اپلیکیشن همراه",
-            "اپلیکیشن",
-            "طراحی تجربهٔ کاربری و رابط اپلیکیشن همراه."
-        ],
-        "client": "همراه",
-        "year": "۱۴۰۵",
-        "location": "تهران، ایران",
-        "calendar": "jalali",
-        "relatedMode": "auto",
-        "showReviews": true,
-        "gallery": []
     },
     {
         "id": "project-display",
@@ -514,39 +351,50 @@
         "featured": {
             "all": [
                 "0284509a-1aff-4328-bd2c-52393152f884",
-                "ident",
                 "048754bc-3bf7-4e40-bb0c-8309d699d27a",
-                "sarv",
-                "ghab",
-                "hamrah"
+                "6ca2907b-b379-441f-8196-d56d69348728",
+                "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+                "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+                "50dafe82-e053-4edc-a74b-c27908e5887f"
             ],
             "full": [
-                "ident",
                 "0284509a-1aff-4328-bd2c-52393152f884",
-                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a",
+                "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+                "03f377b5-288c-41c0-bd00-83f1692cec88",
+                "50dafe82-e053-4edc-a74b-c27908e5887f",
+                "34c9ac2e-5dbe-41df-af5e-9f4758e21456"
             ],
             "branding": [
-                "ident",
                 "0284509a-1aff-4328-bd2c-52393152f884",
-                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a",
+                "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+                "34c9ac2e-5dbe-41df-af5e-9f4758e21456"
             ],
             "web": [
                 "0284509a-1aff-4328-bd2c-52393152f884",
-                "ident"
+                "6ca2907b-b379-441f-8196-d56d69348728",
+                "03f377b5-288c-41c0-bd00-83f1692cec88",
+                "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+                "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+                "e27f956c-98d5-4e0a-829b-901c4a555a8b"
             ],
             "app": [
                 "0284509a-1aff-4328-bd2c-52393152f884",
-                "ident",
-                "048754bc-3bf7-4e40-bb0c-8309d699d27a"
+                "048754bc-3bf7-4e40-bb0c-8309d699d27a",
+                "50dafe82-e053-4edc-a74b-c27908e5887f"
             ]
         },
+        "priorityMode": "manual",
         "sequence": [
             "0284509a-1aff-4328-bd2c-52393152f884",
-            "ident",
             "048754bc-3bf7-4e40-bb0c-8309d699d27a",
-            "sarv",
-            "ghab",
-            "hamrah"
+            "6ca2907b-b379-441f-8196-d56d69348728",
+            "03f377b5-288c-41c0-bd00-83f1692cec88",
+            "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+            "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+            "50dafe82-e053-4edc-a74b-c27908e5887f",
+            "e27f956c-98d5-4e0a-829b-901c4a555a8b"
         ]
     },
     {
@@ -795,5 +643,615 @@
                 ]
             }
         ]
+    },
+    {
+        "id": "6ca2907b-b379-441f-8196-d56d69348728",
+        "group": 2,
+        "values": [
+            "الگی‌جنیکس",
+            "وبسایت",
+            "AlgaGenix شرکتی است که در زمینه جلبک‌ها و راهکارهای سازگار با محیط زیست برای داشتن دنیایی سبزتر، تحقیقات و محصولاتی دارد. در این وب‌سایت، کاربر می‌تواند ببیند که AlgaGenix چه چیزهایی ارائه می‌دهد و چه راهکارهایی برای توانمندسازی نوآوری از طریق جلبک‌های طبیعی دارد."
+        ],
+        "slug": "algagenix",
+        "image": "/images/b3550132-ac63-4876-9d0c-621a49b3f09e.avif",
+        "order": 0,
+        "places": [],
+        "emails": [],
+        "covers": {
+            "web": "/images/b3550132-ac63-4876-9d0c-621a49b3f09e.avif"
+        },
+        "heroDesktop": "/images/7480a13b-ab63-4393-82d6-d29a82b9e4af.avif",
+        "heroMobile": "/images/04bddaf4-ffee-4499-9e6b-4d38dc0e2e5a.avif",
+        "client": "خانوم ناتالی فانگ",
+        "location": "استرالیا",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2024",
+        "description": "طراحی و توسعه وبسایت وبفلو",
+        "challenge": "مشتری اصرار داشت ویدیوی میکروسکوپی از سلول‌های جلبک که ضبط کرده بودند نمایش داده شود. آن‌ها وب‌سایتی می‌خواستند که راهکارهایشان را برای صنایع مختلف نشان دهد.",
+        "solution": "ما یک وب‌سایت برندشده برای آن‌ها ساختیم و ویدیوی میکروسکوپی را در بخش هیرو قرار دادیم. راهکارها بسیار خوب به نمایش گذاشته شده‌اند و موفقیت‌ها برای کاربران نمایش داده می‌شوند تا درک کنند این جلبک چه کمکی به مردم خواهد کرد.",
+        "liveUrl": "https://www.algagenix.com/",
+        "showReviews": false,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/999326f0-9854-4b30-a223-68401e4d9943.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/949d9790-6d69-4587-ad2d-327cc42071fb.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/fec2bbc1-e9c8-48c2-a765-8cd80ed558b8.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/93a2b796-e15a-4bb7-a608-cf94383a99f3.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/ee899e12-d5db-4c81-b202-7be5242bb7fb.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/cb648239-ecb2-4d72-a0b6-a5820361fa1a.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "firstPublishedAt": 1798521091.627207
+    },
+    {
+        "id": "a9d2bb6c-c751-489c-91ea-785b4e5cd8d0",
+        "group": 4,
+        "values": [
+            "Petra Molnar",
+            "AI Film Director",
+            "I highly recommend Saber for his exceptional web design skills. He did an amazing job on my portfolio, completely understanding my ideas without needing extensive explanations. His creativity, speed, and flexibility made the entire process smooth and enjoyable. Thanks, Saber!"
+        ],
+        "image": "/images/fd249b1d-122f-471d-bed1-09169780f14e.avif",
+        "order": "0",
+        "projectSlugs": [
+            "03f377b5-288c-41c0-bd00-83f1692cec88"
+        ],
+        "places": [],
+        "emails": []
+    },
+    {
+        "id": "03f377b5-288c-41c0-bd00-83f1692cec88",
+        "group": 2,
+        "values": [
+            "پورتفولیو پترا مولنار",
+            "فول سرویس",
+            "پترا مولنار هنرمند شناخته‌شده ویدیو با هوش مصنوعی است که آثارش در مسابقات بزرگ فیلم هوش مصنوعی در فهرست نهایی قرار گرفته و تقدیر شده است. او به‌خاطر رویکرد نوآورانه‌اش در روایتگری برند شناخته می‌شود و از قدرت هوش مصنوعی برای دگرگون کردن روایت‌های متعارف بهره می‌گیرد. این وب‌سایت یک پورتفولیوی ویدیویی برای اوست."
+        ],
+        "slug": "petramolnar",
+        "image": "/images/e13ee7c8-5372-4f2d-a1bd-9dc02f9ba0d9.avif",
+        "order": 0,
+        "places": [],
+        "emails": [],
+        "covers": {
+            "branding": null,
+            "full": "/images/e13ee7c8-5372-4f2d-a1bd-9dc02f9ba0d9.avif",
+            "web": "/images/b5ff7bf8-8749-4c57-b611-e89dc8a11703.avif"
+        },
+        "heroDesktop": "/images/b5d0dac1-f309-42b2-be96-8bceb6f31115.avif",
+        "heroMobile": "/images/6a818444-d084-47f5-87ec-a131156031cc.avif",
+        "client": "خانوم پترا مولنار",
+        "location": "لندن، انگلیس",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2025",
+        "description": "طراحی رابط کاربری، اینتراکشن و توسعه روی وبفلو",
+        "challenge": "شعار مشتری «LET’S MAKE IT MOVE!» است و من می‌خواستم این حس را در وب‌سایت ایجاد کنم. انتخاب فونت‌ها و رنگ‌های مناسب برای این فرایند حیاتی بود.",
+        "solution": "تلاش کردم انیمیشن‌های GSAP خوبی بسازم، به‌ویژه هنگام بارگذاری صفحه. انیمیشن شعار را دوست دارم؛ واقعاً خوب است و حس حرکت دارد!",
+        "liveUrl": "https://petramolnarai.vercel.app/",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس",
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "video",
+                        "src": "https://youtu.be/AHLl2z17aJw?si=xAM8J4By3-y0K5K4",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/4de7ddcd-9f71-4d45-981f-48524a77995b.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/792a56ea-a895-44eb-8c5a-3791b70ee27f.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/f1655fef-f800-4f74-95d6-1c470ab7fa1b.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/5e7840c9-badf-4f56-ae63-7c941e78b242.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "firstPublishedAt": 1798523413.957718
+    },
+    {
+        "id": "b4d9c107-a054-443e-8c65-cb1ec0ac328a",
+        "group": 2,
+        "values": [
+            "اپرووال ایز",
+            "فول سرویس",
+            "Approval Ease فرایند پیچیده مدیریت تأییدیه‌های TGA را برای داروخانه‌ها، کلینیک‌ها و تجویزکنندگان ساده می‌کند و انطباق را به‌راحتی تضمین می‌نماید. راهکار نوآورانه ما مدیریت سوابق تأییدیه کانابیس پزشکی را ساده و کارآمد می‌سازد."
+        ],
+        "slug": "approval-ease",
+        "image": "/images/588ea6e4-a708-400d-a102-69a807881cd5.avif",
+        "order": 0,
+        "covers": {
+            "full": "/images/588ea6e4-a708-400d-a102-69a807881cd5.avif",
+            "branding": "/images/e2be2895-370d-47b1-9998-8e6b404761d3.avif",
+            "web": "/images/9263a482-4f96-4d84-8a17-6d39575660cc.avif"
+        },
+        "heroDesktop": "/images/1dfa9dba-475b-442d-9dcb-f9d571b07f93.webp",
+        "heroMobile": "/images/d1b7d82c-bd4c-41e9-98a7-9ee23c98d9a4.avif",
+        "client": "آقای مکس صادق",
+        "location": "استرالیا",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2024",
+        "description": "فول سرویس برندینگ، طراحی و توسعه وبسایت",
+        "challenge": "اپ بدون هیچ برندینگ یا وب‌سایتی خودش را می‌فروخت. مشتری از من خواست روی برندینگ و وب‌سایت مارکتینگ کار کنم.",
+        "solution": "ما با برندینگ، رنگ‌ها و تایپوگرافی شروع کردیم. Approval Ease یک پکیج کامل از برندینگ و متریال‌های مارکتینگ دارد. وب‌سایت اصلی طراحی شده و کاربران اکنون می‌توانند از طریق وب‌سایت اصلی به اپ دسترسی داشته باشند. خود اپ در فازهای بعدی بازطراحی خواهد شد.",
+        "liveUrl": "https://approvalease.com/",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس",
+            "برندینگ",
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/41756536-8806-4a18-b07c-92c43ad22beb.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/83a5cbbb-dd7f-4142-a403-a1c37e39f07c.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/b0f0de4a-7ddd-4033-8188-c6d0aecd86b4.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/163722b9-8baf-49d3-ab6b-59572aa02a3c.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/7fba20ca-66db-4ff2-b88a-a1ba0e6f2b96.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/97c176d4-53f5-437e-81c4-6cf11a7c7e54.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "places": [],
+        "emails": [],
+        "firstPublishedAt": 1798524528.921481
+    },
+    {
+        "id": "34c9ac2e-5dbe-41df-af5e-9f4758e21456",
+        "group": 2,
+        "values": [
+            "مدیریت مزرعه آباکو",
+            "فول سرویس",
+            "آباکو فارمر شرکتی با چندین محصول تکنولوژی کشاورزی است. در این پروژه، من لوگو و هویت بصری را طراحی کردم و سپس آرت دایرکشن برای طراحی وب‌سایت انجام دادم. یک وب‌سایت ریسپانسیو در Figma طراحی و در Webflow توسعه داده شده است."
+        ],
+        "slug": "abaco",
+        "image": "/images/d1c84f07-ec85-49b7-bb4e-6d4a12cdb6b5.avif",
+        "order": 0,
+        "covers": {
+            "full": "/images/d1c84f07-ec85-49b7-bb4e-6d4a12cdb6b5.avif",
+            "branding": "/images/39548528-db51-4186-b040-507587f05577.avif",
+            "web": "/images/1be997d6-30c3-4714-a6ed-542ee5ea021c.avif"
+        },
+        "heroDesktop": "/images/d1bbccd3-dbae-4fd4-a1bb-0aca6314c84c.avif",
+        "heroMobile": "/images/27e8449e-52ac-4566-ad99-3db82b503fc3.avif",
+        "client": "شرکت آباکو",
+        "location": "ایتالیا",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2024",
+        "description": "فول سرویس برندینگ، طراحی و توسعه وبسایت",
+        "challenge": "وب‌سایت قدیمی خدمات پراکنده و زیادی داشت و از هیچ سبک مشخصی پیروی نمی‌کرد. نیاز بود یک وب‌سایت بسیار ساختارمند بر پایه برندینگ باشد.",
+        "solution": "پروژه با برندینگ و هویت بصری شروع شد. همان‌طور که می‌بینید، موارد زیادی پوشش داده شد؛ طراحی لوگو، تایپوگرافی، طرح رنگ و موارد دیگر. پس از آماده‌سازی همه‌چیز، UI/UX دیزاین را انجام دادیم. لی‌اوت کاملاً با برندینگ هماهنگ بود. و در گام نهایی، طراحی‌ها را به یک وب‌سایت کاربردی با اینتراکشن‌های خوب تبدیل کردیم.",
+        "liveUrl": "http://abacofarmer.webflow.io/",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس",
+            "برندینگ",
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/ab7865f0-0a8c-4969-a651-5acb7380b24e.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/592c3acb-c1d5-4278-97da-7524736ea769.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/92c209a1-08c2-4cb2-a221-259f59043ab2.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/c8617f03-3eb0-40c6-b62f-252e4e6d4a99.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/77404fcf-eba2-4e89-9e6c-f0c38adc296f.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/db60c6e1-20d2-4751-b4f0-22f076aa4cab.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/fdd42a6d-9819-46a6-803a-e8d8c6f8c781.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "video",
+                        "src": "https://vimeo.com/934350128?fl=pl&fe=sh",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/748a1eb1-3923-4ace-b875-2b9b9e79dc15.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "places": [],
+        "emails": [],
+        "firstPublishedAt": 1798525551.411019
+    },
+    {
+        "id": "50dafe82-e053-4edc-a74b-c27908e5887f",
+        "group": 2,
+        "values": [
+            "پلتفرم آموزشی یونیک مستر",
+            "فول سرویس",
+            "یونیک مستر پلتفرم نهایی برای دانش‌آموزان و معلمان است؛ با یک وب‌سایت، دو داشبورد و یک اپلیکیشن موبایل. یونیک مستر ویژگی‌های زیادی برای آسان‌تر کردن یادگیری و تدریس ارائه می‌دهد."
+        ],
+        "slug": "uniq-master",
+        "image": "/images/db38b84d-3dd2-4418-9b2b-8b4f0b5983d7.avif",
+        "order": 0,
+        "covers": {
+            "full": "/images/db38b84d-3dd2-4418-9b2b-8b4f0b5983d7.avif",
+            "web": "/images/1196e593-9ae5-4d36-aebe-941da94deacd.avif",
+            "app": "/images/eb301d0e-3836-4cd0-8e90-67ef49ec2027.avif"
+        },
+        "heroDesktop": "/images/6cb8d0d4-e195-4eea-9ec1-de604e425946.avif",
+        "heroMobile": "/images/7a85cdf9-0527-4dd1-9d75-bc2456e1f1f8.avif",
+        "client": "خانم مبینا شریفی",
+        "location": "آلمان",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2021",
+        "description": "طراحی UIUX اپ و سایت",
+        "challenge": "این پروژه با شروع کرونا آمد. ذی‌نفعان از من می‌خواستند محصولی برایشان طراحی کنم که بتواند همه نیازهای آموزشی را در یک محصول پشتیبانی کند. آن‌ها می‌خواستند کلاس واقعی را در یک محصول دیجیتال شبیه‌سازی کنند.",
+        "solution": "این محصول به هر دو گروه معلمان و دانش‌آموزان خدمت می‌کند. کاربران می‌توانند هم‌زمان هر دو نقش را داشته باشند، بنابراین ما یک محصول یکپارچه در وب و اپلیکیشن موبایل طراحی کردیم. یک وب‌سایت، دو داشبورد متفاوت و یک اپلیکیشن موبایل برای هر دو سمت کاربران طراحی شده است. می‌توانید چند اسکرین‌شات از این محصول را در زیر ببینید.",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "فول سرویس",
+            "وبسایت",
+            "اپلیکیشن"
+        ],
+        "gallery": [
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/d6d1e549-b597-4af5-8710-1e22bddc0f7b.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/b3747830-ce08-487a-ad32-1641352c20c0.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/ec9a9d67-8133-48c6-8f86-c7b7be03cf8f.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "pair",
+                "height": 712,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/b2b18c5f-b451-4b30-9fd9-8cbf86eef98b.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/c7f3dc29-d177-4e31-a64f-27b69d2da989.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/d276139c-965f-42f4-bac0-e0daf794b79b.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/3cf21a5f-962f-4ff7-9f3a-5251ebf22021.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/7d3fe765-c3d3-450f-86e7-7034b5bd3cbc.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "places": [],
+        "emails": [],
+        "firstPublishedAt": 1798525890.295246
+    },
+    {
+        "id": "e27f956c-98d5-4e0a-829b-901c4a555a8b",
+        "group": 2,
+        "values": [
+            "اقامتگاه دامایی",
+            "وبسایت",
+            "این وب‌سایت یکی از اولین تلاش‌های من برای توسعه وب‌سایت‌های Webflow بود. این وب‌سایت توسط Christy Lammerink طراحی و توسط Tom de Koning با هارد کدینگ توسعه داده شد. به‌عنوان تمرین، من وب‌سایت را در پلن رایگان پلتفرم Webflow ساختم."
+        ],
+        "slug": "DAMAI",
+        "image": "/images/cd261133-11b3-477d-b96c-fbf687e09a49.avif",
+        "order": 0,
+        "covers": {
+            "full": "/images/4b0280a9-4395-4cbe-8961-922aee641b23.avif",
+            "web": "/images/cd261133-11b3-477d-b96c-fbf687e09a49.avif"
+        },
+        "heroDesktop": "/images/f306479d-3b42-4db5-97cb-9a6b14d3230a.avif",
+        "heroMobile": "/images/51eedff3-1e77-4d45-a5a1-dc34b00f6331.avif",
+        "client": "کانسپت",
+        "location": "ریموت",
+        "international": true,
+        "calendar": "gregorian",
+        "year": "2024",
+        "description": "طراحی و توسعه سایت وبفلو",
+        "challenge": "وب‌سایت اصلی اینتراکشن‌های زیادی دارد و کاملاً ریسپانسیو است. این وب‌سایت با هارد کدینگ توسعه داده شده بود، اما من مصمم بودم آن را در Webflow پیاده‌سازی کنم. چند مسئله UX دیدم، اما چیزی را تغییر ندادم، چون مهم‌ترین چیز برای من بازسازی ساختار و اینتراکشن‌ها تا حد امکان بود.",
+        "solution": "ساخت سایت را بلوک به بلوک شروع کردم. از پلن رایگان استفاده می‌کردم، بنابراین نمی‌توانستم از کد سفارشی استفاده کنم. مجبور بودم برخی المان‌ها را در وب‌سایت فیک کنم. چالش‌برانگیزترین بخش، اسلایدر بود، بنابراین اگر آن را بررسی کنید متوجه می‌شوید که فیک است! در مجموع، نتایج عالی بودند!",
+        "liveUrl": "https://the-damai.webflow.io/",
+        "showReviews": true,
+        "relatedMode": "auto",
+        "related": [],
+        "categories": [
+            "وبسایت"
+        ],
+        "gallery": [
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "video",
+                        "src": "https://vimeo.com/937261556?fl=pl&fe=sh",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/6cf0657d-23a7-489a-9d0b-b2d9fd9bc36c.avif",
+                        "span": 1
+                    }
+                ]
+            },
+            {
+                "layout": "wideLeft",
+                "height": 678,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/eb581bd7-53a5-4ab1-8cc5-1c23f474be09.avif",
+                        "span": 1
+                    },
+                    {
+                        "type": "image",
+                        "src": "/images/6083725c-b39f-4c17-a2bd-35840c149460.avif",
+                        "span": 2
+                    }
+                ]
+            },
+            {
+                "layout": "single",
+                "height": 906,
+                "items": [
+                    {
+                        "type": "image",
+                        "src": "/images/882b304d-0228-425f-a84c-d52abd36b834.avif",
+                        "span": 1
+                    }
+                ]
+            }
+        ],
+        "places": [],
+        "emails": [],
+        "firstPublishedAt": 1798527223.594562
     }
 ]
